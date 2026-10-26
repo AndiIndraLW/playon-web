@@ -29,13 +29,11 @@
 .heroOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.5) 0%,
-    rgba(0, 0, 0, 0.15) 35%,
-    rgba(0, 0, 0, 0.2) 65%,
-    rgba(0, 0, 0, 0.85) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.5) 0%,
+      rgba(0, 0, 0, 0.15) 35%,
+      rgba(0, 0, 0, 0.2) 65%,
+      rgba(0, 0, 0, 0.85) 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -64,20 +62,45 @@
   width: 100%;
 }
 
+/* ---------- Hero text group (headline + little subtitle) ---------- */
+.heroTextGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.75rem, 1.8vh, 1.25rem);
+  max-width: 100%;
+}
+
 /* ---------- Hero headline ---------- */
 .heroHeadline {
   font-family: var(--font-heading);
-  font-size: clamp(2.85rem, 8.5vw, 8rem);
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
   font-weight: 600;
-  line-height: 0.88;
+  line-height: 0.95;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   text-align: center;
   color: #F2F2F2;
   text-shadow:
     0 2px 40px rgba(0, 0, 0, 0.6),
-    0 1px 4px  rgba(0, 0, 0, 0.4);
-  max-width: 18ch;
+    0 1px 4px rgba(0, 0, 0, 0.4);
+  max-width: 22ch;
+  margin: 0;
+}
+
+/* ---------- Hero subtitle (little text below headline) ---------- */
+.heroSubtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.35vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: rgba(242, 242, 242, 0.88);
+  text-shadow:
+    0 2px 20px rgba(0, 0, 0, 0.7),
+    0 1px 4px rgba(0, 0, 0, 0.5);
+  max-width: 50ch;
   margin: 0;
 }
 
@@ -93,7 +116,8 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #000000;
-  background-color: #22D760; /* Malachite */
+  background-color: #22D760;
+  /* Malachite */
   border: 2px solid #22D760;
   border-radius: 9999px;
   text-decoration: none;
@@ -156,15 +180,17 @@
   gap: clamp(2rem, 5vh, 3.5rem);
 }
 
-.sectionOneTitle {
+.sectionOneTitle,
+.sectionOneContainer .sectionOneTitle {
   font-family: var(--font-heading);
-  font-size: clamp(3rem, 7.5vw, 8rem);
+  font-size: clamp(1.75rem, 3.8vw, 3.5rem);
   font-weight: 600;
-  line-height: 0.88;
-  letter-spacing: -0.02em;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
   text-align: left;
   color: #F2F2F2;
+  width: 100%;
   max-width: 100%;
   margin: 0;
 }
@@ -189,7 +215,8 @@
 }
 
 .sectionOneCta:hover {
-  background-color: #F7B32B; /* Sunflower Gold */
+  background-color: #F7B32B;
+  /* Sunflower Gold */
   color: #000000;
   border-color: #F7B32B;
   transform: translateY(-2px);

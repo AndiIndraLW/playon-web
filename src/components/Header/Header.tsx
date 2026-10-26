@@ -81,13 +81,12 @@ export default function Header() {
     <>
       <header className={headerClasses} id="global-header">
         {/* ─── Logo ─── */}
-        <Link href="/" className={styles.logo} aria-label="Play On — home">
-          <div className={styles.logoMark}>
-            <span className={styles.logoWordmark}>
-              <span className={styles.logoAccent}>Play</span>On
-            </span>
-            <span className={styles.logoDot} aria-hidden="true" />
-          </div>
+        <Link href="/" className={styles.logo} aria-label="PlayOn — Home">
+          <img
+            src="/assets/LOGO TYPE PLAY-ON.svg"
+            alt="PlayOn"
+            className={styles.logoImg}
+          />
         </Link>
 
         {/* ─── Right controls ─── */}

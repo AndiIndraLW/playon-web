@@ -53,7 +53,7 @@ export default function ArticlesSection() {
           title: item.title,
           description: item.sub_title || (item.description ? item.description.replace(/<[^>]*>?/gm, '') : ''),
           image: getMediaUrl(item.featured_image, '/assets/dummyimghl/dummyimghl1.jpeg'),
-          link: item.slug ? `/articles/${item.slug}` : '#',
+          link: item.slug ? `/blog/${item.slug}` : '#',
         }));
         setArticles(mapped);
       }

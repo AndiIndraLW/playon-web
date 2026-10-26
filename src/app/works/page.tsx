@@ -146,8 +146,8 @@ export default function WorksPage() {
             const tags = Array.isArray(item.tag)
               ? item.tag
               : typeof item.tag === 'string'
-              ? [item.tag]
-              : fallback.tag;
+                ? [item.tag]
+                : fallback.tag;
 
             const gallery = Array.isArray(item.gallery)
               ? item.gallery.map((g: string) => getMediaUrl(g, fallback.featured_image))
@@ -267,9 +267,8 @@ export default function WorksPage() {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`${styles.pillBtn} ${
-                activeCategory === cat ? styles.pillActive : ''
-              }`}
+              className={`${styles.pillBtn} ${activeCategory === cat ? styles.pillActive : ''
+                }`}
             >
               {cat}
             </button>
@@ -402,9 +401,8 @@ export default function WorksPage() {
 
             {/* Floating Image Preview on Hover (List View) */}
             <div
-              className={`${styles.floatingPreview} ${
-                hoveredListImg ? styles.floatingPreviewVisible : ''
-              }`}
+              className={`${styles.floatingPreview} ${hoveredListImg ? styles.floatingPreviewVisible : ''
+                }`}
               style={{
                 transform: `translate3d(${mousePos.x + 25}px, ${mousePos.y - 100}px, 0px)`,
               }}
@@ -580,7 +578,7 @@ export default function WorksPage() {
             Let&apos;s engineer your next stadium broadcast, kinetic graphics package, or 3D Unreal Engine stage environment.
           </p>
           <Link href="/contact" className={styles.btnPrimary}>
-            <span>Start A Conversation</span>
+            <span>Let's Play</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />

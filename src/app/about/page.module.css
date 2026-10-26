@@ -64,24 +64,24 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
 }
 
-/* Hero headline — huge, white, tight leading */
+/* Hero headline */
 .heroHeadline {
   font-family: var(--font-heading);
-  font-size: clamp(3.2rem, 7.5vw, 7.5rem);
+  font-size: clamp(1.75rem, 3.2vw, 3.1rem);
   font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
   color: #ffffff;
   position: relative;
   z-index: 3;
-  max-width: 14ch;
+  max-width: 22ch;
 }
 
 /* Italic green tagline underneath headline */
 .heroTagline {
   font-family: var(--font-body);
-  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  font-size: clamp(0.95rem, 1.4vw, 1.25rem);
   font-style: italic;
   font-weight: 500;
   color: #22D760;
@@ -159,7 +159,7 @@
 
 .floatingCardTitle {
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: clamp(0.75rem, 1vw, 0.85rem);
   color: #ffffff;
   line-height: 1.15;
   text-transform: uppercase;
@@ -169,9 +169,9 @@
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  margin-top: 0.5rem;
+  margin-top: 0.4rem;
   font-family: var(--font-heading);
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   color: #22D760;
   text-transform: uppercase;
 }
@@ -670,6 +670,177 @@
 }
 
 /* ============================================================
+   PLAY-ON NETWORK SECTION — Expanded Capabilities
+   ============================================================ */
+.networkSection {
+  position: relative;
+  padding: clamp(5rem, 8vw, 8.5rem) var(--page-padding, clamp(1.5rem, 5vw, 5rem));
+  background: #080808;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.networkGlow {
+  position: absolute;
+  top: 20%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  max-width: 600px;
+  max-height: 600px;
+  background: radial-gradient(circle, rgba(34, 215, 96, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.networkContainer {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.networkHeader {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  max-width: 900px;
+}
+
+.networkEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #22D760;
+  margin-bottom: 1rem;
+}
+
+.networkDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22D760;
+  box-shadow: 0 0 10px #22D760;
+}
+
+.networkTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  line-height: 1.05;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.networkTitleSub {
+  color: #ffffff;
+  font-weight: inherit;
+}
+
+.networkGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: stretch;
+}
+
+.networkContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: clamp(2rem, 3.5vw, 3rem);
+  backdrop-filter: blur(10px);
+}
+
+.networkParagraph {
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  line-height: 1.7;
+  color: #f2f2f2;
+  font-weight: 400;
+}
+
+.networkClosing {
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  line-height: 1.6;
+  color: #ffffff;
+  font-weight: 500;
+  border-left: 3px solid #22D760;
+  padding-left: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.networkHighlight {
+  color: #22D760;
+  font-weight: 700;
+}
+
+.networkTagsGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.networkTagsLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(242, 242, 242, 0.5);
+  font-weight: 600;
+}
+
+.networkTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.networkTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #f2f2f2;
+  letter-spacing: 0.02em;
+  transition: all 0.3s ease;
+}
+
+.networkTag:hover {
+  background: rgba(34, 215, 96, 0.1);
+  border-color: rgba(34, 215, 96, 0.4);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.networkImageWrapper {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #080808;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  min-height: 340px;
+}
+
+.networkImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ============================================================
    CTA SECTION
    ============================================================ */
 .ctaSection {
@@ -784,6 +955,15 @@
   .serviceRowTag {
     display: none;
   }
+
+  .networkGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .networkImageWrapper {
+    min-height: 280px;
+    aspect-ratio: 16 / 10;
+  }
 }
 
 @media (max-width: 640px) {
@@ -792,7 +972,7 @@
   }
 
   .heroHeadline {
-    font-size: clamp(2.4rem, 11vw, 4rem);
+    font-size: clamp(1.4rem, 6.5vw, 2rem);
   }
 
   .statsInner {

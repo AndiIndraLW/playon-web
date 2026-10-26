@@ -26,9 +26,9 @@
 
 .headerTitle {
   font-family: var(--font-heading);
-  font-size: clamp(3rem, 7vw, 7rem);
+  font-size: clamp(2rem, 4vw, 3.5rem);
   font-weight: 600;
-  line-height: 0.9;
+  line-height: 0.95;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: #F2F2F2;
@@ -92,10 +92,10 @@
 }
 
 .card {
-  flex: 0 0 clamp(360px, 45vw, 640px);
+  flex: 0 0 clamp(320px, 39vw, 540px);
   scroll-snap-align: start;
   position: relative;
-  border-radius: 1.5rem;
+  border-radius: 1.375rem;
   overflow: hidden;
   background-color: #080808;
   border: 1.5px solid rgba(242, 242, 242, 0.12);
@@ -143,23 +143,23 @@
 }
 
 .cardBody {
-  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  padding: clamp(1.35rem, 2.1vw, 2rem);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.15rem;
   flex: 1;
   justify-content: space-between;
 }
 
 .cardTitle {
   font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 2.8vw, 3rem);
+  font-size: clamp(1.2rem, 1.6vw, 1.65rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: #F2F2F2;
   margin: 0;
-  line-height: 1.05;
+  line-height: 1.15;
   transition: color 0.3s ease;
 }
 
@@ -170,15 +170,15 @@
 .tagList {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: 0.5rem;
 }
 
 .tagPill {
   display: inline-flex;
   align-items: center;
-  padding: 0.5rem 1.1rem;
+  padding: 0.35rem 0.85rem;
   font-family: var(--font-body);
-  font-size: clamp(0.8125rem, 1vw, 0.9375rem);
+  font-size: clamp(0.6875rem, 0.85vw, 0.8125rem);
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -191,6 +191,6 @@
 
 @media (max-width: 640px) {
   .card {
-    flex: 0 0 88vw;
+    flex: 0 0 84vw;
   }
 }

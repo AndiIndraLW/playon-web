@@ -1,12 +1,6 @@
-'use client';
-
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import styles from './CompanyLogos.module.css';
-import { fetchApi, getMediaUrl } from '@/lib/api';
-
-interface HomepageSettingsData {
-  company_logos?: string[] | null;
-}
+import { getMediaUrl } from '@/lib/api';
 
 interface Company {
   name: string;
@@ -72,31 +66,13 @@ interface CompanyLogosProps {
 }
 
 export default function CompanyLogos({ label = "Trusted by industry leaders", companyLogos }: CompanyLogosProps) {
-  const [companies, setCompanies] = useState<Company[]>(defaultCompanies);
-
-  useEffect(() => {
-    function processLogos(logos?: string[] | null) {
-      if (logos && Array.isArray(logos) && logos.length > 0) {
-        const dynamicCompanies: Company[] = logos.map((logoPath, idx) => ({
-          name: `Client ${idx + 1}`,
-          logoUrl: getMediaUrl(logoPath),
-        }));
-        setCompanies(dynamicCompanies);
-      }
-    }
-
-    if (companyLogos !== undefined) {
-      processLogos(companyLogos);
-    } else {
-      async function loadHomepageLogos() {
-        const res = await fetchApi<{ data: HomepageSettingsData | null }>('/homepage-settings');
-        if (res?.data?.company_logos) {
-          processLogos(res.data.company_logos);
-        }
-      }
-      loadHomepageLogos();
-    }
-  }, [companyLogos]);
+  const hasUploadedLogos = Array.isArray(companyLogos) && companyLogos.length > 0;
+  const companies: Company[] = hasUploadedLogos
+    ? companyLogos.map((logoPath, idx) => ({
+        name: `Client ${idx + 1}`,
+        logoUrl: getMediaUrl(logoPath),
+      }))
+    : defaultCompanies;
 
   return (
     <div className={styles.container}>

@@ -24,14 +24,14 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
-  margin-bottom: clamp(3rem, 6vh, 5rem);
+  margin-bottom: clamp(2rem, 4vh, 3.5rem);
 }
 
 .headerTitle {
   font-family: var(--font-heading);
-  font-size: clamp(3rem, 7vw, 7rem);
+  font-size: clamp(2rem, 4vw, 3.5rem);
   font-weight: 600;
-  line-height: 0.9;
+  line-height: 0.95;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: #F2F2F2;
@@ -69,7 +69,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(1.75rem, 3.5vh, 2.75rem) 0;
+  padding: clamp(1.25rem, 2.5vh, 2rem) 0;
   gap: 1.5rem;
   width: 100%;
 }
@@ -83,7 +83,7 @@
 
 .serviceNum {
   font-family: var(--font-body);
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
   font-weight: 600;
   color: rgba(242, 242, 242, 0.4);
   transition: color 0.35s ease, transform 0.35s ease;
@@ -98,9 +98,9 @@
 
 .serviceTitle {
   font-family: var(--font-body);
-  font-size: clamp(1.35rem, 2.8vw, 3.25rem);
+  font-size: clamp(1.15rem, 1.8vw, 1.75rem);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: #F2F2F2;
@@ -122,7 +122,7 @@
 
 .serviceTags {
   font-family: var(--font-body);
-  font-size: clamp(0.8125rem, 1.05vw, 0.95rem);
+  font-size: clamp(0.6875rem, 0.85vw, 0.8125rem);
   font-weight: 400;
   color: rgba(254, 232, 220, 0.6);
   letter-spacing: 0.04em;
@@ -197,9 +197,9 @@
 .serviceDescription {
   flex: 1;
   font-family: var(--font-body);
-  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.65;
   color: rgba(242, 242, 242, 0.75);
   max-width: 48ch;
 }

@@ -8,7 +8,8 @@
   background-color: #000000;
   color: #F2F2F2;
   position: relative;
-  padding-top: 5.5rem; /* space for fixed header */
+  padding-top: 5.5rem;
+  /* space for fixed header */
   overflow-x: hidden;
 }
 
@@ -53,15 +54,24 @@
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.85); }
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
 }
 
 .heroTitle {
-  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-size: clamp(2.2rem, 4.2vw, 4.2rem);
   font-family: var(--font-heading);
   font-weight: 700;
-  line-height: 0.95;
+  line-height: 0.96;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   margin-bottom: 1.5rem;
@@ -138,7 +148,6 @@
 @media (min-width: 992px) {
   .spotlightCard {
     grid-template-columns: 1.2fr 1fr;
-    min-height: 520px;
   }
 }
 
@@ -148,7 +157,9 @@
 
 .spotlightMedia {
   position: relative;
-  min-height: 320px;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  align-self: center;
   overflow: hidden;
 }
 
@@ -423,7 +434,8 @@
   transition: all 0.25s ease;
 }
 
-.selectInput:focus, .selectInput:hover {
+.selectInput:focus,
+.selectInput:hover {
   border-color: rgba(242, 242, 242, 0.3);
   background: rgba(242, 242, 242, 0.1);
 }
@@ -819,8 +831,13 @@
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .modalBox {
@@ -837,8 +854,15 @@
 }
 
 @keyframes modalUp {
-  from { opacity: 0; transform: translateY(30px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .modalCloseBtn {
@@ -1083,10 +1107,10 @@
 }
 
 .statNumber {
-  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
   font-family: var(--font-heading);
   font-weight: 800;
-  line-height: 0.9;
+  line-height: 0.95;
   letter-spacing: -0.02em;
 }
 

@@ -26,14 +26,14 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
-  margin-bottom: clamp(3rem, 6vh, 4.5rem);
+  margin-bottom: clamp(2rem, 4vh, 3.5rem);
 }
 
 .headerTitle {
   font-family: var(--font-heading);
-  font-size: clamp(3rem, 7vw, 7rem);
+  font-size: clamp(2rem, 4vw, 3.5rem);
   font-weight: 600;
-  line-height: 0.9;
+  line-height: 0.95;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: #F2F2F2;
@@ -93,11 +93,11 @@
   background: rgba(242, 242, 242, 0.03);
   border: 1.5px solid rgba(242, 242, 242, 0.12);
   border-radius: 1.75rem;
-  padding: clamp(2.5rem, 5vw, 4.5rem);
+  padding: clamp(2rem, 3.5vw, 3.25rem);
   backdrop-filter: blur(12px);
   display: grid;
-  grid-template-columns: clamp(240px, 28vw, 360px) 1fr;
-  gap: clamp(2rem, 4vw, 4.5rem);
+  grid-template-columns: clamp(200px, 24vw, 280px) 1fr;
+  gap: clamp(2rem, 3.5vw, 3.5rem);
   align-items: flex-start;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
   transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -114,22 +114,22 @@
 
 .authorName {
   font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
   font-weight: 600;
   color: #F2F2F2;
-  line-height: 1.1;
+  line-height: 1.15;
   text-transform: uppercase;
   letter-spacing: -0.01em;
 }
 
 .authorCompany {
   font-family: var(--font-body);
-  font-size: clamp(0.85rem, 1.1vw, 1.05rem);
+  font-size: clamp(0.725rem, 0.85vw, 0.825rem);
   font-weight: 500;
   color: #F7B32B; /* Sunflower Gold */
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .quoteGrid {
@@ -141,10 +141,10 @@
 
 .quoteMark {
   position: absolute;
-  top: -2.5rem;
-  right: -1rem;
+  top: -2rem;
+  right: -0.5rem;
   font-family: var(--font-heading);
-  font-size: clamp(6rem, 14vw, 11rem);
+  font-size: clamp(4rem, 8vw, 6.5rem);
   line-height: 1;
   color: rgba(34, 215, 96, 0.08); /* Malachite accent quote mark */
   pointer-events: none;
@@ -153,9 +153,9 @@
 
 .quoteText {
   font-family: var(--font-heading);
-  font-size: clamp(1.35rem, 2.6vw, 2.65rem);
+  font-size: clamp(1.05rem, 1.6vw, 1.55rem);
   font-weight: 500;
-  line-height: 1.18;
+  line-height: 1.35;
   letter-spacing: -0.01em;
   color: #F2F2F2;
   margin: 0;

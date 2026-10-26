@@ -1,23 +1,82 @@
 import Link from 'next/link';
 import styles from './Footer.module.css';
+import { fetchApi } from '@/lib/api';
 
-export default function Footer() {
+interface ServiceItem {
+  title: string;
+  slug: string;
+}
+
+const fallbackServices: ServiceItem[] = [
+  {
+    title: 'E-Sports & Arena Broadcast',
+    slug: 'e-sports-arena-broadcast',
+  },
+  {
+    title: 'Brand Experiences & Motion',
+    slug: 'brand-experiences-motion',
+  },
+  {
+    title: '3D Stage & VFX Animation',
+    slug: '3d-stage-vfx-animation',
+  },
+  {
+    title: 'Interactive Web & Audio',
+    slug: 'interactive-web-audio',
+  },
+  {
+    title: 'Global Tournament Branding',
+    slug: 'global-tournament-branding',
+  },
+];
+
+export default async function Footer() {
+  let services = fallbackServices;
+  try {
+    const res = await fetchApi<{ data: any[] }>('/services');
+    if (res?.data && res.data.length > 0) {
+      const toTitleCase = (str: string) => {
+        if (!str) return '';
+        if (str === str.toUpperCase()) {
+          return str
+            .toLowerCase()
+            .split(' ')
+            .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+            .join(' ');
+        }
+        return str;
+      };
+
+      services = res.data.map((item, idx) => {
+        const fallback = fallbackServices[idx % fallbackServices.length];
+        return {
+          title: toTitleCase(item.title) || fallback.title,
+          slug: item.slug || fallback.slug,
+        };
+      });
+    }
+  } catch (err) {
+    console.warn('Footer failed fetching services API', err);
+  }
+
   return (
     <footer className={styles.footer} id="global-footer">
       <div className={styles.container}>
-        {/* Main 3-Column Grid */}
+        {/* Main 4-Column Grid */}
         <div className={styles.mainGrid}>
           {/* Column 1: Brand & Contacts List */}
           <div className={styles.brandCol}>
             <Link href="/" className={styles.logoMark} aria-label="PlayOn — Home">
-              <span className={styles.logoWordmark}>
-                <span className={styles.logoAccent}>Play</span>On
-              </span>
-              <span className={styles.logoDot} aria-hidden="true" />
+              <img
+                src="/assets/LOGO TYPE PLAY-ON.svg"
+                alt="PlayOn"
+                className={styles.footerLogoImg}
+              />
             </Link>
 
             <p className={styles.brandTagline}>
-              Crafting iconic broadcast spectacles, brand experiences, and next-gen gaming motion worldwide.
+              We Work Like We Play.
+              #AlwaysOn
             </p>
 
             {/* Contacts list */}
@@ -71,7 +130,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Menus */}
+          {/* Column 2: Navigation */}
           <div>
             <h3 className={styles.colHeading}>Navigation</h3>
             <ul className={styles.linkList}>
@@ -108,7 +167,21 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Social Media List */}
+          {/* Column 3: Our Services */}
+          <div>
+            <h3 className={styles.colHeading}>Our Services</h3>
+            <ul className={styles.linkList}>
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link href={`/services/${service.slug}`} className={styles.footerLink}>
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Social Media List */}
           <div>
             <h3 className={styles.colHeading}>Socials</h3>
             <ul className={styles.linkList}>

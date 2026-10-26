@@ -5,33 +5,13 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 /**
- * Soehne Schmal Halbfett — condensed display / heading font
+ * Lexend — site-wide font (variable, weights 100–900)
  */
-const soehne = localFont({
-  src: "../fonts/soehne-schmal-halbfett.woff2",
-  variable: "--font-soehne",
-  weight: "600",
+const lexend = localFont({
+  src: "../fonts/Lexend/Lexend-VariableFont_wght.ttf",
+  variable: "--font-lexend",
+  weight: "100 900",
   style: "normal",
-  display: "swap",
-});
-
-/**
- * Neue Montreal — body / UI text font
- */
-const montreal = localFont({
-  src: [
-    {
-      path: "../fonts/PPNeueMontreal-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../fonts/PPNeueMontreal-Medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-  ],
-  variable: "--font-montreal",
   display: "swap",
 });
 
@@ -42,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${soehne.variable} ${montreal.variable}`}>
+    <html lang="en" className={`${lexend.variable}`}>
       <body>
         <Header />
         {children}

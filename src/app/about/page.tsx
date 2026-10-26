@@ -4,7 +4,7 @@ import styles from './page.module.css';
 import ScrollRevealText from '@/components/ScrollRevealText';
 
 export const metadata: Metadata = {
-  title: 'About Us | PlayOn — Event-Focused Brand Agency',
+  title: 'About Us | PlayOn',
   description:
     'PlayOn is an event-focused brand agency. We create arena broadcasts, 3D stage VFX, motion identities, and interactive digital experiences. Events End. We Play On.',
   openGraph: {
@@ -15,10 +15,10 @@ export const metadata: Metadata = {
 };
 
 const stats = [
-  { num: '50M+',  label: 'Global viewers reached' },
-  { num: '120+',  label: 'Projects delivered' },
-  { num: '15',    label: 'International awards' },
-  { num: '100%',  label: 'Real-time precision' },
+  { num: '50M+', label: 'Global viewers reached' },
+  { num: '120+', label: 'Projects delivered' },
+  { num: '15', label: 'International awards' },
+  { num: '100%', label: 'Real-time precision' },
 ];
 
 const teamMembers = [
@@ -62,11 +62,11 @@ const pillars = [
 
 const mediaStrip = [
   { img: '/assets/dummyimghl/dummyimghl1.jpeg', label: 'Arena Broadcast Control' },
-  { img: '/assets/dummyimghl/dummyimghl2.jpg',  label: 'Kinetic Stage Telemetry' },
-  { img: '/assets/dummyimghl/dummyimghl3.jpg',  label: '3D Unreal Engine Renders' },
-  { img: '/assets/dummyimghl/dummyimghl4.jpg',  label: 'Projection Mapping Stage' },
-  { img: '/assets/dummyimghl/dummyimghl5.jpg',  label: 'Tournament Championship' },
-  { img: '/assets/dummyimghl/dummyimghl6.jpg',  label: 'WebGL Interactive Portal' },
+  { img: '/assets/dummyimghl/dummyimghl2.jpg', label: 'Kinetic Stage Telemetry' },
+  { img: '/assets/dummyimghl/dummyimghl3.jpg', label: '3D Unreal Engine Renders' },
+  { img: '/assets/dummyimghl/dummyimghl4.jpg', label: 'Projection Mapping Stage' },
+  { img: '/assets/dummyimghl/dummyimghl5.jpg', label: 'Tournament Championship' },
+  { img: '/assets/dummyimghl/dummyimghl6.jpg', label: 'WebGL Interactive Portal' },
 ];
 
 
@@ -146,9 +146,12 @@ export default function AboutPage() {
           />
 
           <h1 className={styles.heroHeadline}>
-            Event-Focused<br />Brand Agency
+            Kami Tidak Datang<br />Untuk Membuat Event.
           </h1>
-          <p className={styles.heroTagline}>Events End. We Play On.</p>
+          <p className={styles.heroTagline}>Kami Datang Untuk Memastikan Brandmu Masih
+            <br></br>
+            Dibicarakan Jauh Setelah Panggung Dilipat.
+          </p>
         </div>
 
         {/* ── Right Column: Floating mockups */}
@@ -202,7 +205,7 @@ export default function AboutPage() {
       <section className={styles.manifestoSection}>
         <div className={styles.manifestoReveal}>
           <ScrollRevealText
-            text="WE DO NOT BUILD GENERIC CORPORATE WEBSITES. WE CRAFT LIVE BROADCAST SPECTACLES AND DIGITAL PRODUCTS THAT MAKE MILLIONS HOLD THEIR BREATH."
+            text="PLAY-ON PROJECT berawal dari keyakinan bahwa kerja terbaik selalu terasa seperti bermain. Bukannya tidak serius, justru di momen inilah seseorang bisa tampil all-in dan fokus total tanpa membuang energi sia-sia."
           />
         </div>
 
@@ -219,16 +222,23 @@ export default function AboutPage() {
         <div className={styles.dnaSection}>
           <div className={styles.dnaHeader}>
             <h2 className={styles.dnaTitle}>
-              We Work<br />Like We Play
+              Origin
+              <br />& Filosofi
             </h2>
             <div className={styles.dnaRightText}>
               <p className={styles.dnaParagraph}>
-                Where strategy feels like play.<br />
-                Where execution hits as hard as matchday.<br />
-                Where every brief is a new round played to the max.
+                PLAY-ON PROJECT bernaung di <br></br>bawah CV Kerja Riang Gembira. <br></br>
+                Tapi nyata dalam hasil dua hal ini <br></br> bukan kontradiksi.
+                Itu cara kami kerja.
               </p>
               <p className={styles.dnaSubtitle}>
-                We don&apos;t just create events. We ensure your brand remains talked about long after the stage is packed away.
+                Nama ini berasal dari kata Jawa: playon — berlari, terus bergerak,
+                tidak berhenti meski lelah.
+                .<br />
+                Filosofi ini yang menggerakkan setiap
+                project yang kami pegang: dari brief pertama, sampai brand recall
+                yang masih bisa diukur berbulan-bulan setelahnya.
+
               </p>
             </div>
           </div>
@@ -322,19 +332,67 @@ export default function AboutPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════
+          PLAY-ON NETWORK SECTION
+      ═══════════════════════════════════════════════ */}
+      <section className={styles.networkSection} aria-label="PLAY-ON Network">
+        <div className={styles.networkGlow} aria-hidden="true" />
+        <div className={styles.networkContainer}>
+          <div className={styles.networkHeader}>
+            <div className={styles.networkEyebrow}>
+              <span className={styles.networkDot} />
+              <span>Partner Ecosystem</span>
+            </div>
+            <h2 className={styles.networkTitle}>
+              PLAY-ON Network <span className={styles.networkTitleSub}>— Kapabilitas Diperluas</span>
+            </h2>
+          </div>
+
+          <div className={styles.networkGrid}>
+            <div className={styles.networkContent}>
+              <p className={styles.networkParagraph}>
+                Kami tidak bermain sendirian. Untuk skala eksekusi yang lebih besar — production, show management, dan kebutuhan on-ground spesifik — PLAY-ON didukung ekosistem partner terkurasi dengan standar kualitas yang sama.
+              </p>
+
+              <p className={styles.networkClosing}>
+                Satu partner yang kamu hubungi: <span className={styles.networkHighlight}>PLAY-ON</span>. Satu standar yang kami jaga: milik kami sendiri.
+              </p>
+
+              <div className={styles.networkTagsGroup}>
+                <span className={styles.networkTagsLabel}>Kapabilitas & Ekosistem</span>
+                <div className={styles.networkTags}>
+                  <span className={styles.networkTag}>Production</span>
+                  <span className={styles.networkTag}>Show Management</span>
+                  <span className={styles.networkTag}>On-Ground Specifics</span>
+                  <span className={styles.networkTag}>Curated Partner Ecosystem</span>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.networkImageWrapper}>
+              <img
+                src="/assets/dummyimghl/dummyimghl5.jpg"
+                alt="PLAY-ON Network Production & Show Management"
+                className={styles.networkImage}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════
           CTA SECTION
       ═══════════════════════════════════════════════ */}
       <section className={styles.ctaSection}>
         <div className={styles.ctaGlow} aria-hidden="true" />
         <div className={styles.ctaInner}>
           <h2 className={styles.ctaTitle}>
-            Got an event,<br />broadcast,<br />or campaign?
+            Punya event yang<br /> deserve lebih dari sekadar "selesai"?
           </h2>
           <p className={styles.ctaSubtext}>
-            Let&apos;s build something unforgettable together. Reach out to our leadership team.
+            Hubungi Kami
           </p>
           <Link href="/contact" className={styles.ctaBtn} id="about-cta-btn">
-            <span>Start A Conversation</span>
+            <span>Let's Play</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />

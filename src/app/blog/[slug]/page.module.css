@@ -61,10 +61,10 @@
 
 .heroTitle {
   font-family: var(--font-heading);
-  font-size: clamp(2.25rem, 6vw, 5.5rem);
+  font-size: clamp(1.75rem, 3.5vw, 3.25rem);
   font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.025em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   color: #F2F2F2;
   margin: 0 0 1.25rem;
@@ -332,10 +332,10 @@
 
 .ctaTitle {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-size: clamp(1.75rem, 3.5vw, 3rem);
   font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.025em;
+  line-height: 1;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   color: #F2F2F2;
   margin: 0;
@@ -415,7 +415,10 @@
   }
 
   .heroTitle {
-    font-size: clamp(2rem, 9vw, 3rem);
+    font-size: clamp(1.4rem, 6.5vw, 2rem);
   }
 
+  .ctaTitle {
+    font-size: clamp(1.5rem, 7vw, 2.2rem);
+  }
 }

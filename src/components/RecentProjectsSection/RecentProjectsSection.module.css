@@ -21,13 +21,13 @@
 
 .headerTitle {
   font-family: var(--font-heading);
-  font-size: clamp(3rem, 7vw, 7rem);
+  font-size: clamp(2rem, 4vw, 3.5rem);
   font-weight: 600;
-  line-height: 0.9;
+  line-height: 0.95;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: #F2F2F2;
-  margin-bottom: clamp(2.5rem, 5vh, 4rem);
+  margin-bottom: clamp(2rem, 4vh, 3rem);
 }
 
 .projectList {
@@ -42,7 +42,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(1.75rem, 3.5vh, 2.75rem) 0;
+  padding: clamp(1.25rem, 2.5vh, 2rem) 0;
   border-bottom: 1px solid rgba(242, 242, 242, 0.12);
   text-decoration: none;
   color: #F2F2F2;
@@ -73,9 +73,9 @@
 
 .projectTitle {
   font-family: var(--font-body);
-  font-size: clamp(1.25rem, 2.5vw, 2.75rem);
+  font-size: clamp(1.125rem, 1.8vw, 1.75rem);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: #F2F2F2;
@@ -102,7 +102,7 @@
 
 .projectCategory {
   font-family: var(--font-body);
-  font-size: clamp(0.8125rem, 1.1vw, 1rem);
+  font-size: clamp(0.6875rem, 0.85vw, 0.8125rem);
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -111,7 +111,7 @@
 
 .projectYear {
   font-family: var(--font-body);
-  font-size: clamp(0.8125rem, 1.1vw, 1rem);
+  font-size: clamp(0.6875rem, 0.85vw, 0.8125rem);
   font-weight: 500;
   color: rgba(242, 242, 242, 0.4);
 }
@@ -217,11 +217,11 @@
   }
 
   .projectCategory {
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
   }
 
   .projectYear {
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
   }
 
   .imagePreviewFloating {

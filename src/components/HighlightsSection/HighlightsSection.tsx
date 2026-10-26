@@ -54,13 +54,17 @@ export default function HighlightsSection() {
 
   const scrollLeft = () => {
     if (trackRef.current) {
-      trackRef.current.scrollBy({ left: -520, behavior: 'smooth' });
+      const card = trackRef.current.firstElementChild as HTMLElement | null;
+      const scrollAmount = card ? card.offsetWidth + 20 : 380;
+      trackRef.current.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
     }
   };
 
   const scrollRight = () => {
     if (trackRef.current) {
-      trackRef.current.scrollBy({ left: 520, behavior: 'smooth' });
+      const card = trackRef.current.firstElementChild as HTMLElement | null;
+      const scrollAmount = card ? card.offsetWidth + 20 : 380;
+      trackRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
     }
   };
 

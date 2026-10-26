@@ -13,6 +13,7 @@ import { fetchApi, getMediaUrl } from '@/lib/api';
 interface HomepageSettingsData {
   hero_bg_video?: string | null;
   hero_title?: string | null;
+  hero_subtitle?: string | null;
   company_logos?: string[] | null;
   section_1_text?: string | null;
   section_1_button_text?: string | null;
@@ -25,6 +26,7 @@ export default async function Home() {
 
   const heroVideo = getMediaUrl(settings?.hero_bg_video, '/assets/dummyvideo2.mp4');
   const heroTitle = settings?.hero_title || 'Play On, Lorem ipsum dolor sit amet lorem ipsum dolor sit amet';
+  const heroSubtitle = settings?.hero_subtitle;
   const section1Text = settings?.section_1_text || 'PLAYON ADALAH LOREM IPSUM DOLOR SIT AMET LOREM IPSUM DOLOR SIT AMET PLAYON ADALAH LOREM IPSUM DOLOR SIT AMET LOREM IPSUM DOLOR SIT AMET';
   const section1BtnText = settings?.section_1_button_text || 'contact us';
   const section1BtnLink = settings?.section_1_button_link || '/contact';
@@ -50,11 +52,18 @@ export default async function Home() {
         <div className={styles.heroContent}>
           {/* Hero headline + CTA button */}
           <div className={styles.heroMain}>
-            <h1 className={styles.heroHeadline}>
-              {heroTitle}
-            </h1>
+            <div className={styles.heroTextGroup}>
+              <h1 className={styles.heroHeadline}>
+                {heroTitle}
+              </h1>
+              {heroSubtitle && (
+                <p className={styles.heroSubtitle}>
+                  {heroSubtitle}
+                </p>
+              )}
+            </div>
             <a href="#section-1" className={styles.heroCtaBtn}>
-              Im Interested!
+              Let's Play
             </a>
           </div>
 

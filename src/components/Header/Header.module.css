@@ -49,42 +49,17 @@
   transform: translateX(-0.5rem);
 }
 
-.logoMark {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.logoImg {
+  height: clamp(28px, 2.5vw, 36px);
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.3s ease, filter 0.3s ease;
 }
 
-.logoWordmark {
-  font-family: var(--font-heading);
-  font-size: clamp(1.25rem, 2.25vw, 1.625rem);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: #F2F2F2;
-  line-height: 1;
-  transition: color 0.4s ease;
-}
-
-.logoAccent {
-  color: #22D760; /* Malachite */
-}
-
-.logoDot {
-  display: inline-block;
-  width: 0.35em;
-  height: 0.35em;
-  border-radius: 50%;
-  background-color: #22D760; /* Malachite */
-  margin-left: 0.15em;
-  margin-bottom: 0.1em;
-  vertical-align: middle;
-  flex-shrink: 0;
-  transition: transform 0.4s var(--ease-spring);
-}
-
-.logo:hover .logoDot {
-  transform: scale(1.5);
+.logo:hover .logoImg {
+  filter: drop-shadow(0 0 10px rgba(34, 215, 96, 0.45));
+  transform: translateY(-1px);
 }
 
 /* ---------- Right-side controls ---------- */

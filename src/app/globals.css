@@ -11,8 +11,8 @@
 
 :root {
   /* Font families – populated by next/font CSS variables */
-  --font-heading:  var(--font-soehne),   'Arial Narrow', sans-serif;
-  --font-body:     var(--font-montreal), 'Arial',        sans-serif;
+  --font-heading:  var(--font-lexend), 'Arial', sans-serif;
+  --font-body:     var(--font-lexend), 'Arial', sans-serif;
 }
 
 /* --------------------------------------------------------------------------
