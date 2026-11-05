@@ -27,6 +27,12 @@
   margin-bottom: clamp(2rem, 4vh, 3.5rem);
 }
 
+.headerTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 1vh, 0.75rem);
+}
+
 .headerTitle {
   font-family: var(--font-heading);
   font-size: clamp(2rem, 4vw, 3.5rem);
@@ -42,9 +48,11 @@
   font-family: var(--font-body);
   font-size: clamp(0.875rem, 1.1vw, 1.05rem);
   font-weight: 500;
+  line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #22D760; /* Malachite */
+  color: #FFFFFF;
+  margin: 0;
 }
 
 /* ─── Services List (No Cards!) ─── */

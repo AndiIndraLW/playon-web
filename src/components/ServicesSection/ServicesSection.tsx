@@ -67,7 +67,13 @@ const fallbackServices: Service[] = [
   },
 ];
 
-export default function ServicesSection() {
+interface ServicesSectionProps {
+  subtitle?: string;
+}
+
+export default function ServicesSection({
+  subtitle = 'Empat kapabilitas, satu strategi yang sama.',
+}: ServicesSectionProps = {}) {
   const [services, setServices] = useState<Service[]>(fallbackServices);
   const [activeId, setActiveId] = useState<string>('01');
 
@@ -106,7 +112,10 @@ export default function ServicesSection() {
       <div className={styles.container}>
         {/* Header row */}
         <div className={styles.headerRow}>
-          <h2 className={styles.headerTitle}>Our Services</h2>
+          <div className={styles.headerTitleGroup}>
+            <h2 className={styles.headerTitle}>Our Services</h2>
+            {subtitle && <p className={styles.headerSubtitle}>{subtitle}</p>}
+          </div>
         </div>
 
         {/* Services List */}

@@ -104,17 +104,28 @@
   margin: 0;
 }
 
+/* ---------- Hero CTA buttons group ---------- */
+.heroButtonGroup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  flex-wrap: wrap;
+}
+
 /* ---------- Hero CTA button ("Im Interested!") ---------- */
 .heroCtaBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.65rem;
   padding: 0.9rem 2.25rem;
   font-family: var(--font-body);
   font-size: clamp(0.875rem, 1.3vw, 1.05rem);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: #000000;
   background-color: #22D760;
   /* Malachite */
@@ -137,6 +148,22 @@
 
 .heroCtaBtn:active {
   transform: translateY(-1px) scale(0.98);
+}
+
+.heroCtaIcon {
+  display: inline-block;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.heroCtaBtn:hover .heroCtaIconRight {
+  transform: translateX(4px);
+}
+
+.heroCtaBtn:hover .heroCtaIconDown {
+  transform: translateY(4px);
 }
 
 /* ============================================================

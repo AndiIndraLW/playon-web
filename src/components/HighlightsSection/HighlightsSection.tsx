@@ -1,56 +1,120 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
+import Link from 'next/link';
 import styles from './HighlightsSection.module.css';
+import { fetchApi, getMediaUrl } from '@/lib/api';
 
 interface CardItem {
-  id: number;
+  id: number | string;
   title: string;
   image: string;
   tags: string[];
+  link?: string;
 }
 
-const highlightCards: CardItem[] = [
+const fallbackHighlights: CardItem[] = [
   {
     id: 1,
     title: 'Cyberpunk Velocity',
     image: '/assets/dummyimghl/dummyimghl1.jpeg',
     tags: ['E-Sports', '3D Motion', '2026'],
+    link: '/works',
   },
   {
     id: 2,
     title: 'Apex Championship',
     image: '/assets/dummyimghl/dummyimghl2.jpg',
     tags: ['Tournament', 'Live Broadcast'],
+    link: '/works',
   },
   {
     id: 3,
     title: 'Neon Rivals Arena',
     image: '/assets/dummyimghl/dummyimghl3.jpg',
     tags: ['VFX', 'Brand Identity'],
+    link: '/works',
   },
   {
     id: 4,
     title: 'Overdrive League',
     image: '/assets/dummyimghl/dummyimghl4.jpg',
     tags: ['Gaming', 'Interactive'],
+    link: '/works',
   },
   {
     id: 5,
     title: 'Phantom Global Series',
     image: '/assets/dummyimghl/dummyimghl5.jpg',
     tags: ['Stage Design', 'Motion'],
+    link: '/works',
   },
   {
     id: 6,
     title: 'Vanguard World Finals',
     image: '/assets/dummyimghl/dummyimghl6.jpg',
     tags: ['Cinematic', 'Production'],
+    link: '/works',
   },
 ];
 
-export default function HighlightsSection() {
+function mapProjectsToCards(items: any[]): CardItem[] {
+  return items.map((item, index) => {
+    const rawTags = Array.isArray(item.tag)
+      ? item.tag
+      : typeof item.tag === 'string'
+      ? [item.tag]
+      : [];
+
+    const tags = [...rawTags];
+    if (item.year && !tags.includes(String(item.year))) {
+      tags.push(String(item.year));
+    }
+    if (tags.length === 0 && item.sub_title) {
+      tags.push(item.sub_title);
+    }
+    if (tags.length === 0) {
+      tags.push('Highlight');
+    }
+
+    const imagePath = item.featured_image || (Array.isArray(item.gallery) && item.gallery[0]) || null;
+    const fallbackImage = fallbackHighlights[index % fallbackHighlights.length]?.image || '/assets/dummyimghl/dummyimghl1.jpeg';
+
+    return {
+      id: item.id || index + 1,
+      title: item.title,
+      image: getMediaUrl(imagePath, fallbackImage),
+      tags,
+      link: '/works',
+    };
+  });
+}
+
+interface HighlightsSectionProps {
+  initialHighlights?: any[];
+}
+
+export default function HighlightsSection({ initialHighlights }: HighlightsSectionProps) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const [cards, setCards] = useState<CardItem[]>(() => {
+    if (initialHighlights && initialHighlights.length > 0) {
+      return mapProjectsToCards(initialHighlights);
+    }
+    return fallbackHighlights;
+  });
+
+  useEffect(() => {
+    async function loadHighlights() {
+      const res = await fetchApi<{ data: any[] }>('/projects/highlights');
+      if (res?.data && res.data.length > 0) {
+        setCards(mapProjectsToCards(res.data));
+      }
+    }
+
+    if (!initialHighlights || initialHighlights.length === 0) {
+      loadHighlights();
+    }
+  }, [initialHighlights]);
 
   const scrollLeft = () => {
     if (trackRef.current) {
@@ -113,8 +177,12 @@ export default function HighlightsSection() {
 
       {/* Slideable cards carousel track */}
       <div className={styles.sliderTrack} ref={trackRef}>
-        {highlightCards.map((card) => (
-          <article key={card.id} className={styles.card}>
+        {cards.map((card) => (
+          <Link
+            key={card.id}
+            href={card.link || '/works'}
+            className={styles.card}
+          >
             <div className={styles.imageWrapper}>
               <img
                 src={card.image}
@@ -134,7 +202,7 @@ export default function HighlightsSection() {
                 ))}
               </div>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
     </section>

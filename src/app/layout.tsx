@@ -17,7 +17,8 @@ const lexend = localFont({
 
 export const metadata: Metadata = {
   title: "PlayOn",
-  description: "PlayOn — built with care.",
+  description:
+    "Events end. We play on. Social media, event organizer, talent & creative dalam satu ekosistem. We Work Like We Play.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

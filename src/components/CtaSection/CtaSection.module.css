@@ -1,0 +1,172 @@
+/* ============================================================
+   CtaSection.module.css — Matched 1:1 to Blog Page CTA Design
+   Palette:
+   Racing Red: #F72C25 | Sunflower Gold: #F7B32B | Malachite: #22D760
+   Powder Petal: #FEE8DC | White Smoke: #F2F2F2 | Black: #000000
+   ============================================================ */
+
+.ctaSection {
+  padding: clamp(4rem, 10vh, 8rem) 0;
+  background: linear-gradient(
+    135deg,
+    #080808 0%,
+    #000 60%
+  );
+  border-top: 1px solid rgba(242, 242, 242, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaSection::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 80% at 50% 50%,
+    rgba(34, 215, 96, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 4vw, 5rem);
+}
+
+.ctaInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ctaEyebrow {
+  font-family: var(--font-body);
+  font-size: clamp(0.75rem, 1vw, 0.875rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #22D760;
+  margin: 0;
+  text-align: center;
+}
+
+.ctaTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #F2F2F2;
+  margin: 0 auto;
+  text-align: center;
+  max-width: 850px;
+}
+
+.ctaButtonGroup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+/* Primary CTA Button — Same as .ctaBtn on Blog Page */
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.1rem 2.25rem;
+  background: #22D760;
+  color: #000;
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 100px;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.ctaBtn:hover {
+  background: #F7B32B;
+  transform: translateX(4px);
+  box-shadow: 0 8px 28px rgba(247, 179, 43, 0.35);
+}
+
+/* Secondary CTA Button — Outline Pill matching Blog Design */
+.ctaBtnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.1rem 2.25rem;
+  background: transparent;
+  color: #F2F2F2;
+  border: 2px solid rgba(242, 242, 242, 0.4);
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 100px;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.ctaBtnSecondary:hover {
+  background: #F7B32B;
+  border-color: #F7B32B;
+  color: #000;
+  transform: translateX(4px);
+  box-shadow: 0 8px 28px rgba(247, 179, 43, 0.35);
+}
+
+.ctaBtnIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.3s ease;
+}
+
+.ctaBtn:hover .ctaBtnIcon,
+.ctaBtnSecondary:hover .ctaBtnIcon {
+  transform: translateX(3px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 640px) {
+  .ctaTitle {
+    font-size: clamp(1.75rem, 7.5vw, 2.5rem);
+  }
+
+  .ctaButtonGroup {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .ctaBtn,
+  .ctaBtnSecondary {
+    justify-content: center;
+    width: 100%;
+  }
+}

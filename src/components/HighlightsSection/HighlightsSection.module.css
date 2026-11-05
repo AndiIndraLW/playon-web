@@ -104,6 +104,8 @@
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
   cursor: pointer;
   user-select: none;
+  text-decoration: none;
+  color: inherit;
 }
 
 .card:hover {
