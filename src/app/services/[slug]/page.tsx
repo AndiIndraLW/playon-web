@@ -435,7 +435,257 @@ const fallbackDetailMap: Record<string, ServiceDetail> = {
     techStack: ['Adobe CC', 'Cinema 4D', 'Unreal Engine', 'Vectorworks Stage Design'],
     turnaround: '4 - 10 Weeks Full Package',
   },
+  'play-on-digital': {
+    id: 'digital',
+    slug: 'play-on-digital',
+    num: '01',
+    title: 'Play-On Digital',
+    subTitle: 'Social Media Management • Pre-On-Post Campaign Rhythm',
+    overviewDescription:
+      'Social media management yang berkonsentrasi pada event. Bukan generalis yang kebetulan pegang event tapi spesialis yang hafal ritme pre-on-post campaign luar kepala.',
+    subServices: [
+      {
+        id: 'sub-1',
+        title: 'Pre-Event Hype & Teaser Campaigns',
+        description:
+          'Membangun antisipasi audiens lewat teaser motion, reveal lineup, dan interactive polls jauh sebelum gate venue dibuka.',
+        image: '/assets/dummyimghl/dummyimghl1.jpeg',
+        badge: 'Pre-Campaign',
+        linkText: 'Visit',
+      },
+      {
+        id: 'sub-2',
+        title: 'Real-Time Live Event Coverage',
+        description:
+          'Koleksi konten kilat real-time: highlights match, reaksi crowd, behind-the-scenes, dan instant stories di hari-H.',
+        image: '/assets/dummyimghl/dummyimghl2.jpg',
+        badge: 'Live Operations',
+        linkText: 'Visit',
+      },
+      {
+        id: 'sub-3',
+        title: 'Post-Event Recall & Highlight Reels',
+        description:
+          'Menjaga percakapan tetap hidup berminggu-minggu setelah event selesai dengan cinematic aftermovie dan impact recaps.',
+        image: '/assets/dummyimghl/dummyimghl3.jpg',
+        badge: 'Post-Campaign',
+        linkText: 'Visit',
+      },
+      {
+        id: 'sub-4',
+        title: 'Multi-Platform Community Distribution',
+        description:
+          'Optimasi format dan distribusi lintas TikTok, Instagram, X, dan YouTube Shorts dengan tone of voice yang tepat.',
+        image: '/assets/dummyimghl/dummyimghl4.jpg',
+        badge: 'Distribution',
+        linkText: 'Visit',
+      },
+    ],
+    featuredImage: '/assets/dummyimghl/dummyimghl1.jpeg',
+    gallery: [
+      '/assets/dummyimghl/dummyimghl1.jpeg',
+      '/assets/dummyimghl/dummyimghl2.jpg',
+      '/assets/dummyimghl/dummyimghl3.jpg',
+    ],
+    deliverables: [
+      'Pre-Event Social Content Calendar & Assets',
+      'Real-Time Live Event Production Team',
+      'Post-Event Aftermovie & Engagement Analytics',
+      'Dedicated Community Management Operations',
+    ],
+    techStack: ['Meta Business Suite', 'TikTok Creative Center', 'Adobe CC', 'CapCut Pro'],
+    turnaround: '2 - 4 Weeks Campaign Run',
+  },
+  'play-on-ground': {
+    id: 'ground',
+    slug: 'play-on-ground',
+    num: '02',
+    title: 'Play-On Ground',
+    subTitle: 'Event Organizer • Show Management • Strategic Touchpoints',
+    overviewDescription:
+      'Event organizer & show management yang mikir seperti brand strategist. Setiap titik di lapangan adalah touchpoint brand, bukan sekadar logistik yang harus dibereskan.',
+    subServices: [
+      {
+        id: 'sub-1',
+        title: 'End-to-End Show Management & Run of Show',
+        description:
+          'Pengaturan rundown menit per menit, cue panggung, koordinasi talent, dan integrasi broadcast multi-kamera.',
+        image: '/assets/dummyimghl/dummyimghl2.jpg',
+        badge: 'Show Direction',
+        linkText: 'Visit',
+      },
+      {
+        id: 'sub-2',
+        title: 'Brand Touchpoint & Experiential Zones',
+        description:
+          'Merancang tata letak booth, interactive experiential zones, dan sensory touchpoints yang memaksimalkan interaksi brand.',
+        image: '/assets/dummyimghl/dummyimghl4.jpg',
+        badge: 'Touchpoint Design',
+        linkText: 'Visit',
+      },
+      {
+        id: 'sub-3',
+        title: 'Arena Crowd Flow & Safety Architecture',
+        description:
+          'Manajemen alur massa, sistem registrasi ticketing, keamanan VIP, dan kenyamanan ribuan penonton arena.',
+        image: '/assets/dummyimghl/dummyimghl5.jpg',
+        badge: 'Crowd Flow',
+        linkText: 'Visit',
+      },
+      {
+        id: 'sub-4',
+        title: 'Stage Production, Lighting & Audio Rigging',
+        description:
+          'Pengaturan rigging panggung stadion, sound system bertekanan tinggi, dan sinkronisasi lighting DMX real-time.',
+        image: '/assets/dummyimghl/dummyimghl3.jpg',
+        badge: 'Production Rig',
+        linkText: 'Visit',
+      },
+    ],
+    featuredImage: '/assets/dummyimghl/dummyimghl2.jpg',
+    gallery: [
+      '/assets/dummyimghl/dummyimghl2.jpg',
+      '/assets/dummyimghl/dummyimghl4.jpg',
+      '/assets/dummyimghl/dummyimghl5.jpg',
+    ],
+    deliverables: [
+      'Full Show Management & Stage Direction',
+      'Spatial Touchpoint Architecture Blueprint',
+      'On-Ground Operational & Security Protocol',
+      'Audio, Lighting & Arena Tech Integration',
+    ],
+    techStack: ['Vectorworks Stage', 'GrandMA DMX', 'vMix Master Rig', 'L-Acoustics Sound'],
+    turnaround: '4 - 8 Weeks Production',
+  },
+  'play-on-people': {
+    id: 'people',
+    slug: 'play-on-people',
+    num: '03',
+    title: 'Play-On People',
+    subTitle: 'Community & Talent Management • Active Brand Assets',
+    overviewDescription:
+      'Community & talent management. Kami bangun komunitas yang jadi aset aktif brand bukan audiens pasif yang menunggu konten diposting.',
+    subServices: [
+      {
+        id: 'sub-1',
+        title: 'Curated Talent & Caster Management',
+        description:
+          'Penyelarasan host, caster esports, shoutcaster, dan gaming KOL dengan karakter brand untuk pembawaan panggung yang berbobot.',
+        image: '/assets/dummyimghl/dummyimghl3.jpg',
+        badge: 'Talent Roster',
+        linkText: 'Visit',
+      },
+      {
+        id: 'sub-2',
+        title: 'Grassroots Community Building & Activation',
+        description:
+          'Membangun ruang interaksi aktif bagi komunitas brand, turnamen komunitas berkala, dan loyal fan ecosystem.',
+        image: '/assets/dummyimghl/dummyimghl5.jpg',
+        badge: 'Community Asset',
+        linkText: 'Visit',
+      },
+      {
+        id: 'sub-3',
+        title: 'VIP & Player Hospitality Operations',
+        description:
+          'Layanan khusus atlet, VIP guest, dan talent lounge untuk memastikan pengalaman on-site kelas satu.',
+        image: '/assets/dummyimghl/dummyimghl6.jpg',
+        badge: 'Hospitality',
+        linkText: 'Visit',
+      },
+      {
+        id: 'sub-4',
+        title: 'Long-term Brand Ambassador Programs',
+        description:
+          'Mengembangkan kontrak kolaborasi berkelanjutan yang mengubah talent menjadi advokat brand autentik.',
+        image: '/assets/dummyimghl/dummyimghl1.jpeg',
+        badge: 'Ambassador Program',
+        linkText: 'Visit',
+      },
+    ],
+    featuredImage: '/assets/dummyimghl/dummyimghl3.jpg',
+    gallery: [
+      '/assets/dummyimghl/dummyimghl3.jpg',
+      '/assets/dummyimghl/dummyimghl5.jpg',
+      '/assets/dummyimghl/dummyimghl6.jpg',
+    ],
+    deliverables: [
+      'Comprehensive Talent Roster & Briefings',
+      'Community Growth Playbook & Discord Ops',
+      'VIP & Athlete Hospitality Roadmap',
+      'Brand Advocacy & Ambassador Framework',
+    ],
+    techStack: ['Talent CRM', 'Discord Community Hub', 'Telegram Broadcast', 'Notion Ops'],
+    turnaround: '3 - 6 Weeks Deployment',
+  },
+  'play-on-creative': {
+    id: 'creative',
+    slug: 'play-on-creative',
+    num: '04',
+    title: 'Play-On Creative',
+    subTitle: 'Creative Hub • Crowd Behavior Psychology • Art Direction',
+    overviewDescription:
+      'Creative hub di balik semua strategi dan eksekusi. Konsep, copywriting, art direction, produksi konten lahir dari pemahaman soal crowd behavior, bukan sekadar estetika di atas kertas.',
+    subServices: [
+      {
+        id: 'sub-1',
+        title: 'Creative Concept & Narrative Storylines',
+        description:
+          'Merumuskan tema besar, tagline memorable, dan narasi emosional yang mengikat seluruh rangkaian acara dari awal hingga akhir.',
+        image: '/assets/dummyimghl/dummyimghl4.jpg',
+        badge: 'Creative Narrative',
+        linkText: 'Visit',
+      },
+      {
+        id: 'sub-2',
+        title: 'Crowd-Psychology Copywriting',
+        description:
+          'Copywriting berenergi tinggi untuk materi siaran, panggung, opening ceremony, hingga media sosial yang memicu respon massa.',
+        image: '/assets/dummyimghl/dummyimghl5.jpg',
+        badge: 'Copywriting Lab',
+        linkText: 'Visit',
+      },
+      {
+        id: 'sub-3',
+        title: 'Art Direction & Key Visual Development',
+        description:
+          'Desain visual terpadu, palet warna, tipografi kinetik, dan aset grafis multi-layer siap cetak dan tayang LED.',
+        image: '/assets/dummyimghl/dummyimghl2.jpg',
+        badge: 'Art Direction',
+        linkText: 'Visit',
+      },
+      {
+        id: 'sub-4',
+        title: 'Motion Design & Kinetic Broadcast Packages',
+        description:
+          'Animasi stingers, bumper, lower thirds, dan visual opening berkecepatan tinggi yang dirancang untuk layar raksasa.',
+        image: '/assets/dummyimghl/dummyimghl6.jpg',
+        badge: 'Motion Systems',
+        linkText: 'Visit',
+      },
+    ],
+    featuredImage: '/assets/dummyimghl/dummyimghl4.jpg',
+    gallery: [
+      '/assets/dummyimghl/dummyimghl4.jpg',
+      '/assets/dummyimghl/dummyimghl5.jpg',
+      '/assets/dummyimghl/dummyimghl2.jpg',
+    ],
+    deliverables: [
+      'Master Creative Deck & Concept Blueprint',
+      'Art Direction Guidelines & Key Visuals',
+      'Event & Broadcast Motion Graphics Package',
+      'High-Adrenaline Copywriting Toolkit',
+    ],
+    techStack: ['Figma', 'Cinema 4D', 'After Effects', 'Unreal Engine 5', 'Midjourney Pro'],
+    turnaround: '3 - 6 Weeks Design Sprint',
+  },
 };
+
+// Slug Aliases
+fallbackDetailMap['digital'] = fallbackDetailMap['play-on-digital'];
+fallbackDetailMap['ground'] = fallbackDetailMap['play-on-ground'];
+fallbackDetailMap['people'] = fallbackDetailMap['play-on-people'];
+fallbackDetailMap['creative'] = fallbackDetailMap['play-on-creative'];
 
 async function getServiceBySlug(slug: string): Promise<ServiceDetail | null> {
   try {

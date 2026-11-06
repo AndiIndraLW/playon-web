@@ -160,6 +160,11 @@ export default async function Footer() {
                 </a>
               </li>
               <li>
+                <Link href="/faq" className={styles.footerLink}>
+                  FAQ
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className={styles.footerLink}>
                   Contact Us
                 </Link>

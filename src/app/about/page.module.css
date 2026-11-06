@@ -377,88 +377,438 @@
 }
 
 /* ============================================================
-   SERVICES ACCORDION ROW — editorial list style
+   APA YANG KAMI KERJAKAN — CAPABILITIES SECTION
    ============================================================ */
-.servicesSection {
-  padding: clamp(5rem, 10vw, 9rem) var(--page-padding, clamp(1.5rem, 5vw, 5rem));
+.capabilitiesSection {
+  position: relative;
   background: #000000;
-  border-top: 1px solid rgba(242, 242, 242, 0.1);
+  padding: clamp(5.5rem, 9vw, 8.5rem) var(--page-padding, clamp(1.5rem, 5vw, 5rem));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
 }
 
-.servicesHeader {
-  max-width: 1300px;
-  margin: 0 auto 4rem;
+.capabilitiesAmbient {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75vw;
+  height: 50vw;
+  max-width: 900px;
+  max-height: 500px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(34, 215, 96, 0.07) 0%, rgba(247, 179, 43, 0.04) 40%, transparent 70%);
+  pointer-events: none;
+}
+
+.capabilitiesContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.capabilitiesHeader {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 2rem;
+  gap: 2.5rem;
+  margin-bottom: clamp(3rem, 5vw, 4.5rem);
   flex-wrap: wrap;
 }
 
-.sectionTitle {
-  font-family: var(--font-heading);
-  font-size: clamp(2.2rem, 4vw, 4rem);
-  line-height: 0.98;
-  color: #ffffff;
-  text-transform: uppercase;
-  margin-top: 0.4rem;
-}
-
-.sectionDesc {
-  font-size: 0.95rem;
-  color: rgba(242, 242, 242, 0.6);
-  max-width: 420px;
-  line-height: 1.6;
-}
-
-.servicesList {
-  max-width: 1300px;
-  margin: 0 auto;
+.capabilitiesTitleGroup {
   display: flex;
   flex-direction: column;
 }
 
-.serviceRow {
-  display: grid;
-  grid-template-columns: 60px 1fr auto;
-  align-items: center;
-  gap: 2rem;
-  padding: 2.25rem 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-  border-radius: 8px;
-  cursor: default;
-}
-
-.serviceRow:last-child {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.serviceRow:hover {
-  background: rgba(34, 215, 96, 0.04);
-  transform: translateX(8px);
-}
-
-.serviceRowNum {
+.capabilitiesTitle {
   font-family: var(--font-heading);
-  font-size: 1.1rem;
+  font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+  line-height: 0.95;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.capabilitiesSummary {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.capabilitiesLead {
+  font-family: var(--font-heading);
+  font-size: clamp(0.88rem, 1.35vw, 1.2rem);
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: #F7B32B;
+  margin: 0;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.capabilitiesDesc {
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  color: rgba(242, 242, 242, 0.65);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── 4-Pillar Grid */
+.capabilitiesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.capabilityCard {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  background: #080808;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(1.75rem, 2.5vw, 2.25rem) clamp(1.25rem, 2vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.45s ease,
+              box-shadow 0.45s ease,
+              background 0.5s ease,
+              opacity 0.4s ease,
+              filter 0.4s ease;
+}
+
+/* Top accent laser beam: sweeps smoothly from left to right on hover */
+.capabilityCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2.5px;
+  background: var(--card-accent, #22D760);
+  box-shadow: 0 0 14px var(--card-accent, #22D760);
+  transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+
+.capabilityCard:hover {
+  transform: translateY(-10px);
+  border-color: var(--card-accent, #22D760);
+  background: radial-gradient(
+    circle at 95% 95%,
+    var(--card-accent-glow, rgba(34, 215, 96, 0.2)) 0%,
+    rgba(16, 16, 16, 0.98) 55%,
+    #080808 100%
+  );
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95),
+              0 0 35px var(--card-accent-glow, rgba(34, 215, 96, 0.25)),
+              inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.capabilityCard:hover::before {
+  width: 100%;
+}
+
+/* Sibling focus: dim inactive cards when hovering the grid on desktop */
+@media (hover: hover) and (min-width: 1025px) {
+  .capabilitiesGrid:hover .capabilityCard:not(:hover) {
+    opacity: 0.42;
+    transform: scale(0.985);
+    filter: grayscale(25%);
+  }
+}
+
+/* Stripe-circle graphic at bottom right of card (Origin & Filosofi motif) */
+.cardSunburst {
+  position: absolute;
+  bottom: -35px;
+  right: -35px;
+  width: 185px;
+  height: 185px;
+  pointer-events: none;
+  opacity: 0.1;
+  z-index: 0;
+  transform-origin: center center;
+  transition: opacity 0.6s ease;
+}
+
+@keyframes sunburstSpin {
+  from {
+    transform: scale(1.35) rotate(0deg);
+  }
+  to {
+    transform: scale(1.35) rotate(360deg);
+  }
+}
+
+.capabilityCard:hover .cardSunburst {
+  opacity: 0.42;
+  animation: sunburstSpin 24s linear infinite;
+}
+
+/* ── Card Header */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cardTag {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--card-accent);
+  display: inline-block;
+  transition: letter-spacing 0.4s ease, transform 0.4s ease, text-shadow 0.4s ease;
+}
+
+.capabilityCard:hover .cardTag {
+  letter-spacing: 0.18em;
+  text-shadow: 0 0 16px var(--card-accent-glow);
+  transform: translateX(4px);
+}
+
+/* ── Card Main */
+.cardMain {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  flex-grow: 1;
+}
+
+.cardTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin: 0 0 1rem 0;
+  letter-spacing: -0.01em;
+}
+
+.cardTitlePrefix {
+  color: #ffffff;
+}
+
+.cardTitleDiscipline {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.4s ease;
+}
+
+.capabilityCard:hover .cardTitleDiscipline {
+  transform: translateX(4px);
+  text-shadow: 0 0 24px var(--card-accent-glow);
+}
+
+.cardHeadline {
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 1.1vw, 1rem);
+  font-weight: 600;
+  line-height: 1.45;
+  color: #ffffff;
+  margin: 0 0 1.25rem 0;
+}
+
+.cardDivider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-bottom: 1.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s ease;
+}
+
+.cardDivider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--card-accent), transparent);
+  transition: left 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.capabilityCard:hover .cardDivider::after {
+  left: 120%;
+}
+
+.cardBody {
+  font-size: clamp(0.84rem, 0.95vw, 0.92rem);
+  color: rgba(242, 242, 242, 0.65);
+  line-height: 1.65;
+  margin: 0;
+  transition: color 0.4s ease;
+}
+
+.capabilityCard:hover .cardBody {
+  color: rgba(242, 242, 242, 0.88);
+}
+
+/* ── Responsive adjustments */
+@media (max-width: 1100px) {
+  .capabilitiesGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .capabilitiesGrid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .capabilitiesHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .capabilitiesLead {
+    white-space: normal;
+  }
+
+  .capabilityCard {
+    padding: 1.75rem 1.5rem;
+  }
+}
+
+/* ============================================================
+   PRINSIP KAMI SECTION — Minimalist Editorial (Non-card)
+   ============================================================ */
+.principlesSection {
+  position: relative;
+  background: #000000;
+  padding: clamp(4.5rem, 7vw, 6.5rem) var(--page-padding, clamp(1.5rem, 5vw, 5rem));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.principlesContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.principlesHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+  max-width: none;
+}
+
+.principlesTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+
+.principlesLead {
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  line-height: 1.5;
+  color: rgba(242, 242, 242, 0.65);
+  margin: 0;
+  max-width: none;
+  white-space: nowrap;
+}
+
+/* Minimalist Editorial Row List (Non-card) */
+.principlesList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.principleRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(110px, 12vw, 135px) 1fr;
+  align-items: baseline;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  padding: clamp(1.1rem, 1.6vw, 1.45rem) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.3s ease;
+}
+
+.principleRow:hover {
+  border-bottom-color: rgba(34, 215, 96, 0.45);
+}
+
+.principleMain {
+  display: flex;
+  align-items: baseline;
+  flex-shrink: 0;
+}
+
+.principleTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 1.4vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.principleRow:hover .principleTitle {
   color: #22D760;
 }
 
-.serviceRowTitle {
-  font-family: var(--font-heading);
-  font-size: clamp(1.3rem, 2.2vw, 1.9rem);
-  color: #ffffff;
-  text-transform: uppercase;
+.principleContent {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
 }
 
-.serviceRowTag {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: rgba(242, 242, 242, 0.45);
-  text-align: right;
+.principleDesc {
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  line-height: 1.5;
+  color: rgba(242, 242, 242, 0.8);
+  margin: 0;
+  max-width: none;
   white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .principlesLead {
+    white-space: normal;
+  }
+
+  .principleDesc {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 768px) {
+  .principleRow {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    padding: 1rem 0;
+  }
 }
 
 /* ============================================================
@@ -705,26 +1055,6 @@
   max-width: 900px;
 }
 
-.networkEyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #22D760;
-  margin-bottom: 1rem;
-}
-
-.networkDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #22D760;
-  box-shadow: 0 0 10px #22D760;
-}
-
 .networkTitle {
   font-family: var(--font-heading);
   font-size: clamp(2.2rem, 4.5vw, 4rem);
@@ -838,80 +1168,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-/* ============================================================
-   CTA SECTION
-   ============================================================ */
-.ctaSection {
-  padding: clamp(5rem, 10vw, 9rem) var(--page-padding, clamp(1.5rem, 5vw, 5rem));
-  background: #000000;
-  border-top: 1px solid rgba(242, 242, 242, 0.1);
-  position: relative;
-  text-align: center;
-  overflow: hidden;
-}
-
-.ctaGlow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 60vw;
-  height: 60vw;
-  max-width: 700px;
-  max-height: 700px;
-  background: radial-gradient(circle, rgba(34, 215, 96, 0.14) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.ctaInner {
-  position: relative;
-  z-index: 1;
-  max-width: 920px;
-  margin: 0 auto;
-}
-
-.ctaTitle {
-  font-family: var(--font-heading);
-  font-size: clamp(2.6rem, 6vw, 5.5rem);
-  line-height: 0.95;
-  color: #ffffff;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-}
-
-.ctaSubtext {
-  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
-  color: rgba(242, 242, 242, 0.65);
-  margin-bottom: 3rem;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.ctaBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1.25rem 3rem;
-  background: #22D760;
-  color: #000000;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  border-radius: 9999px;
-  box-shadow: 0 0 40px rgba(34, 215, 96, 0.4);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ctaBtn:hover {
-  background: var(--color-sunflower-gold);
-  color: #000000;
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 12px 45px rgba(247, 179, 43, 0.4);
 }
 
 /* ============================================================

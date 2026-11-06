@@ -1,7 +1,9 @@
+import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import styles from './page.module.css';
 import ScrollRevealText from '@/components/ScrollRevealText';
+import CtaSection from '@/components/CtaSection';
 
 export const metadata: Metadata = {
   title: 'About Us | PlayOn',
@@ -19,6 +21,24 @@ const stats = [
   { num: '120+', label: 'Projects delivered' },
   { num: '15', label: 'International awards' },
   { num: '100%', label: 'Real-time precision' },
+];
+
+const principles = [
+  {
+    title: 'ALL IN',
+    description:
+      'Tidak ada half-effort. Brief dimainkan sepenuhnya atau tidak sama sekali.',
+  },
+  {
+    title: 'ALWAYS ON',
+    description:
+      'Brand tidak tidur saat event selesai. Narasi terus hidup, sebelum dan jauh setelah panggung mati lampu.',
+  },
+  {
+    title: 'ON POINT',
+    description:
+      'Detail tidak pernah diabaikan karena "sudah cukup baik." Good enough bukan standar kami.',
+  },
 ];
 
 const teamMembers = [
@@ -42,21 +62,46 @@ const teamMembers = [
   },
 ];
 
-const pillars = [
+const capabilities = [
   {
-    num: '01',
-    heading: 'Live Stage Telemetry',
-    body: 'Real-time data feeds transformed into broadcast-ready HUDs and dynamic spectator visuals.',
+    code: 'DIGITAL',
+    slug: 'play-on-digital',
+    badge: 'Pre • On •\nPost Campaign',
+    headline: 'Social media management yang berkonsentrasi pada event.',
+    description:
+      'Bukan generalis yang kebetulan pegang event tapi spesialis yang hafal ritme pre-on-post campaign luar kepala.',
+    accent: '#22D760',
+    accentGlow: 'rgba(34, 215, 96, 0.25)',
   },
   {
-    num: '02',
-    heading: 'Virtual Stage Environments',
-    body: 'Photorealistic 3D sets rendered live via Unreal Engine with precision camera tracking.',
+    code: 'GROUND',
+    slug: 'play-on-ground',
+    badge: 'Touchpoint &\nShow Strategy',
+    headline: 'Event organizer & show management yang mikir seperti brand strategist.',
+    description:
+      'Setiap titik di lapangan adalah touchpoint brand, bukan sekadar logistik yang harus dibereskan.',
+    accent: '#F7B32B',
+    accentGlow: 'rgba(247, 179, 43, 0.25)',
   },
   {
-    num: '03',
-    heading: 'Kinetic Motion Toolkits',
-    body: 'Full graphic packages for broadcasts, opening ceremonies, and custom trophy reveals.',
+    code: 'PEOPLE',
+    slug: 'play-on-people',
+    badge: 'Community &\nTalent Ecosystem',
+    headline: 'Community & talent management.',
+    description:
+      'Kami bangun komunitas yang jadi aset aktif brand bukan audiens pasif yang menunggu konten diposting.',
+    accent: '#FEE8DC',
+    accentGlow: 'rgba(254, 232, 220, 0.22)',
+  },
+  {
+    code: 'CREATIVE',
+    slug: 'play-on-creative',
+    badge: 'Crowd Behavior &\nDirection',
+    headline: 'Creative hub di balik semua strategi dan eksekusi.',
+    description:
+      'Konsep, copywriting, art direction, produksi konten lahir dari pemahaman soal crowd behavior, bukan sekadar estetika di atas kertas.',
+    accent: '#F72C25',
+    accentGlow: 'rgba(247, 44, 37, 0.25)',
   },
 ];
 
@@ -79,12 +124,22 @@ const MARQUEE_ITEMS = [
   'Events End. We Play On.',
 ];
 
-function SunburstOverlay({ color, style }: { color: string; style?: React.CSSProperties }) {
+function SunburstOverlay({
+  color,
+  style,
+  className,
+}: {
+  color: string;
+  style?: React.CSSProperties;
+  className?: string;
+}) {
   const count = 52;
   return (
     <svg
       viewBox="0 0 300 300"
       fill="none"
+      className={className}
+      aria-hidden="true"
       style={{
         position: 'absolute',
         width: '72%',
@@ -275,6 +330,33 @@ export default function AboutPage() {
       </section>
 
       {/* ═══════════════════════════════════════════════
+          PRINSIP KAMI SECTION
+      ═══════════════════════════════════════════════ */}
+      <section className={styles.principlesSection} aria-label="Prinsip Kami">
+        <div className={styles.principlesContainer}>
+          <div className={styles.principlesHeader}>
+            <h2 className={styles.principlesTitle}>Prinsip Kami</h2>
+            <p className={styles.principlesLead}>
+              Tiga pegangan tanpa kompromi dalam setiap brief dan panggung yang kami eksekusi.
+            </p>
+          </div>
+
+          <div className={styles.principlesList}>
+            {principles.map((item, index) => (
+              <div key={index} className={styles.principleRow}>
+                <div className={styles.principleMain}>
+                  <h3 className={styles.principleTitle}>{item.title}</h3>
+                </div>
+                <div className={styles.principleContent}>
+                  <p className={styles.principleDesc}>{item.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════
           STATS BAND — Sunflower Gold background
       ═══════════════════════════════════════════════ */}
       <div className={styles.statsBand}>
@@ -287,6 +369,90 @@ export default function AboutPage() {
           ))}
         </div>
       </div>
+
+      {/* ═══════════════════════════════════════════════
+          APA YANG KAMI KERJAKAN (OUR 4 CORE DISCIPLINES)
+      ═══════════════════════════════════════════════ */}
+      <section className={styles.capabilitiesSection} aria-label="Apa Yang Kami Kerjakan">
+        <div className={styles.capabilitiesAmbient} aria-hidden="true" />
+        <div className={styles.capabilitiesContainer}>
+          <div className={styles.capabilitiesHeader}>
+            <div className={styles.capabilitiesTitleGroup}>
+              <h2 className={styles.capabilitiesTitle}>
+                Apa Yang<br />Kami Kerjakan
+              </h2>
+            </div>
+            <div className={styles.capabilitiesSummary}>
+              <p className={styles.capabilitiesLead}>
+                Empat kapabilitas, satu strategi yang sama.
+              </p>
+              <p className={styles.capabilitiesDesc}>
+                Kami tidak memisahkan antara strategi digital, panggung lapangan, ekosistem talent, dan ide kreatif. Semuanya saling mengunci untuk memastikan brand beresonansi jauh sebelum, saat, dan sesudah panggung selesai.
+              </p>
+            </div>
+          </div>
+
+          <div className={styles.capabilitiesGrid}>
+            {capabilities.map((item, idx) => (
+              <Link
+                key={idx}
+                href={`/services/${item.slug}`}
+                className={styles.capabilityCard}
+                style={
+                  {
+                    '--card-accent': item.accent,
+                    '--card-accent-glow': item.accentGlow,
+                  } as React.CSSProperties
+                }
+                aria-label={`Explore ${item.code} — ${item.headline}`}
+              >
+                {/* Stripe-Circle Graphic in Background (Right Bottom) */}
+                <SunburstOverlay
+                  color={item.accent}
+                  className={styles.cardSunburst}
+                  style={{
+                    width: '185px',
+                    height: '185px',
+                    bottom: '-35px',
+                    right: '-35px',
+                    top: 'auto',
+                    left: 'auto',
+                    zIndex: 0,
+                  }}
+                />
+
+                {/* Card Top Eyebrow */}
+                <div className={styles.cardHeader}>
+                  <span className={styles.cardTag}>
+                    {item.badge.split('\n').map((line, lIdx) => (
+                      <React.Fragment key={lIdx}>
+                        {lIdx > 0 && <br />}
+                        {line}
+                      </React.Fragment>
+                    ))}
+                  </span>
+                </div>
+
+                {/* Card Main Content */}
+                <div className={styles.cardMain}>
+                  <h3 className={styles.cardTitle}>
+                    <span className={styles.cardTitlePrefix}>PLAY-ON </span>
+                    <span className={styles.cardTitleDiscipline} style={{ color: item.accent }}>
+                      {item.code}
+                    </span>
+                  </h3>
+
+                  <p className={styles.cardHeadline}>{item.headline}</p>
+
+                  <div className={styles.cardDivider} />
+
+                  <p className={styles.cardBody}>{item.description}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ═══════════════════════════════════════════════
           OUR TEAM SECTION
@@ -338,10 +504,6 @@ export default function AboutPage() {
         <div className={styles.networkGlow} aria-hidden="true" />
         <div className={styles.networkContainer}>
           <div className={styles.networkHeader}>
-            <div className={styles.networkEyebrow}>
-              <span className={styles.networkDot} />
-              <span>Partner Ecosystem</span>
-            </div>
             <h2 className={styles.networkTitle}>
               PLAY-ON Network <span className={styles.networkTitleSub}>— Kapabilitas Diperluas</span>
             </h2>
@@ -382,24 +544,7 @@ export default function AboutPage() {
       {/* ═══════════════════════════════════════════════
           CTA SECTION
       ═══════════════════════════════════════════════ */}
-      <section className={styles.ctaSection}>
-        <div className={styles.ctaGlow} aria-hidden="true" />
-        <div className={styles.ctaInner}>
-          <h2 className={styles.ctaTitle}>
-            Punya event yang<br /> deserve lebih dari sekadar "selesai"?
-          </h2>
-          <p className={styles.ctaSubtext}>
-            Hubungi Kami
-          </p>
-          <Link href="/contact" className={styles.ctaBtn} id="about-cta-btn">
-            <span>Let's Play</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </Link>
-        </div>
-      </section>
+      <CtaSection />
     </main>
   );
 }

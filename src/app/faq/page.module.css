@@ -1,0 +1,420 @@
+/* ==========================================================================
+   PLAYON — FAQ PAGE STYLES (NON-CARD EDITORIAL DESIGN)
+   Philosophy: Clean, typography-first, minimalist horizontal rule dividers
+   Colors: Black #000000 | Malachite #22D760 | White Smoke #F2F2F2
+   ========================================================================== */
+
+.page {
+  min-height: 100vh;
+  background-color: #000000;
+  color: #F2F2F2;
+  position: relative;
+  padding-top: clamp(6.5rem, 12vh, 8.5rem);
+  padding-bottom: 0;
+  overflow-x: hidden;
+  font-family: var(--font-heading);
+}
+
+/* Subtle background aura */
+.glowSpot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(900px, 95vw);
+  height: 400px;
+  background: radial-gradient(circle, rgba(34, 215, 96, 0.06) 0%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --------------------------------------------------------------------------
+   HERO / HEADER
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--page-padding) clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid rgba(242, 242, 242, 0.08);
+}
+
+.heroInner {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.headline {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: 1.25rem;
+}
+
+.accentText {
+  color: #22D760;
+}
+
+.heroSubtext {
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.65;
+  color: rgba(242, 242, 242, 0.65);
+  max-width: 720px;
+}
+
+/* --------------------------------------------------------------------------
+   CONTENT CONTAINER
+   -------------------------------------------------------------------------- */
+.contentContainer {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 4vw, 4rem) var(--page-padding) clamp(4rem, 8vw, 6rem);
+}
+
+.faqWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   EDITORIAL ACTION BAR
+   -------------------------------------------------------------------------- */
+.actionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.totalCount {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(242, 242, 242, 0.5);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.expandCollapseBtn {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(242, 242, 242, 0.6);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.4rem 0.2rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.expandCollapseBtn:hover {
+  color: #22D760;
+}
+
+/* --------------------------------------------------------------------------
+   FAQ NON-CARD EDITORIAL LIST (DIVIDER / ROW DESIGN)
+   -------------------------------------------------------------------------- */
+.faqList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(242, 242, 242, 0.12);
+}
+
+.faqItem {
+  background: transparent;
+  border-bottom: 1px solid rgba(242, 242, 242, 0.12);
+  transition: border-color 0.25s ease;
+}
+
+.faqItem:hover {
+  border-color: rgba(242, 242, 242, 0.28);
+}
+
+.itemOpen {
+  border-color: rgba(34, 215, 96, 0.45);
+}
+
+/* Question Button */
+.faqQuestionBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.4rem, 2.5vw, 2rem) 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+}
+
+.questionLeft {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(1.2rem, 3vw, 2.5rem);
+  flex: 1;
+}
+
+/* Editorial Index Number (No box/card badge) */
+.itemNumber {
+  font-family: var(--font-heading);
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  font-weight: 600;
+  color: #22D760;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  width: 2.2ch;
+}
+
+/* Question Headline */
+.questionText {
+  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease;
+}
+
+.faqQuestionBtn:hover .questionText {
+  color: #22D760;
+}
+
+.itemOpen .questionText {
+  color: #ffffff;
+}
+
+/* Minimalist Cross / Plus Toggle Indicator */
+.toggleIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: rgba(242, 242, 242, 0.55);
+  transition: color 0.2s ease;
+}
+
+.faqQuestionBtn:hover .toggleIcon {
+  color: #22D760;
+}
+
+.itemOpen .toggleIcon {
+  color: #22D760;
+}
+
+.iconSvg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.iconRotated {
+  transform: rotate(45deg);
+}
+
+/* --------------------------------------------------------------------------
+   ANSWER SECTION
+   -------------------------------------------------------------------------- */
+.faqAnswerWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.answerOpen {
+  grid-template-rows: 1fr;
+}
+
+.faqAnswerContent {
+  overflow: hidden;
+  padding: 0;
+}
+
+.answerOpen .faqAnswerContent {
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  padding-left: clamp(2.6rem, 5vw, 4.5rem);
+}
+
+.answerText {
+  font-size: clamp(1.02rem, 1.2vw, 1.125rem);
+  line-height: 1.8;
+  color: rgba(242, 242, 242, 0.8);
+  font-weight: 350;
+  max-width: 800px;
+}
+
+.answerParagraph {
+  margin-top: 0.85rem;
+}
+
+.answerLead {
+  font-size: clamp(1.02rem, 1.2vw, 1.125rem);
+  line-height: 1.75;
+  color: rgba(242, 242, 242, 0.8);
+  margin-bottom: 1.25rem;
+  max-width: 800px;
+}
+
+/* Process Timeline (Question 6 - Non-card design) */
+.processSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-top: 1.25rem;
+  border-left: 1.5px solid rgba(34, 215, 96, 0.35);
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.processStepRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  position: relative;
+}
+
+.processStepHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.processStepNum {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #22D760;
+  font-family: var(--font-heading);
+  letter-spacing: 0.05em;
+}
+
+.processStepTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.processStepDesc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(242, 242, 242, 0.65);
+}
+
+/* Inline Email & Action Links (Question 12) */
+.inlineEmailLink {
+  color: #22D760;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.inlineEmailLink:hover {
+  color: #ffffff;
+}
+
+.ctaActionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.textActionLink,
+.textActionLinkSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.7rem 1.35rem;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.textActionLink {
+  background-color: #22D760;
+  color: #000000;
+}
+
+.textActionLink:hover {
+  background-color: #2be86c;
+  transform: translateY(-1px);
+}
+
+.textActionLinkSecondary {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+  border: 1px solid rgba(242, 242, 242, 0.15);
+}
+
+.textActionLinkSecondary:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(242, 242, 242, 0.3);
+  transform: translateY(-1px);
+}
+
+.btnIcon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .faqQuestionBtn {
+    padding: 1.25rem 0;
+    gap: 1rem;
+  }
+
+  .questionLeft {
+    gap: 0.85rem;
+  }
+
+  .questionText {
+    font-size: 1.05rem;
+  }
+
+  .itemNumber {
+    font-size: 0.85rem;
+  }
+
+  .answerOpen .faqAnswerContent {
+    padding-left: 0;
+    padding-bottom: 1.5rem;
+  }
+
+  .answerText,
+  .answerLead {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .processSteps {
+    padding-left: 1rem;
+  }
+
+  .ctaActionRow {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .textActionLink,
+  .textActionLinkSecondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
