@@ -14,14 +14,23 @@ interface SubService {
   linkText?: string;
 }
 
+interface CapabilityApiItem {
+  id?: string | number;
+  image?: string | null;
+  title?: string;
+  description?: string;
+}
+
 interface ServiceApiItem {
   id: number | string;
   slug: string;
   title: string;
   sub_title?: string;
   featured_image?: string;
-  gallery?: string[];
+  gallery?: string[] | Record<string, string> | null;
   description?: string;
+  overview_subtitle?: string | null;
+  capabilities?: CapabilityApiItem[] | null;
 }
 
 interface ServiceDetail {
@@ -694,9 +703,38 @@ async function getServiceBySlug(slug: string): Promise<ServiceDetail | null> {
       const item = res.data;
       const fallback = fallbackDetailMap[slug] || fallbackDetailMap['e-sports-arena-broadcast'];
 
-      const gallery = Array.isArray(item.gallery) && item.gallery.length > 0
-        ? item.gallery.map(g => getMediaUrl(g, fallback.featuredImage))
-        : fallback.gallery;
+      const rawGallery = Array.isArray(item.gallery)
+        ? item.gallery
+        : item.gallery && typeof item.gallery === 'object'
+          ? Object.values(item.gallery)
+          : [];
+
+      const mappedGallery = rawGallery
+        .filter((g): g is string => typeof g === 'string' && g.trim().length > 0)
+        .map((g) => getMediaUrl(g, fallback.featuredImage));
+
+      const gallery = mappedGallery.length > 0 ? mappedGallery : fallback.gallery;
+
+      const overviewSubtitle =
+        item.overview_subtitle?.trim() ||
+        (item.description ? item.description.replace(/<[^>]*>/g, '').trim() : '') ||
+        fallback.overviewDescription;
+
+      const mappedCapabilities: SubService[] = Array.isArray(item.capabilities)
+        ? item.capabilities
+            .filter((cap) => cap && (cap.title || cap.description || cap.image))
+            .map((cap, idx) => ({
+              id: String(cap.id || `cap-${idx + 1}`),
+              title: cap.title || '',
+              description: cap.description || '',
+              image: getMediaUrl(
+                cap.image,
+                fallback.subServices[idx % fallback.subServices.length]?.image || fallback.featuredImage
+              ),
+            }))
+        : [];
+
+      const subServices = mappedCapabilities.length > 0 ? mappedCapabilities : fallback.subServices;
 
       return {
         id: String(item.id),
@@ -704,8 +742,8 @@ async function getServiceBySlug(slug: string): Promise<ServiceDetail | null> {
         num: fallback.num || '01',
         title: item.title,
         subTitle: item.sub_title || fallback.subTitle,
-        overviewDescription: item.description ? item.description.replace(/<[^>]*>/g, '') : fallback.overviewDescription,
-        subServices: fallback.subServices,
+        overviewDescription: overviewSubtitle,
+        subServices,
         featuredImage: getMediaUrl(item.featured_image, fallback.featuredImage),
         gallery,
         deliverables: fallback.deliverables,
@@ -834,8 +872,7 @@ export default async function SingleServicePage({
     notFound();
   }
 
-  // Maximum 6 sub-services
-  const displaySubServices = (service.subServices || []).slice(0, 6);
+  const displaySubServices = service.subServices || [];
 
   return (
     <main className={styles.page}>

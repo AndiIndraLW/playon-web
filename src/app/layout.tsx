@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { PageTransition } from "@/components/PageTransition";
 
 /**
  * Lexend — site-wide font (variable, weights 100–900)
@@ -25,9 +26,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${lexend.variable}`}>
       <body>
-        <Header />
-        {children}
-        <Footer />
+        <PageTransition>
+          <Header />
+          {children}
+          <Footer />
+        </PageTransition>
       </body>
     </html>
   );

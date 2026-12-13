@@ -7,14 +7,22 @@ interface CtaSectionProps {
   whatsappUrl?: string;
   whatsappNumber?: string;
   emailAddress?: string;
+  whatsappButtonText?: string;
 }
 
 export default function CtaSection({
   eyebrow = 'Punya event yang deserve lebih dari sekadar "selesai"?',
-  title = 'Work All In. Play to Win.',
+  title = (
+  <>
+    Work All In.
+    <br />
+    Play to Win.
+  </>
+),
   whatsappUrl,
   whatsappNumber = '6281234567890',
   emailAddress = 'hello@playon.agency',
+  whatsappButtonText = 'Konsultasi Gratis',
 }: CtaSectionProps) {
   const finalWhatsappUrl =
     whatsappUrl ||
@@ -43,7 +51,7 @@ export default function CtaSection({
               className={styles.ctaBtn}
               id="cta-whatsapp-btn"
             >
-              <span>chat via whatsapp</span>
+              <span>{whatsappButtonText}</span>
               <svg
                 className={styles.ctaBtnIcon}
                 viewBox="0 0 24 24"

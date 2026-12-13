@@ -66,14 +66,30 @@ export default function RecentProjectsSection() {
     async function loadProjects() {
       const res = await fetchApi<{ data: any[] }>('/projects');
       if (res?.data && res.data.length > 0) {
-        const mapped: ProjectItem[] = res.data.map((item, idx) => ({
-          id: item.id || idx + 1,
-          title: item.title,
-          category: item.sub_title || (Array.isArray(item.tag) ? item.tag.join(' • ') : item.tag || 'Project'),
-          year: String(item.year || ''),
-          image: getMediaUrl(item.featured_image, '/assets/dummyimghl/dummyimghl1.jpeg'),
-          link: '/works',
-        }));
+        const mapped: ProjectItem[] = res.data.map((item, idx) => {
+          const relationTags = Array.isArray(item.tags)
+            ? item.tags
+                .map((t: any) => (typeof t === 'string' ? t.trim() : typeof t?.name === 'string' ? t.name.trim() : ''))
+                .filter(Boolean)
+            : [];
+          const legacyTags = Array.isArray(item.tag)
+            ? item.tag
+                .map((t: unknown) => (typeof t === 'string' ? t.trim() : ''))
+                .filter(Boolean)
+            : typeof item.tag === 'string' && item.tag.trim().length > 0
+              ? [item.tag.trim()]
+              : [];
+          const tags = relationTags.length > 0 ? relationTags : legacyTags;
+
+          return {
+            id: item.id || idx + 1,
+            title: item.title,
+            category: item.sub_title || tags.join(' • '),
+            year: String(item.year || ''),
+            image: getMediaUrl(item.featured_image, '/assets/dummyimghl/dummyimghl1.jpeg'),
+            link: '/works',
+          };
+        });
         setProjects(mapped);
       }
     }
@@ -115,7 +131,9 @@ export default function RecentProjectsSection() {
 
               <div className={styles.projectRight}>
                 <div className={styles.projectMeta}>
-                  <span className={styles.projectCategory}>{project.category}</span>
+                  {project.category && (
+                    <span className={styles.projectCategory}>{project.category}</span>
+                  )}
                   <span className={styles.projectYear}>{project.year}</span>
                 </div>
               </div>

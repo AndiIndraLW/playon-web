@@ -116,7 +116,7 @@ const fallbackProjects: ProjectItem[] = [
   },
 ];
 
-const CATEGORIES = [
+const FALLBACK_CATEGORIES = [
   'All',
   'E-Sports & Arena Broadcast',
   'Brand Experience & Motion',
@@ -125,8 +125,30 @@ const CATEGORIES = [
   'Global Gaming Broadcast',
 ];
 
+interface TagApiItem {
+  id: number | string;
+  name: string;
+  slug: string;
+}
+
+function stripHtml(html?: string | null): string {
+  if (!html) return '';
+  return html
+    .replace(/<\/p>\s*<p[^>]*>/gi, '\n\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]*>?/gm, '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .trim();
+}
+
 export default function WorksPage() {
   const [projects, setProjects] = useState<ProjectItem[]>(fallbackProjects);
+  const [categories, setCategories] = useState<string[]>(FALLBACK_CATEGORIES);
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [viewMode] = useState<'grid' | 'list'>('grid');
   const [selectedProjectModal, setSelectedProjectModal] = useState<ProjectItem | null>(null);
@@ -135,19 +157,47 @@ export default function WorksPage() {
   const [hoveredListImg, setHoveredListImg] = useState<string | null>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
-  // Load project list from API
+  // Load project list and registered tags from API
   useEffect(() => {
-    async function loadProjects() {
+    async function loadData() {
       try {
-        const res = await fetchApi<{ data: any[] }>('/projects');
-        if (res?.data && res.data.length > 0) {
-          const mapped: ProjectItem[] = res.data.map((item, idx) => {
+        const [projectsRes, tagsRes] = await Promise.all([
+          fetchApi<{ data: any[] }>('/projects'),
+          fetchApi<{ data: TagApiItem[] }>('/tags'),
+        ]);
+
+        if (tagsRes && Array.isArray(tagsRes.data)) {
+          const registeredTags = Array.from(
+            new Set(
+              tagsRes.data
+                .map((t) => t?.name?.trim())
+                .filter((name): name is string => Boolean(name))
+            )
+          );
+          setCategories(['All', ...registeredTags]);
+        }
+
+        if (projectsRes?.data && projectsRes.data.length > 0) {
+          const mapped: ProjectItem[] = projectsRes.data.map((item, idx) => {
             const fallback = fallbackProjects[idx % fallbackProjects.length];
-            const tags = Array.isArray(item.tag)
+            const relationTags = Array.isArray(item.tags)
+              ? item.tags
+                  .map((t: any) => (typeof t === 'string' ? t : t?.name))
+                  .filter((name: unknown): name is string => typeof name === 'string' && name.trim().length > 0)
+              : null;
+
+            const legacyTags = Array.isArray(item.tag)
               ? item.tag
-              : typeof item.tag === 'string'
-                ? [item.tag]
-                : fallback.tag;
+                  .map((t: unknown) => (typeof t === 'string' ? t.trim() : ''))
+                  .filter(Boolean)
+              : typeof item.tag === 'string' && item.tag.trim().length > 0
+                ? [item.tag.trim()]
+                : [];
+
+            const tags =
+              relationTags && relationTags.length > 0
+                ? relationTags
+                : legacyTags;
 
             const gallery = Array.isArray(item.gallery)
               ? item.gallery.map((g: string) => getMediaUrl(g, fallback.featured_image))
@@ -168,10 +218,10 @@ export default function WorksPage() {
           setProjects(mapped);
         }
       } catch (err) {
-        console.warn('Failed to load projects from API, using fallback data:', err);
+        console.warn('Failed to load works data from API, using fallback data:', err);
       }
     }
-    loadProjects();
+    loadData();
   }, []);
 
   // Track mouse position for list view floating image
@@ -184,8 +234,7 @@ export default function WorksPage() {
     return projects.filter((item) => {
       return (
         activeCategory === 'All' ||
-        item.tag.some((t) => t.toLowerCase() === activeCategory.toLowerCase()) ||
-        item.sub_title.toLowerCase().includes(activeCategory.toLowerCase())
+        item.tag.some((t) => t.trim().toLowerCase() === activeCategory.trim().toLowerCase())
       );
     });
   }, [projects, activeCategory]);
@@ -225,9 +274,11 @@ export default function WorksPage() {
             </div>
             <div className={styles.spotlightContent}>
               <div className={styles.spotlightMeta}>
-                <span className={styles.spotlightTag}>
-                  {spotlightProject.tag[0] || 'Featured Showcase'}
-                </span>
+                {spotlightProject.tag.length > 0 && (
+                  <span className={styles.spotlightTag}>
+                    {spotlightProject.tag[0]}
+                  </span>
+                )}
                 <span className={styles.spotlightYear}>{spotlightProject.year}</span>
               </div>
               <h2 className={styles.spotlightTitle}>{spotlightProject.title}</h2>
@@ -263,7 +314,7 @@ export default function WorksPage() {
       <section className={styles.controlsBar} aria-label="Filter works">
         {/* Category Pills */}
         <div className={styles.categoryPills}>
-          {CATEGORIES.map((cat) => (
+          {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
@@ -312,9 +363,11 @@ export default function WorksPage() {
                     loading="lazy"
                   />
                   <div className={styles.cardBadgeGroup}>
-                    <span className={styles.cardTag}>
-                      {project.tag[0] || 'Project'}
-                    </span>
+                    {project.tag.length > 0 && (
+                      <span className={styles.cardTag}>
+                        {project.tag[0]}
+                      </span>
+                    )}
                     <span className={styles.cardYear}>{project.year}</span>
                   </div>
                 </div>
@@ -462,12 +515,12 @@ export default function WorksPage() {
               <h2 className={styles.modalTitle}>{selectedProjectModal.title}</h2>
               <p className={styles.modalSubTitle}>{selectedProjectModal.sub_title}</p>
 
-              {/* Main Content Grid: Overview & Specs */}
+              {/* Main Content: Overview */}
               <div className={styles.modalContentGrid}>
                 <div className={styles.modalMainCol}>
                   <div className={styles.modalSection}>
                     <h3 className={styles.modalSectionHeading}>Project Overview</h3>
-                    <p className={styles.modalDesc}>{selectedProjectModal.description}</p>
+                    <p className={styles.modalDesc}>{stripHtml(selectedProjectModal.description)}</p>
                   </div>
 
                   <div className={styles.modalSection}>
@@ -475,30 +528,6 @@ export default function WorksPage() {
                     <p className={styles.modalDesc}>
                       PlayOn provided end-to-end creative direction, zero-latency graphic telemetry pipelines, and customized broadcast packages. Every visual asset was optimized to perform flawlessly under high-stress live arena conditions.
                     </p>
-                  </div>
-                </div>
-
-                <div className={styles.modalSidebar}>
-                  <div className={styles.modalSpecItem}>
-                    <span className={styles.modalSpecLabel}>Category</span>
-                    <span className={styles.modalSpecValue}>{selectedProjectModal.tag.join(', ')}</span>
-                  </div>
-
-                  <div className={styles.modalSpecItem}>
-                    <span className={styles.modalSpecLabel}>Release Year</span>
-                    <span className={styles.modalSpecValue}>{selectedProjectModal.year}</span>
-                  </div>
-
-                  <div className={styles.modalSpecItem}>
-                    <span className={styles.modalSpecLabel}>Services Provided</span>
-                    <span className={styles.modalSpecValue}>
-                      Arena Broadcast, Real-Time Graphics, Kinetic Motion, 3D VFX
-                    </span>
-                  </div>
-
-                  <div className={styles.modalSpecItem}>
-                    <span className={styles.modalSpecLabel}>Agency</span>
-                    <span className={styles.modalSpecValue}>PlayOn Agency</span>
                   </div>
                 </div>
               </div>
@@ -578,7 +607,7 @@ export default function WorksPage() {
             Let&apos;s engineer your next stadium broadcast, kinetic graphics package, or 3D Unreal Engine stage environment.
           </p>
           <Link href="/contact" className={styles.btnPrimary}>
-            <span>Let's Play</span>
+            <span>Konsultasi Gratis</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />

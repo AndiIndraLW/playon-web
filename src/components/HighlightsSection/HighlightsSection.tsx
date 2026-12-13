@@ -60,22 +60,21 @@ const fallbackHighlights: CardItem[] = [
 
 function mapProjectsToCards(items: any[]): CardItem[] {
   return items.map((item, index) => {
-    const rawTags = Array.isArray(item.tag)
-      ? item.tag
-      : typeof item.tag === 'string'
-      ? [item.tag]
+    const relationTags = Array.isArray(item.tags)
+      ? item.tags
+          .map((t: any) => (typeof t === 'string' ? t.trim() : typeof t?.name === 'string' ? t.name.trim() : ''))
+          .filter(Boolean)
       : [];
 
-    const tags = [...rawTags];
-    if (item.year && !tags.includes(String(item.year))) {
-      tags.push(String(item.year));
-    }
-    if (tags.length === 0 && item.sub_title) {
-      tags.push(item.sub_title);
-    }
-    if (tags.length === 0) {
-      tags.push('Highlight');
-    }
+    const legacyTags = Array.isArray(item.tag)
+      ? item.tag
+          .map((t: unknown) => (typeof t === 'string' ? t.trim() : ''))
+          .filter(Boolean)
+      : typeof item.tag === 'string' && item.tag.trim().length > 0
+      ? [item.tag.trim()]
+      : [];
+
+    const tags = relationTags.length > 0 ? relationTags : legacyTags;
 
     const imagePath = item.featured_image || (Array.isArray(item.gallery) && item.gallery[0]) || null;
     const fallbackImage = fallbackHighlights[index % fallbackHighlights.length]?.image || '/assets/dummyimghl/dummyimghl1.jpeg';
@@ -194,13 +193,15 @@ export default function HighlightsSection({ initialHighlights }: HighlightsSecti
             </div>
             <div className={styles.cardBody}>
               <h3 className={styles.cardTitle}>{card.title}</h3>
-              <div className={styles.tagList}>
-                {card.tags.map((tag) => (
-                  <span key={tag} className={styles.tagPill}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              {card.tags.length > 0 && (
+                <div className={styles.tagList}>
+                  {card.tags.map((tag) => (
+                    <span key={tag} className={styles.tagPill}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </Link>
         ))}
