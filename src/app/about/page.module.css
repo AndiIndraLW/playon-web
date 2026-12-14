@@ -1,11 +1,11 @@
 /* ==========================================================================
    ABOUT PAGE — Reference-faithful rebuild
-   Palette: Black #000 | Malachite #22D760 | White Smoke #F2F2F2
+   Palette: Deep Plum #241a25 | Mint #ade4bd | Warm Cream #fcf6b5 | Amber #f4b43a | Crimson #c24238
    ========================================================================== */
 
 .page {
   background: #000000;
-  color: #F2F2F2;
+  color: #FFFFFF;
   overflow-x: hidden;
   min-height: 100vh;
 }
@@ -38,7 +38,7 @@
 .heroStripe {
   width: clamp(50px, 7vw, 100px);
   height: 14px;
-  background: #22D760;
+  background: #ade4bd;
 }
 
 /* ── Left column: image on top, then headline + tagline below */
@@ -60,7 +60,7 @@
   object-fit: cover;
   border-radius: 16px;
   display: block;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(252, 246, 181, 0.14);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
 }
 
@@ -72,7 +72,7 @@
   line-height: 1.05;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #FFFFFF;
   position: relative;
   z-index: 3;
   max-width: 22ch;
@@ -84,7 +84,7 @@
   font-size: clamp(0.95rem, 1.4vw, 1.25rem);
   font-style: italic;
   font-weight: 500;
-  color: #22D760;
+  color: #ade4bd;
   letter-spacing: 0.01em;
   position: relative;
   z-index: 3;
@@ -129,8 +129,8 @@
   border-radius: 20px;
   overflow: hidden;
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.75),
-    0 0 0 1px rgba(255, 255, 255, 0.12);
+    0 24px 60px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(252, 246, 181, 0.14);
   z-index: 3;
   animation: cardFloat 5s ease-in-out 1s infinite;
 }
@@ -143,7 +143,7 @@
 }
 
 .floatingCardLabel {
-  background: #000000;
+  background: #111111;
   padding: 0.9rem 1rem;
 }
 
@@ -152,7 +152,7 @@
   font-size: 0.6rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #22D760;
+  color: #ade4bd;
   font-weight: 600;
   margin-bottom: 0.3rem;
 }
@@ -160,7 +160,7 @@
 .floatingCardTitle {
   font-family: var(--font-heading);
   font-size: clamp(0.75rem, 1vw, 0.85rem);
-  color: #ffffff;
+  color: #FFFFFF;
   line-height: 1.15;
   text-transform: uppercase;
 }
@@ -172,7 +172,7 @@
   margin-top: 0.4rem;
   font-family: var(--font-heading);
   font-size: 0.72rem;
-  color: #22D760;
+  color: #ade4bd;
   text-transform: uppercase;
 }
 
@@ -195,8 +195,8 @@
    ============================================================ */
 .marqueeBar {
   width: 100%;
-  background: #22D760;
-  color: #000000;
+  background: #ade4bd;
+  color: #241a25;
   overflow: hidden;
   padding: 0.9rem 0;
   white-space: nowrap;
@@ -236,13 +236,28 @@
    ============================================================ */
 .manifestoSection {
   padding: clamp(5rem, 10vw, 9rem) var(--page-padding, clamp(1.5rem, 5vw, 5rem));
-  background: #050505;
-  border-top: 1px solid rgba(242, 242, 242, 0.1);
+  background: #000000;
+  border-top: 1px solid rgba(252, 246, 181, 0.12);
 }
 
 .manifestoReveal {
   max-width: 1300px;
   margin: 0 auto 3rem;
+}
+
+.manifestoRevealText,
+.manifestoReveal .manifestoRevealText {
+  font-family: var(--font-body);
+  font-size: clamp(1.75rem, 3.8vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  text-align: left;
+  color: #FFFFFF;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
 }
 
 .fullWidthBanner {
@@ -255,8 +270,8 @@
   height: clamp(340px, 50vh, 640px);
   overflow: hidden;
   margin-bottom: clamp(4rem, 8vw, 7rem);
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(252, 246, 181, 0.14);
+  border-bottom: 1px solid rgba(252, 246, 181, 0.14);
 }
 
 .fullWidthBannerImg {
@@ -271,10 +286,10 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg,
-      rgba(5, 5, 5, 0.45) 0%,
+      rgba(0, 0, 0, 0.45) 0%,
       transparent 35%,
       transparent 65%,
-      rgba(5, 5, 5, 0.65) 100%);
+      rgba(0, 0, 0, 0.65) 100%);
   pointer-events: none;
 }
 
@@ -298,7 +313,7 @@
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.03em;
-  color: #ffffff;
+  color: #FFFFFF;
   text-transform: uppercase;
 }
 
@@ -315,7 +330,7 @@
   font-family: var(--font-body);
   font-size: clamp(1.05rem, 1.6vw, 1.3rem);
   line-height: 1.65;
-  color: rgba(242, 242, 242, 0.92);
+  color: rgba(255, 255, 255, 0.92);
   font-weight: 400;
 }
 
@@ -323,7 +338,7 @@
   font-family: var(--font-body);
   font-size: clamp(0.95rem, 1.3vw, 1.1rem);
   line-height: 1.6;
-  color: rgba(242, 242, 242, 0.6);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .dnaCardsGrid {
@@ -337,8 +352,8 @@
   aspect-ratio: 4 / 5;
   border-radius: 6px;
   overflow: hidden;
-  background: #0d0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #111111;
+  border: 1px solid rgba(252, 246, 181, 0.1);
 }
 
 .dnaCardImg {
@@ -352,6 +367,27 @@
 
 .dnaCard:hover .dnaCardImg {
   transform: scale(1.05);
+}
+
+.dnaLogogram {
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.45s ease;
+  transition-timing-function: linear(
+    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017,
+    1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%,
+    1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%,
+    0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+  ), ease;
+}
+
+.dnaCard:hover .dnaLogogram {
+  transform: translate(-50%, -50%) scale(1.1) rotate(-3deg);
+  filter: drop-shadow(0 0 26px rgba(255, 255, 255, 0.28));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dnaCard:hover .dnaLogogram {
+    transform: translate(-50%, -50%);
+  }
 }
 
 @media (max-width: 1024px) {
@@ -383,7 +419,7 @@
   position: relative;
   background: #000000;
   padding: clamp(5.5rem, 9vw, 8.5rem) var(--page-padding, clamp(1.5rem, 5vw, 5rem));
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(252, 246, 181, 0.1);
   overflow: hidden;
 }
 
@@ -396,7 +432,7 @@
   height: 50vw;
   max-width: 900px;
   max-height: 500px;
-  background: radial-gradient(ellipse at 50% 30%, rgba(34, 215, 96, 0.07) 0%, rgba(247, 179, 43, 0.04) 40%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 30%, rgba(173, 228, 189, 0.09) 0%, rgba(244, 180, 58, 0.05) 40%, transparent 70%);
   pointer-events: none;
 }
 
@@ -425,7 +461,7 @@
   font-family: var(--font-heading);
   font-size: clamp(2.4rem, 4.5vw, 4.2rem);
   line-height: 0.95;
-  color: #ffffff;
+  color: #FFFFFF;
   text-transform: uppercase;
   margin: 0;
   letter-spacing: -0.02em;
@@ -443,7 +479,7 @@
   font-size: clamp(0.88rem, 1.35vw, 1.2rem);
   line-height: 1.25;
   text-transform: uppercase;
-  color: #F7B32B;
+  color: #f4b43a;
   margin: 0;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -451,7 +487,7 @@
 
 .capabilitiesDesc {
   font-size: clamp(0.9rem, 1.2vw, 1rem);
-  color: rgba(242, 242, 242, 0.65);
+  color: rgba(255, 255, 255, 0.68);
   line-height: 1.6;
   margin: 0;
 }
@@ -468,9 +504,9 @@
   text-decoration: none;
   color: inherit;
   cursor: pointer;
-  background: #080808;
+  background: #111111;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(252, 246, 181, 0.12);
   padding: clamp(1.75rem, 2.5vw, 2.25rem) clamp(1.25rem, 2vw, 1.75rem);
   display: flex;
   flex-direction: column;
@@ -493,24 +529,24 @@
   left: 0;
   width: 0;
   height: 2.5px;
-  background: var(--card-accent, #22D760);
-  box-shadow: 0 0 14px var(--card-accent, #22D760);
+  background: var(--card-accent, #ade4bd);
+  box-shadow: 0 0 14px var(--card-accent, #ade4bd);
   transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 2;
 }
 
 .capabilityCard:hover {
   transform: translateY(-10px);
-  border-color: var(--card-accent, #22D760);
+  border-color: var(--card-accent, #ade4bd);
   background: radial-gradient(
     circle at 95% 95%,
-    var(--card-accent-glow, rgba(34, 215, 96, 0.2)) 0%,
-    rgba(16, 16, 16, 0.98) 55%,
-    #080808 100%
+    var(--card-accent-glow, rgba(173, 228, 189, 0.2)) 0%,
+    rgba(17, 17, 17, 0.98) 55%,
+    #111111 100%
   );
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95),
-              0 0 35px var(--card-accent-glow, rgba(34, 215, 96, 0.25)),
-              inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9),
+              0 0 35px var(--card-accent-glow, rgba(173, 228, 189, 0.25)),
+              inset 0 1px 0 rgba(252, 246, 181, 0.14);
 }
 
 .capabilityCard:hover::before {
@@ -526,32 +562,23 @@
   }
 }
 
-/* Stripe-circle graphic at bottom right of card (Origin & Filosofi motif) */
-.cardSunburst {
-  position: absolute;
-  bottom: -35px;
-  right: -35px;
-  width: 185px;
-  height: 185px;
-  pointer-events: none;
-  opacity: 0.1;
-  z-index: 0;
-  transform-origin: center center;
-  transition: opacity 0.6s ease;
+/* Animated Play-On Logogram watermark at bottom right of card */
+.cardLogogram {
+  bottom: -14px;
+  right: -24px;
+  width: 220px;
 }
 
-@keyframes sunburstSpin {
-  from {
-    transform: scale(1.35) rotate(0deg);
-  }
-  to {
-    transform: scale(1.35) rotate(360deg);
-  }
+.capabilityCard:hover .cardLogogram {
+  opacity: 0.48;
+  transform: rotate(0deg) scale(1.14) translate(-8px, -6px);
+  filter: drop-shadow(0 0 22px var(--card-accent-glow, rgba(173, 228, 189, 0.35)));
 }
 
-.capabilityCard:hover .cardSunburst {
-  opacity: 0.42;
-  animation: sunburstSpin 24s linear infinite;
+@media (prefers-reduced-motion: reduce) {
+  .capabilityCard:hover .cardLogogram {
+    transform: rotate(-12deg);
+  }
 }
 
 /* ── Card Header */
@@ -599,7 +626,7 @@
 }
 
 .cardTitlePrefix {
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
 .cardTitleDiscipline {
@@ -617,14 +644,14 @@
   font-size: clamp(0.92rem, 1.1vw, 1rem);
   font-weight: 600;
   line-height: 1.45;
-  color: #ffffff;
+  color: #FFFFFF;
   margin: 0 0 1.25rem 0;
 }
 
 .cardDivider {
   width: 100%;
   height: 1px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(252, 246, 181, 0.12);
   margin-bottom: 1.25rem;
   position: relative;
   overflow: hidden;
@@ -648,14 +675,14 @@
 
 .cardBody {
   font-size: clamp(0.84rem, 0.95vw, 0.92rem);
-  color: rgba(242, 242, 242, 0.65);
+  color: rgba(255, 255, 255, 0.68);
   line-height: 1.65;
   margin: 0;
   transition: color 0.4s ease;
 }
 
 .capabilityCard:hover .cardBody {
-  color: rgba(242, 242, 242, 0.88);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 /* ── Responsive adjustments */
@@ -694,7 +721,7 @@
   position: relative;
   background: #000000;
   padding: clamp(4.5rem, 7vw, 6.5rem) var(--page-padding, clamp(1.5rem, 5vw, 5rem));
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(252, 246, 181, 0.1);
   overflow: hidden;
 }
 
@@ -718,7 +745,7 @@
   line-height: 0.95;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #FFFFFF;
   margin: 0;
 }
 
@@ -726,7 +753,7 @@
   font-family: var(--font-body);
   font-size: clamp(0.92rem, 1.1vw, 1.05rem);
   line-height: 1.5;
-  color: rgba(242, 242, 242, 0.65);
+  color: rgba(255, 255, 255, 0.68);
   margin: 0;
   max-width: none;
   white-space: nowrap;
@@ -736,7 +763,7 @@
 .principlesList {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(252, 246, 181, 0.14);
 }
 
 .principleRow {
@@ -746,12 +773,12 @@
   align-items: baseline;
   gap: clamp(1rem, 2vw, 1.75rem);
   padding: clamp(1.1rem, 1.6vw, 1.45rem) 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(252, 246, 181, 0.12);
   transition: border-color 0.3s ease;
 }
 
 .principleRow:hover {
-  border-bottom-color: rgba(34, 215, 96, 0.45);
+  border-bottom-color: rgba(173, 228, 189, 0.5);
 }
 
 .principleMain {
@@ -767,14 +794,14 @@
   line-height: 1.25;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #FFFFFF;
   margin: 0;
   white-space: nowrap;
   transition: color 0.3s ease;
 }
 
 .principleRow:hover .principleTitle {
-  color: #22D760;
+  color: #ade4bd;
 }
 
 .principleContent {
@@ -787,7 +814,7 @@
   font-family: var(--font-body);
   font-size: clamp(0.92rem, 1.1vw, 1.05rem);
   line-height: 1.5;
-  color: rgba(242, 242, 242, 0.8);
+  color: rgba(255, 255, 255, 0.82);
   margin: 0;
   max-width: none;
   white-space: nowrap;
@@ -812,11 +839,11 @@
 }
 
 /* ============================================================
-   STATS BAND — 4-column counter row (Sunflower Gold background)
+   STATS BAND — 4-column counter row (Golden Amber background)
    ============================================================ */
 .statsBand {
-  background: #F7B32B;
-  color: #000000;
+  background: #f4b43a;
+  color: #241a25;
   padding: clamp(1.5rem, 3vw, 2.5rem) var(--page-padding, clamp(1.5rem, 5vw, 5rem));
 }
 
@@ -839,7 +866,7 @@
   font-size: clamp(2.4rem, 4.5vw, 4.5rem);
   font-weight: 600;
   line-height: 1;
-  color: #000000;
+  color: #241a25;
   letter-spacing: -0.03em;
 }
 
@@ -847,7 +874,7 @@
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: rgba(0, 0, 0, 0.65);
+  color: rgba(36, 26, 37, 0.72);
   font-weight: 600;
 }
 
@@ -857,7 +884,7 @@
 .teamSection {
   padding: clamp(5rem, 9vw, 8rem) var(--page-padding, clamp(1.5rem, 5vw, 5rem));
   background: #000000;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(252, 246, 181, 0.12);
 }
 
 .teamHeader {
@@ -880,13 +907,13 @@
   font-family: var(--font-heading);
   font-size: clamp(2.4rem, 4.5vw, 4.2rem);
   line-height: 0.95;
-  color: #ffffff;
+  color: #FFFFFF;
   text-transform: uppercase;
 }
 
 .teamDesc {
   font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-  color: rgba(242, 242, 242, 0.65);
+  color: rgba(255, 255, 255, 0.68);
   max-width: 480px;
   line-height: 1.6;
 }
@@ -901,19 +928,19 @@
 
 .teamCard {
   position: relative;
-  background: #080808;
+  background: #111111;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(252, 246, 181, 0.12);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
 }
 
 .teamCard:hover {
-  border-color: rgba(34, 215, 96, 0.4);
+  border-color: rgba(173, 228, 189, 0.45);
   transform: translateY(-6px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(34, 215, 96, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(173, 228, 189, 0.15);
 }
 
 .teamImgWrapper {
@@ -921,7 +948,7 @@
   width: 100%;
   aspect-ratio: 4 / 4.8;
   overflow: hidden;
-  background: #111;
+  background: #0d0d0d;
 }
 
 .teamImg {
@@ -943,21 +970,21 @@
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  background: #080808;
+  background: #111111;
   flex-grow: 1;
 }
 
 .teamMemberName {
   font-family: var(--font-heading);
   font-size: clamp(1.2rem, 1.8vw, 1.5rem);
-  color: #ffffff;
+  color: #FFFFFF;
   line-height: 1.1;
   text-transform: uppercase;
 }
 
 .teamMemberRole {
   font-size: 0.82rem;
-  color: #22D760;
+  color: #ade4bd;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -965,7 +992,7 @@
 
 .teamMemberBio {
   font-size: 0.85rem;
-  color: rgba(242, 242, 242, 0.58);
+  color: rgba(255, 255, 255, 0.65);
   line-height: 1.5;
   margin-top: 0.25rem;
 }
@@ -975,8 +1002,8 @@
    ============================================================ */
 .mediaStrip {
   padding: 0;
-  background: #080808;
-  border-top: 1px solid rgba(242, 242, 242, 0.08);
+  background: #000000;
+  border-top: 1px solid rgba(252, 246, 181, 0.1);
   overflow: hidden;
 }
 
@@ -1005,7 +1032,7 @@
   overflow: hidden;
   flex-shrink: 0;
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(252, 246, 181, 0.14);
 }
 
 .stripCardImg {
@@ -1025,8 +1052,8 @@
 .networkSection {
   position: relative;
   padding: clamp(5rem, 8vw, 8.5rem) var(--page-padding, clamp(1.5rem, 5vw, 5rem));
-  background: #080808;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #000000;
+  border-top: 1px solid rgba(252, 246, 181, 0.1);
   overflow: hidden;
 }
 
@@ -1038,7 +1065,7 @@
   height: 50vw;
   max-width: 600px;
   max-height: 600px;
-  background: radial-gradient(circle, rgba(34, 215, 96, 0.07) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(173, 228, 189, 0.09) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -1059,13 +1086,13 @@
   font-family: var(--font-heading);
   font-size: clamp(2.2rem, 4.5vw, 4rem);
   line-height: 1.05;
-  color: #ffffff;
+  color: #FFFFFF;
   text-transform: uppercase;
   letter-spacing: -0.02em;
 }
 
 .networkTitleSub {
-  color: #ffffff;
+  color: #FFFFFF;
   font-weight: inherit;
 }
 
@@ -1081,8 +1108,8 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 2rem;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, rgba(252, 246, 181, 0.04) 0%, rgba(252, 246, 181, 0.015) 100%);
+  border: 1px solid rgba(252, 246, 181, 0.12);
   border-radius: 16px;
   padding: clamp(2rem, 3.5vw, 3rem);
   backdrop-filter: blur(10px);
@@ -1091,22 +1118,22 @@
 .networkParagraph {
   font-size: clamp(1.1rem, 1.8vw, 1.35rem);
   line-height: 1.7;
-  color: #f2f2f2;
+  color: #FFFFFF;
   font-weight: 400;
 }
 
 .networkClosing {
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
   line-height: 1.6;
-  color: #ffffff;
+  color: #FFFFFF;
   font-weight: 500;
-  border-left: 3px solid #22D760;
+  border-left: 3px solid #ade4bd;
   padding-left: 1.25rem;
   margin-top: 0.25rem;
 }
 
 .networkHighlight {
-  color: #22D760;
+  color: #ade4bd;
   font-weight: 700;
 }
 
@@ -1121,7 +1148,7 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: rgba(242, 242, 242, 0.5);
+  color: rgba(255, 255, 255, 0.55);
   font-weight: 600;
 }
 
@@ -1136,20 +1163,20 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.55rem 1.1rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(252, 246, 181, 0.06);
+  border: 1px solid rgba(252, 246, 181, 0.14);
   border-radius: 9999px;
   font-size: 0.85rem;
   font-weight: 500;
-  color: #f2f2f2;
+  color: #FFFFFF;
   letter-spacing: 0.02em;
   transition: all 0.3s ease;
 }
 
 .networkTag:hover {
-  background: rgba(34, 215, 96, 0.1);
-  border-color: rgba(34, 215, 96, 0.4);
-  color: #ffffff;
+  background: rgba(173, 228, 189, 0.14);
+  border-color: rgba(173, 228, 189, 0.45);
+  color: #FFFFFF;
   transform: translateY(-2px);
 }
 
@@ -1157,9 +1184,9 @@
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: #080808;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(252, 246, 181, 0.14);
+  background: #111111;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
   min-height: 340px;
 }
 

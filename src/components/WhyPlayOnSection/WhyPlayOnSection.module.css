@@ -1,7 +1,7 @@
 /* ============================================================
    WhyPlayOnSection.module.css — Brutalist Editorial Manifesto
-   Palette: Racing Red: #F72C25 | Sunflower Gold: #F7B32B
-   Malachite: #22D760 | Powder Petal: #FEE8DC | White Smoke: #F2F2F2 | Black: #000000
+   Palette: Deep Plum: #241a25 | Crimson: #c24238 | Amber: #f4b43a
+   Warm Cream: #fcf6b5 | Mint: #ade4bd
    ============================================================ */
 
 .section {
@@ -9,8 +9,8 @@
   width: 100%;
   padding: clamp(5rem, 12vh, 9rem) 0;
   background-color: #000000;
-  color: #F2F2F2;
-  border-block-start: 1px solid rgba(242, 242, 242, 0.08);
+  color: #FFFFFF;
+  border-block-start: 1px solid rgba(252, 246, 181, 0.1);
   overflow: hidden;
 }
 
@@ -33,7 +33,7 @@
   line-height: 0.95;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0;
 }
 
@@ -43,7 +43,7 @@
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(242, 242, 242, 0.4);
+  color: rgba(255, 255, 255, 0.45);
   font-variant-numeric: tabular-nums;
 }
 
@@ -52,13 +52,11 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  border-block-start: 1px solid rgba(242, 242, 242, 0.15);
 }
 
 .manifestoRow {
   position: relative;
   width: 100%;
-  border-block-end: 1px solid rgba(242, 242, 242, 0.15);
   overflow: hidden;
   cursor: default;
   isolation: isolate;
@@ -78,7 +76,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-color: var(--row-flood, #22D760);
+  background-color: var(--row-flood, #ade4bd);
   transform-origin: center var(--origin-y, top);
   transform: scaleY(0);
   transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
@@ -105,17 +103,17 @@
 }
 
 .rowGold {
-  --row-flood: #F7B32B;
+  --row-flood: #f4b43a;
 }
 
 .rowGreen {
-  --row-flood: #22D760;
+  --row-flood: #ade4bd;
 }
 
 /* ─── Inner Asymmetric Editorial Grid ─── */
 .rowInner {
   width: 100%;
-  padding: clamp(2.25rem, 5vh, 4rem) clamp(1.5rem, 4vw, 5rem);
+  padding: clamp(1.5rem, 3.25vh, 2.5rem) clamp(1.5rem, 4vw, 5rem);
   display: grid;
   grid-template-columns: minmax(260px, 0.95fr) 3.5rem 1.45fr;
   align-items: baseline;
@@ -128,7 +126,7 @@
   font-size: clamp(1.05rem, 1.45vw, 1.35rem);
   font-weight: 400;
   line-height: 1.45;
-  color: rgba(242, 242, 242, 0.48);
+  color: rgba(255, 255, 255, 0.52);
   margin: 0;
   max-width: 30ch;
   transition: color 0.35s ease;
@@ -137,7 +135,7 @@
 .strikeLine {
   position: relative;
   display: inline;
-  background-image: linear-gradient(#F72C25, #F72C25);
+  background-image: linear-gradient(#c24238, #c24238);
   background-position: 0 55%;
   background-repeat: no-repeat;
   background-size: 0% 2px;
@@ -145,7 +143,7 @@
 }
 
 .manifestoRow:is(:hover, :focus-visible) .setupText {
-  color: rgba(0, 0, 0, 0.55);
+  color: rgba(36, 26, 37, 0.65);
 }
 
 .manifestoRow:is(:hover, :focus-visible) .strikeLine {
@@ -158,7 +156,7 @@
   align-items: center;
   justify-content: center;
   align-self: center;
-  color: rgba(242, 242, 242, 0.25);
+  color: rgba(255, 255, 255, 0.28);
   transition:
     color 0.35s ease,
     translate 0.45s cubic-bezier(0.19, 1, 0.22, 1);
@@ -170,7 +168,7 @@
 }
 
 .manifestoRow:is(:hover, :focus-visible) .arrowCol {
-  color: #000000;
+  color: #241a25;
   translate: 10px 0;
 
   @media (prefers-reduced-motion: reduce) {
@@ -191,7 +189,7 @@
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.015em;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0;
   transition:
     color 0.35s ease,
@@ -199,7 +197,7 @@
 }
 
 .manifestoRow:is(:hover, :focus-visible) .punchlineDisplay {
-  color: #000000;
+  color: #241a25;
   translate: 8px 0;
 
   @media (prefers-reduced-motion: reduce) {
@@ -210,7 +208,7 @@
 /* Inline kinetic stamp for "— EVENT—" */
 .eventStamp {
   display: inline-block;
-  color: #F7B32B;
+  color: #f4b43a;
   font-weight: 800;
   letter-spacing: 0.02em;
   transition:
@@ -220,19 +218,19 @@
 }
 
 .manifestoRow:is(:hover, :focus-visible) .eventStamp {
-  background-color: #000000;
-  color: #F7B32B;
+  background-color: #241a25;
+  color: #f4b43a;
   padding-inline: 0.35em;
 }
 
 /* Subtle underline accent on key phrase */
 .accentPhrase {
-  color: #22D760;
+  color: #ade4bd;
   transition: color 0.35s ease, text-decoration-color 0.35s ease;
 }
 
 .manifestoRow:is(:hover, :focus-visible) .accentPhrase {
-  color: #000000;
+  color: #241a25;
   text-decoration: underline;
   text-decoration-thickness: 3px;
   text-underline-offset: 6px;

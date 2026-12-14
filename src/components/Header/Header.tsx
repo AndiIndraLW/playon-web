@@ -8,20 +8,8 @@ import styles from './Header.module.css';
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
-
-  // ------------------------------------------------------------------
-  // Scroll detection → glass header
-  // ------------------------------------------------------------------
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // ------------------------------------------------------------------
   // Open / Close helpers
@@ -71,7 +59,6 @@ export default function Header() {
   // ------------------------------------------------------------------
   const headerClasses = [
     styles.header,
-    scrolled && !menuOpen ? styles.scrolled : '',
     menuOpen ? styles.menuOpen : '',
   ]
     .filter(Boolean)
@@ -83,7 +70,7 @@ export default function Header() {
         {/* ─── Logo ─── */}
         <Link href="/" className={styles.logo} aria-label="PlayOn — Home">
           <img
-            src="/assets/LOGO TYPE PLAY-ON.svg"
+            src="/assets/logo/secondary-logo.png"
             alt="PlayOn"
             className={styles.logoImg}
           />

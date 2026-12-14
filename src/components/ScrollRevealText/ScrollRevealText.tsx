@@ -75,8 +75,8 @@ export default function ScrollRevealText({ text, className = '' }: ScrollRevealT
             style={{
               opacity,
               transform: `translateY(${translateY}px)`,
-              color: wordProgress > 0.3 ? '#F2F2F2' : 'rgba(242, 242, 242, 0.2)',
-              textShadow: wordProgress > 0.6 ? '0 0 35px rgba(242, 242, 242, 0.25)' : 'none',
+              color: wordProgress > 0.3 ? '#FFFFFF' : 'rgba(255, 255, 255, 0.22)',
+              textShadow: wordProgress > 0.6 ? '0 0 35px rgba(255, 255, 255, 0.22)' : 'none',
             }}
           >
             {word}

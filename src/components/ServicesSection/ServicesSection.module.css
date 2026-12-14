@@ -1,7 +1,7 @@
 /* ============================================================
    ServicesSection.module.css — Creative Non-Card Service Showcase
-   Palette: Racing Red: #F72C25 | Sunflower Gold: #F7B32B
-   Malachite: #22D760 | Powder Petal: #FEE8DC | White Smoke: #F2F2F2 | Black: #000000
+   Palette: Deep Plum: #241a25 | Crimson: #c24238 | Amber: #f4b43a
+   Warm Cream: #fcf6b5 | Mint: #ade4bd
    ============================================================ */
 
 .section {
@@ -9,8 +9,7 @@
   width: 100%;
   padding: clamp(5rem, 12vh, 9rem) 0;
   background-color: #000000;
-  color: #F2F2F2;
-  border-top: 1px solid rgba(242, 242, 242, 0.08);
+  color: #FFFFFF;
   overflow: hidden;
 }
 
@@ -40,7 +39,7 @@
   line-height: 0.95;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0;
 }
 
@@ -60,13 +59,13 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  border-top: 1px solid rgba(242, 242, 242, 0.15);
+  border-top: 1px solid rgba(252, 246, 181, 0.16);
 }
 
 .serviceItem {
   display: flex;
   flex-direction: column;
-  border-bottom: 1px solid rgba(242, 242, 242, 0.12);
+  border-bottom: 1px solid rgba(252, 246, 181, 0.13);
   cursor: pointer;
   transition: background-color 0.35s ease;
   position: relative;
@@ -93,14 +92,14 @@
   font-family: var(--font-body);
   font-size: clamp(0.875rem, 1.1vw, 1rem);
   font-weight: 600;
-  color: rgba(242, 242, 242, 0.4);
+  color: rgba(255, 255, 255, 0.45);
   transition: color 0.35s ease, transform 0.35s ease;
   min-width: 2ch;
 }
 
 .serviceItem.active .serviceNum,
 .serviceItem:hover .serviceNum {
-  color: #22D760; /* Malachite */
+  color: #ade4bd; /* Mint */
   transform: translateX(4px);
 }
 
@@ -111,14 +110,14 @@
   line-height: 1.15;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0;
   transition: color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .serviceItem.active .serviceTitle,
 .serviceItem:hover .serviceTitle {
-  color: #22D760; /* Malachite */
+  color: #ade4bd; /* Mint */
   transform: translateX(0.5rem);
 }
 
@@ -132,7 +131,7 @@
   font-family: var(--font-body);
   font-size: clamp(0.6875rem, 0.85vw, 0.8125rem);
   font-weight: 400;
-  color: rgba(254, 232, 220, 0.6);
+  color: rgba(255, 255, 255, 0.65);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-align: right;
@@ -145,14 +144,14 @@
   width: 1.5rem;
   height: 1.5rem;
   stroke-width: 2;
-  color: rgba(242, 242, 242, 0.4);
+  color: rgba(255, 255, 255, 0.45);
   transition: transform 0.4s ease, color 0.35s ease;
   flex-shrink: 0;
 }
 
 .serviceItem.active .arrowIcon,
 .serviceItem:hover .arrowIcon {
-  color: #22D760; /* Malachite */
+  color: #ade4bd; /* Mint */
   transform: rotate(45deg);
 }
 
@@ -186,7 +185,7 @@
   border-radius: 1.25rem;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.72);
 }
 
 .serviceImage {
@@ -208,7 +207,7 @@
   font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
   font-weight: 400;
   line-height: 1.65;
-  color: rgba(242, 242, 242, 0.75);
+  color: rgba(255, 255, 255, 0.78);
   max-width: 48ch;
 }
 

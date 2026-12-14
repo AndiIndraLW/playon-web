@@ -162,6 +162,7 @@ export default function FaqPage() {
 
         {/* CTA Section matching Homepage */}
         <CtaSection
+          eyebrow=""
           title="Let's Play."
           emailAddress="hello@playonproject.id"
         />

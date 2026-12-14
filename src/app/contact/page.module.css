@@ -1,0 +1,1066 @@
+/* ==========================================================================
+   PLAYON — CONTACT US PAGE STYLES (CARDLESS SWISS-EDITORIAL STUDIO)
+   Layout: Hero -> Section 1 (2-Col Direct Channels) -> Section 2 (Cardless Step Flow)
+   Palette: Pure Black #000000 | Mint #ade4bd | Golden Amber #f4b43a | Warm Cream #fcf6b5 | Crimson #c24238
+   ========================================================================== */
+
+.page {
+  min-height: 100vh;
+  background-color: #000000;
+  color: #FFFFFF;
+  position: relative;
+  padding-block-start: clamp(6.5rem, 12vh, 8.5rem);
+  padding-block-end: clamp(5rem, 9vw, 8rem);
+  overflow-x: clip;
+}
+
+/* Visually hidden utility — stays in accessibility tree */
+.visuallyHidden {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* --------------------------------------------------------------------------
+   HERO / EDITORIAL HEADER
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--page-padding) clamp(2.5rem, 4.5vw, 3.75rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.heroInner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.heroTop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.heroHeadingRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  flex-wrap: wrap;
+}
+
+.headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2.75rem, 6.2vw, 5.15rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+}
+
+.accentText {
+  color: #ade4bd;
+}
+
+/* --------------------------------------------------------------------------
+   STACKED SECTIONS CONTAINER & HEADERS
+   -------------------------------------------------------------------------- */
+.sectionsContainer {
+  position: relative;
+  z-index: 1;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(3rem, 5.5vw, 4.5rem) var(--page-padding) 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4rem, 7vw, 6.25rem);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  flex-wrap: wrap;
+  margin-block-end: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.sectionHeaderLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 1 — DIRECT CHANNELS (CLEAN 2-COLUMN SPLIT, NO DIVIDERS)
+   -------------------------------------------------------------------------- */
+.channelsSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.channelsSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.channelsLeadCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-block-start: 0.25rem;
+}
+
+.channelsLeadText {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.35vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 560px;
+}
+
+.channelsRightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.channelItem,
+.channelItemStatic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0;
+}
+
+.channelItemStatic {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.channelMainLink {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.channelMainLink:focus-visible {
+  outline: 2px solid #ade4bd;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.channelTitleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.channelTitle,
+.channelTitleStatic {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #FFFFFF;
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+.channelMainLink:hover .channelTitle {
+  color: #ade4bd;
+}
+
+.channelArrow {
+  width: 18px;
+  height: 18px;
+  color: #ade4bd;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.channelMainLink:hover .channelArrow {
+  transform: translate(2px, -2px);
+}
+
+.channelSub {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.58);
+  line-height: 1.45;
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.copyBtn:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #FFFFFF;
+}
+
+.copyBtnCopied {
+  background-color: rgba(173, 228, 189, 0.14);
+  border-color: #ade4bd;
+  color: #ade4bd;
+}
+
+.copyBtn:focus-visible {
+  outline: 2.5px solid #ade4bd;
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 2 — CARDLESS EDITORIAL STEP FORM (NO BOXED CARDS, NO STEP LABELS)
+   -------------------------------------------------------------------------- */
+.formSection {
+  scroll-margin-top: 6rem;
+  padding-block-start: clamp(2.5rem, 4.5vw, 3.75rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.formCanvas {
+  position: relative;
+  width: 100%;
+}
+
+/* Razor-thin ambient progress hairline (no step labels/numbers) */
+.hairlineTrack {
+  width: 100%;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin-block-end: clamp(2rem, 3.5vw, 2.75rem);
+  overflow: hidden;
+}
+
+.hairlineFill {
+  height: 100%;
+  background: linear-gradient(90deg, #ade4bd 0%, #f4b43a 100%);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.stageBody {
+  display: flex;
+  flex-direction: column;
+}
+
+.stepEnterForward {
+  animation: slideInForward 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stepEnterBackward {
+  animation: slideInBackward 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideInForward {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInBackward {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.stageHeading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #FFFFFF;
+  margin-block-end: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.stageHeading:focus {
+  outline: none;
+}
+
+.stageHeading:focus-visible {
+  outline: 2px solid #ade4bd;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.stageContent {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fieldsets & Legends */
+.fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 2.5rem;
+}
+
+.fieldset:last-child {
+  margin-block-end: 0;
+}
+
+.legend {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+  margin-block-end: 1.1rem;
+  line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   EDITORIAL INTERACTIVE HAIRLINE LIST (SERVICES & MODELS — ZERO CARDS)
+   -------------------------------------------------------------------------- */
+.editorialList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.editorialRowWrap {
+  position: relative;
+}
+
+.editorialRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.25rem 0.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.22s ease, padding-inline-start 0.22s ease;
+}
+
+.editorialRow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 2.5px;
+  border-radius: 999px;
+  background-color: #ade4bd;
+  opacity: 0;
+  transform: scaleY(0.4);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.editorialRow:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.34);
+  padding-inline-start: 0.75rem;
+}
+
+.editorialCheckInput:checked + .editorialRow,
+.editorialRadioInput:checked + .editorialRow {
+  border-bottom-color: rgba(173, 228, 189, 0.65);
+  padding-inline-start: 1rem;
+}
+
+.editorialCheckInput:checked + .editorialRow::before,
+.editorialRadioInput:checked + .editorialRow::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.editorialCheckInput:focus-visible + .editorialRow,
+.editorialRadioInput:focus-visible + .editorialRow {
+  outline: 2px solid #ade4bd;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.editorialRowCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.editorialRowTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.08rem, 1.5vw, 1.28rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.25;
+  transition: color 0.2s ease;
+}
+
+.editorialCheckInput:checked + .editorialRow .editorialRowTitle,
+.editorialRadioInput:checked + .editorialRow .editorialRowTitle {
+  color: #ade4bd;
+}
+
+.editorialRowDesc {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+/* Circular Minimal Toggle (+ / ✓) for Multi-Select */
+.editorialToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.95rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.editorialCheckInput:checked + .editorialRow .editorialToggle {
+  background-color: #ade4bd;
+  border-color: #ade4bd;
+  color: #0a0a0a;
+  transform: scale(1.05);
+}
+
+/* Minimal Radio Indicator for Single-Select */
+.editorialRadioDot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.26);
+  flex-shrink: 0;
+  transition: border-color 0.2s ease;
+}
+
+.editorialRadioDot::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background-color: #ade4bd;
+  transform: scale(0);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorialRadioInput:checked + .editorialRow .editorialRadioDot {
+  border-color: #ade4bd;
+}
+
+.editorialRadioInput:checked + .editorialRow .editorialRadioDot::after {
+  transform: scale(1);
+}
+
+.radioTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.modelBadge {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.modelBadgeHighlight {
+  border-color: rgba(244, 180, 58, 0.5);
+  color: #f4b43a;
+}
+
+/* --------------------------------------------------------------------------
+   OPEN-AIR MINIMAL PILL SELECTORS (SCALE, TIMELINE, BUDGET)
+   -------------------------------------------------------------------------- */
+.pillGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.pillLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 46px;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background-color: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.pillSub {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 400;
+  opacity: 0.68;
+}
+
+.pillLabel:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.pillRadioInput:checked + .pillLabel {
+  background-color: #ade4bd;
+  border-color: #ade4bd;
+  color: #0a0a0a;
+  font-weight: 700;
+}
+
+.pillRadioInput:checked + .pillLabel .pillSub {
+  opacity: 0.82;
+}
+
+.pillRadioInput:focus-visible + .pillLabel {
+  outline: 2.5px solid #fcf6b5;
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   INLINE BRIEF TEMPLATES & ARCHITECTURAL UNDERLINE INPUTS
+   -------------------------------------------------------------------------- */
+.templateInline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-block-end: 2rem;
+}
+
+.templateLabel {
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.templateChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.templateChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background-color: transparent;
+  border: 1px solid rgba(173, 228, 189, 0.38);
+  color: #ade4bd;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.templateChip:hover {
+  background-color: #ade4bd;
+  border-color: #ade4bd;
+  color: #0a0a0a;
+  transform: translateY(-1px);
+}
+
+.templateChip:focus-visible {
+  outline: 2px solid #fcf6b5;
+  outline-offset: 2px;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-block-end: 2rem;
+}
+
+.fieldRowTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+}
+
+.label {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.35;
+}
+
+.requiredMark {
+  color: #f4b43a;
+  margin-inline-start: 0.15rem;
+}
+
+.optionalTag {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.82rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.hint {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.underlineInput,
+.underlineTextarea {
+  width: 100%;
+  font: inherit;
+  font-size: max(1.05rem, 1em);
+  line-height: 1.55;
+  color: #FFFFFF;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0;
+  padding: 0.75rem 0;
+  min-height: 48px;
+  transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.underlineTextarea {
+  min-height: 136px;
+  resize: vertical;
+}
+
+.underlineInput::placeholder,
+.underlineTextarea::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.underlineInput:hover,
+.underlineTextarea:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.45);
+}
+
+.underlineInput:focus-visible,
+.underlineTextarea:focus-visible {
+  outline: 2px solid #ade4bd;
+  outline-offset: 6px;
+  border-bottom-color: #ade4bd;
+  border-radius: 2px;
+}
+
+/* Post-interaction validation */
+.underlineInput:is(:user-invalid),
+.underlineTextarea:is(:user-invalid),
+.inputInvalid {
+  border-bottom-color: #e05a50;
+}
+
+.underlineInput:is(:user-valid):not(:placeholder-shown),
+.underlineTextarea:is(:user-valid):not(:placeholder-shown) {
+  border-bottom-color: #ade4bd;
+}
+
+/* Autofill styling with non-color 2px inset ring and opaque black fill */
+.underlineInput:is(:autofill, :-webkit-autofill),
+.underlineTextarea:is(:autofill, :-webkit-autofill) {
+  box-shadow:
+    inset 0 0 0 2px #ade4bd,
+    inset 0 0 0 100vmax #0a0a0c;
+  border-bottom-color: #ade4bd;
+  border-radius: 4px;
+  padding-inline: 0.65rem;
+  -webkit-text-fill-color: #FFFFFF;
+  caret-color: #FFFFFF;
+}
+
+/* Character Readiness Meter */
+.charMeterRow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-block-start: 0.4rem;
+}
+
+.charMeterTrack {
+  flex: 1;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.charMeterFill {
+  height: 100%;
+  background-color: #f4b43a;
+  transition: width 0.2s ease, background-color 0.25s ease;
+}
+
+.charMeterReady {
+  background-color: #ade4bd;
+}
+
+.charCountText {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.52);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.charCountReady {
+  color: #ade4bd;
+  font-weight: 600;
+}
+
+/* Error Messages */
+.errorMsg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-block-start: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #ff9c94;
+}
+
+.errorIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #c24238;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-block-start: 0.1rem;
+}
+
+.serverError {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.9rem 0;
+  margin-block-end: 1rem;
+  border-top: 1px solid rgba(224, 90, 80, 0.6);
+  border-bottom: 1px solid rgba(224, 90, 80, 0.6);
+  color: #ffd3cf;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   FLOW FOOTER ACTIONS
+   -------------------------------------------------------------------------- */
+.flowFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: 2.25rem;
+  padding-block-start: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 50px;
+  padding: 0.75rem 1.35rem;
+  border-radius: 100px;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.backBtn:hover {
+  border-color: #FFFFFF;
+  transform: translateX(-2px);
+}
+
+.backBtn:focus-visible {
+  outline: 2.5px solid #ade4bd;
+  outline-offset: 2px;
+}
+
+.submitBtn,
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0.85rem 1.9rem;
+  border-radius: 100px;
+  background-color: #ade4bd;
+  color: #0a0a0a;
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.submitBtn:hover:not(:disabled),
+.primaryBtn:hover {
+  background-color: #f4b43a;
+  transform: translateY(-1px);
+}
+
+.submitBtn:focus-visible,
+.primaryBtn:focus-visible {
+  outline: 2.5px solid #fcf6b5;
+  outline-offset: 3px;
+}
+
+.submitBtn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0.85rem 1.65rem;
+  border-radius: 100px;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.secondaryBtn:hover {
+  border-color: #FFFFFF;
+}
+
+.secondaryBtn:focus-visible {
+  outline: 2.5px solid #ade4bd;
+  outline-offset: 3px;
+}
+
+.btnIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   CARDLESS SUCCESS CONFIRMATION
+   -------------------------------------------------------------------------- */
+.successCanvas {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding-block: 1rem 2rem;
+  animation: slideInForward 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.successIconWrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid #ade4bd;
+  color: #ade4bd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block-end: 0.25rem;
+}
+
+.successIcon {
+  width: 24px;
+  height: 24px;
+}
+
+.successTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+
+.successText {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.74);
+  max-width: 560px;
+}
+
+.successRecap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.recapBadge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fcf6b5;
+  border: 1px solid rgba(252, 246, 181, 0.28);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+}
+
+.successActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-block-start: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE, TOUCH TARGETS & REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .stepEnterForward,
+  .stepEnterBackward,
+  .successCanvas {
+    animation: none;
+  }
+
+  .hairlineFill,
+  .charMeterFill,
+  .editorialRow,
+  .editorialRow::before,
+  .editorialToggle,
+  .editorialRadioDot::after,
+  .pillLabel {
+    transition: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .underlineInput {
+    min-height: 52px;
+  }
+
+  .pillLabel,
+  .copyBtn {
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 960px) {
+  .channelsSplit {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .fieldRowTwo {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .flowFooter {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .submitBtn,
+  .backBtn,
+  .primaryBtn,
+  .secondaryBtn {
+    width: 100%;
+  }
+
+  .successActions {
+    flex-direction: column;
+    width: 100%;
+  }
+}

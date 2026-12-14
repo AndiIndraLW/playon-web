@@ -4,6 +4,7 @@ import Link from 'next/link';
 import styles from './page.module.css';
 import ScrollRevealText from '@/components/ScrollRevealText';
 import CtaSection from '@/components/CtaSection';
+import AnimatedLogogram from '@/components/AnimatedLogogram';
 
 export const metadata: Metadata = {
   title: 'About Us | PlayOn',
@@ -70,8 +71,8 @@ const capabilities = [
     headline: 'Social media management yang berkonsentrasi pada event.',
     description:
       'Bukan generalis yang kebetulan pegang event tapi spesialis yang hafal ritme pre-on-post campaign luar kepala.',
-    accent: '#22D760',
-    accentGlow: 'rgba(34, 215, 96, 0.25)',
+    accent: '#ade4bd',
+    accentGlow: 'rgba(173, 228, 189, 0.25)',
   },
   {
     code: 'GROUND',
@@ -80,8 +81,8 @@ const capabilities = [
     headline: 'Event organizer & show management yang mikir seperti brand strategist.',
     description:
       'Setiap titik di lapangan adalah touchpoint brand, bukan sekadar logistik yang harus dibereskan.',
-    accent: '#F7B32B',
-    accentGlow: 'rgba(247, 179, 43, 0.25)',
+    accent: '#f4b43a',
+    accentGlow: 'rgba(244, 180, 58, 0.25)',
   },
   {
     code: 'PEOPLE',
@@ -90,8 +91,8 @@ const capabilities = [
     headline: 'Community & talent management.',
     description:
       'Kami bangun komunitas yang jadi aset aktif brand bukan audiens pasif yang menunggu konten diposting.',
-    accent: '#FEE8DC',
-    accentGlow: 'rgba(254, 232, 220, 0.22)',
+    accent: '#fcf6b5',
+    accentGlow: 'rgba(252, 246, 181, 0.22)',
   },
   {
     code: 'CREATIVE',
@@ -100,8 +101,8 @@ const capabilities = [
     headline: 'Creative hub di balik semua strategi dan eksekusi.',
     description:
       'Konsep, copywriting, art direction, produksi konten lahir dari pemahaman soal crowd behavior, bukan sekadar estetika di atas kertas.',
-    accent: '#F72C25',
-    accentGlow: 'rgba(247, 44, 37, 0.25)',
+    accent: '#c24238',
+    accentGlow: 'rgba(194, 66, 56, 0.28)',
   },
 ];
 
@@ -123,57 +124,6 @@ const MARQUEE_ITEMS = [
   'Tournament Branding',
   'Events End. We Play On.',
 ];
-
-function SunburstOverlay({
-  color,
-  style,
-  className,
-}: {
-  color: string;
-  style?: React.CSSProperties;
-  className?: string;
-}) {
-  const count = 52;
-  return (
-    <svg
-      viewBox="0 0 300 300"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-      style={{
-        position: 'absolute',
-        width: '72%',
-        height: '72%',
-        pointerEvents: 'none',
-        zIndex: 1,
-        ...style,
-      }}
-    >
-      {Array.from({ length: count }).map((_, i) => {
-        const angle = (i * 360) / count;
-        const rad = (angle * Math.PI) / 180;
-        const r1 = 55;
-        const r2 = 135;
-        const x1 = 150 + r1 * Math.cos(rad);
-        const y1 = 150 + r1 * Math.sin(rad);
-        const x2 = 150 + r2 * Math.cos(rad);
-        const y2 = 150 + r2 * Math.sin(rad);
-        return (
-          <line
-            key={i}
-            x1={x1}
-            y1={y1}
-            x2={x2}
-            y2={y2}
-            stroke={color}
-            strokeWidth="5"
-            strokeLinecap="square"
-          />
-        );
-      })}
-    </svg>
-  );
-}
 
 export default function AboutPage() {
   return (
@@ -231,7 +181,7 @@ export default function AboutPage() {
                 <div className={styles.floatingCardTitle}>We Work<br />Like We Play</div>
                 <div className={styles.playonBrand}>
                   <span>Play</span>
-                  <span style={{ color: '#F72C25' }}>On</span>
+                  <span style={{ color: '#c24238' }}>On</span>
                 </div>
               </div>
             </div>
@@ -261,6 +211,7 @@ export default function AboutPage() {
         <div className={styles.manifestoReveal}>
           <ScrollRevealText
             text="PLAY-ON PROJECT berawal dari keyakinan bahwa kerja terbaik selalu terasa seperti bermain. Bukannya tidak serius, justru di momen inilah seseorang bisa tampil all-in dan fokus total tanpa membuang energi sia-sia."
+            className={styles.manifestoRevealText}
           />
         </div>
 
@@ -305,7 +256,12 @@ export default function AboutPage() {
                 alt="Production Control Deck"
                 className={styles.dnaCardImg}
               />
-              <SunburstOverlay color="#F2F2F2" style={{ top: '54%', left: '50%', transform: 'translate(-50%, -50%)' }} />
+              <AnimatedLogogram
+                variant="overlay"
+                color="#fcf6b5"
+                animationDelay="0s"
+                className={styles.dnaLogogram}
+              />
             </div>
 
             <div className={styles.dnaCard}>
@@ -314,7 +270,12 @@ export default function AboutPage() {
                 alt="Arena Crowd & Spectacle"
                 className={styles.dnaCardImg}
               />
-              <SunburstOverlay color="#F72C25" style={{ top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }} />
+              <AnimatedLogogram
+                variant="overlay"
+                color="#c24238"
+                animationDelay="-2.2s"
+                className={styles.dnaLogogram}
+              />
             </div>
 
             <div className={styles.dnaCard}>
@@ -323,7 +284,12 @@ export default function AboutPage() {
                 alt="3D Broadcast Portal"
                 className={styles.dnaCardImg}
               />
-              <SunburstOverlay color="#22D760" style={{ top: '50%', left: '50%', transform: 'translate(-50%, -50%)' }} />
+              <AnimatedLogogram
+                variant="overlay"
+                color="#ade4bd"
+                animationDelay="-4.4s"
+                className={styles.dnaLogogram}
+              />
             </div>
           </div>
         </div>
@@ -406,19 +372,12 @@ export default function AboutPage() {
                 }
                 aria-label={`Explore ${item.code} — ${item.headline}`}
               >
-                {/* Stripe-Circle Graphic in Background (Right Bottom) */}
-                <SunburstOverlay
+                {/* Animated Play-On Logogram Watermark (Right Bottom) */}
+                <AnimatedLogogram
+                  variant="watermark"
                   color={item.accent}
-                  className={styles.cardSunburst}
-                  style={{
-                    width: '185px',
-                    height: '185px',
-                    bottom: '-35px',
-                    right: '-35px',
-                    top: 'auto',
-                    left: 'auto',
-                    zIndex: 0,
-                  }}
+                  animationDelay={`${idx * -1.4}s`}
+                  className={styles.cardLogogram}
                 />
 
                 {/* Card Top Eyebrow */}
@@ -544,7 +503,7 @@ export default function AboutPage() {
       {/* ═══════════════════════════════════════════════
           CTA SECTION
       ═══════════════════════════════════════════════ */}
-      <CtaSection />
+      <CtaSection eyebrow="" />
     </main>
   );
 }

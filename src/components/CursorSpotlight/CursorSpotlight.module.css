@@ -1,0 +1,41 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 800;
+  mix-blend-mode: screen;
+}
+
+.orb {
+  position: absolute;
+  top: -480px;
+  left: -480px;
+  width: 960px;
+  height: 960px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    rgba(var(--cursor-glow-rgb, 173, 228, 189), 0.08) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.4s ease;
+}
+
+.orb[data-visible='true'] {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .overlay {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    display: none;
+  }
+}

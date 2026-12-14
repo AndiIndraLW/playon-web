@@ -1,18 +1,17 @@
 /* ==========================================================================
    PLAYON — GLOBAL STYLE GUIDE & DESIGN SYSTEM
    Color Palette:
-   - Racing Red:      #F72C25
-   - Sunflower Gold:  #F7B32B
-   - Malachite:       #22D760
-   - Powder Petal:    #FEE8DC
-   - White Smoke:     #F2F2F2
-   - Black:           #000000
+   - Deep Plum:        #241a25
+   - Crimson Red:      #c24238
+   - Golden Amber:     #f4b43a
+   - Warm Cream:       #fcf6b5
+   - Mint Sage:        #ade4bd
    ========================================================================== */
 
 :root {
   /* Font families – populated by next/font CSS variables */
-  --font-heading:  var(--font-lexend), 'Arial', sans-serif;
-  --font-body:     var(--font-lexend), 'Arial', sans-serif;
+  --font-heading:  var(--font-museomoderno), 'Helvetica', 'Arial', sans-serif;
+  --font-body:     var(--font-helvetica), 'Helvetica Neue', 'Arial', sans-serif;
 }
 
 /* --------------------------------------------------------------------------
@@ -20,57 +19,69 @@
    -------------------------------------------------------------------------- */
 :root {
   /* Raw Palette */
-  --color-racing-red:     #F72C25;
-  --color-sunflower-gold: #F7B32B;
-  --color-malachite:      #22D760;
-  --color-powder-petal:   #FEE8DC;
-  --color-white-smoke:    #F2F2F2;
   --color-black:          #000000;
+  --color-white:          #FFFFFF;
+  --color-plum:           #241a25;
+  --color-plum-dark:      #1c141d;
+  --color-plum-surface:   #241a25;
+  --color-crimson:        #c24238;
+  --color-amber:          #f4b43a;
+  --color-cream:          #fcf6b5;
+  --color-mint:           #ade4bd;
 
-  /* Semantic Aliases — Primary accent updated to Malachite (#22D760) */
+  /* Legacy Palette Aliases (mapped to new palette) */
+  --color-racing-red:     var(--color-crimson);
+  --color-sunflower-gold: var(--color-amber);
+  --color-malachite:      var(--color-mint);
+  --color-powder-petal:   var(--color-cream);
+  --color-white-smoke:    var(--color-white);
+
+  /* Semantic Aliases */
   --color-brand-black:    var(--color-black);
-  --color-brand-white:    var(--color-white-smoke);
-  --color-brand-accent:   var(--color-malachite);
-  --color-brand-gold:     var(--color-sunflower-gold);
-  --color-brand-green:    var(--color-malachite);
-  --color-brand-cream:    var(--color-powder-petal);
+  --color-brand-white:    var(--color-white);
+  --color-brand-accent:   var(--color-mint);
+  --color-brand-gold:     var(--color-amber);
+  --color-brand-green:    var(--color-mint);
+  --color-brand-red:      var(--color-crimson);
+  --color-brand-cream:    var(--color-cream);
 
   /* Backgrounds */
   --bg-primary:           var(--color-black);
-  --bg-secondary:         #080808;
-  --bg-alternate:         var(--color-white-smoke);
-  --bg-accent:            var(--color-malachite);
+  --bg-secondary:         var(--color-plum);
+  --bg-alternate:         var(--color-cream);
+  --bg-accent:            var(--color-mint);
 
   /* Text */
-  --text-primary:         var(--color-white-smoke);
-  --text-secondary:       rgba(242, 242, 242, 0.65);
-  --text-alternate:       var(--color-black);
-  --text-accent:          var(--color-malachite);
-  --text-gold:            var(--color-sunflower-gold);
-  --text-green:           var(--color-malachite);
-  --text-cream:           var(--color-powder-petal);
+  --text-primary:         var(--color-white);
+  --text-secondary:       rgba(255, 255, 255, 0.72);
+  --text-alternate:       var(--color-plum);
+  --text-accent:          var(--color-mint);
+  --text-gold:            var(--color-amber);
+  --text-green:           var(--color-mint);
+  --text-red:             var(--color-crimson);
+  --text-cream:           var(--color-cream);
 
   /* Borders */
-  --border-primary:       rgba(242, 242, 242, 0.15);
-  --border-accent:        var(--color-malachite);
-  --border-cream:         rgba(254, 232, 220, 0.25);
+  --border-primary:       rgba(255, 255, 255, 0.16);
+  --border-accent:        var(--color-mint);
+  --border-cream:         rgba(252, 246, 181, 0.25);
 
   /* Feedback */
-  --color-success:        var(--color-malachite);
-  --color-warning:        var(--color-sunflower-gold);
-  --color-error:          var(--color-racing-red);
-  --color-info:           #3b82f6;
+  --color-success:        var(--color-mint);
+  --color-warning:        var(--color-amber);
+  --color-error:          var(--color-crimson);
+  --color-info:           var(--color-mint);
 }
 
 /* Dark theme overrides */
 .theme-dark {
   --bg-primary:     var(--color-black);
-  --bg-secondary:   #080808;
-  --bg-alternate:   var(--color-white-smoke);
-  --text-primary:   var(--color-white-smoke);
-  --text-secondary: rgba(242, 242, 242, 0.65);
-  --text-alternate: var(--color-black);
-  --border-primary: rgba(242, 242, 242, 0.15);
+  --bg-secondary:   var(--color-plum);
+  --bg-alternate:   var(--color-cream);
+  --text-primary:   var(--color-white);
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --text-alternate: var(--color-plum);
+  --border-primary: rgba(255, 255, 255, 0.16);
 
   background-color: var(--bg-primary);
   color:            var(--text-primary);
@@ -140,8 +151,8 @@ html {
   height:                   100%;
   -webkit-text-size-adjust: 100%;
   scroll-behavior:          smooth;
-  background-color:         #000000;
-  color:                    #F2F2F2;
+  background-color:         var(--bg-primary);
+  color:                    var(--text-primary);
 }
 
 body {
@@ -149,8 +160,8 @@ body {
   font-family:              var(--font-body);
   font-size:                var(--text-md);
   line-height:              var(--leading-normal);
-  color:                    #F2F2F2;
-  background-color:         #000000;
+  color:                    var(--text-primary);
+  background-color:         var(--bg-primary);
   -webkit-font-smoothing:   antialiased;
   -moz-osx-font-smoothing:  grayscale;
 }

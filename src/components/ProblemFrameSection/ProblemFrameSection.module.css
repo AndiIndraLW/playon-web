@@ -1,7 +1,7 @@
 /* ============================================================
    ProblemFrameSection.module.css — Clean Editorial + Creative Focus
-   Palette: Racing Red: #F72C25 | Sunflower Gold: #F7B32B
-   Malachite: #22D760 | Powder Petal: #FEE8DC | White Smoke: #F2F2F2 | Black: #000000
+   Palette: Deep Plum: #241a25 | Crimson: #c24238 | Amber: #f4b43a
+   Warm Cream: #fcf6b5 | Mint: #ade4bd
    ============================================================ */
 
 .section {
@@ -9,31 +9,9 @@
   width: 100%;
   padding: clamp(5.5rem, 13vh, 9.5rem) 0;
   background-color: #000000;
-  color: #F2F2F2;
-  border-top: 1px solid rgba(242, 242, 242, 0.08);
+  color: #FFFFFF;
+  border-top: 1px solid rgba(252, 246, 181, 0.1);
   overflow: hidden;
-}
-
-/* Subtle cursor spotlight — soft & understated */
-.spotlight {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle 480px at var(--spot-x, 70%) var(--spot-y, 50%),
-    rgba(34, 215, 96, 0.07) 0%,
-    transparent 70%
-  );
-  pointer-events: none;
-  z-index: 0;
-  transition: background 0.4s ease;
-}
-
-.section[data-active="1"] .spotlight {
-  background: radial-gradient(
-    circle 480px at var(--spot-x, 70%) var(--spot-y, 50%),
-    rgba(247, 179, 43, 0.06) 0%,
-    transparent 70%
-  );
 }
 
 /* ---------- Container & Asymmetric Grid ---------- */
@@ -74,48 +52,32 @@
   line-height: 0.94;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0;
 }
 
 .titleDot {
-  color: #22D760;
+  color: #ade4bd;
   transition: color 0.4s ease;
 }
 
 .section[data-active="1"] .titleDot {
-  color: #F7B32B;
+  color: #f4b43a;
 }
 
-/* Minimalist Sunburst / Stage Iris Graphic */
+/* Animated Play-On Logogram */
 .graphicWrap {
-  width: clamp(90px, 10vw, 136px);
-  height: clamp(90px, 10vw, 136px);
-  color: rgba(242, 242, 242, 0.16);
-  transition: color 0.5s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.irisSvg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  width: clamp(140px, 15vw, 210px);
+  color: rgba(255, 255, 255, 0.28);
+  transition: color 0.5s ease;
 }
 
 .section[data-active="1"] .graphicWrap {
-  color: rgba(247, 179, 43, 0.45);
-}
-
-.section[data-active="1"] .irisSvg {
-  transform: rotate(-22deg) scale(0.95);
+  color: rgba(244, 180, 58, 0.72);
 }
 
 .section[data-active="2"] .graphicWrap {
-  color: #22D760;
-}
-
-.section[data-active="2"] .irisSvg {
-  transform: rotate(30deg) scale(1.05);
+  color: #ade4bd;
 }
 
 /* ---------- Right Column: Two-Part Narrative ---------- */
@@ -127,10 +89,8 @@
 
 .narrativeBlock {
   padding: clamp(2rem, 4vh, 3rem) 0;
-  border-top: 1px solid rgba(242, 242, 242, 0.12);
   transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.45s ease;
+              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: default;
 }
 
@@ -145,65 +105,38 @@
 .blockActive {
   opacity: 1;
   transform: translateX(8px);
-  border-top-color: rgba(242, 242, 242, 0.35);
-}
-
-.narrativeBlockSecond.blockActive {
-  border-top-color: rgba(34, 215, 96, 0.55);
 }
 
 .blockDimmed {
   opacity: 0.32;
 }
 
-/* Block Header (01 / 02 + animated line) */
+/* Block Header (animated line) */
 .blockHeader {
   display: flex;
   align-items: center;
-  gap: 1rem;
   margin-bottom: clamp(1rem, 2vh, 1.5rem);
-}
-
-.blockIndex {
-  font-family: var(--font-heading);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: rgba(242, 242, 242, 0.45);
-  transition: color 0.3s ease;
-}
-
-.blockIndexAccent {
-  color: #22D760;
-}
-
-.blockActive .blockIndex {
-  color: #F7B32B;
-}
-
-.blockActive .blockIndexAccent {
-  color: #22D760;
 }
 
 .blockLine {
   height: 1px;
   width: 28px;
-  background-color: rgba(242, 242, 242, 0.25);
+  background-color: rgba(252, 246, 181, 0.28);
   transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
 }
 
 .blockLineAccent {
-  background-color: rgba(34, 215, 96, 0.45);
+  background-color: rgba(173, 228, 189, 0.45);
 }
 
 .blockActive .blockLine {
   width: 64px;
-  background-color: #F7B32B;
+  background-color: #f4b43a;
 }
 
 .blockActive .blockLineAccent {
   width: 64px;
-  background-color: #22D760;
+  background-color: #ade4bd;
 }
 
 /* ---------- Narrative Typography ---------- */
@@ -214,18 +147,18 @@
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: -0.015em;
-  color: rgba(242, 242, 242, 0.88);
+  color: rgba(255, 255, 255, 0.88);
   margin: 0;
 }
 
 .paragraphSolution {
-  color: #F2F2F2;
+  color: #FFFFFF;
 }
 
 /* Creative phrase treatments */
 .lightsOutWord {
   position: relative;
-  color: rgba(242, 242, 242, 0.5);
+  color: rgba(255, 255, 255, 0.52);
   transition: color 0.35s ease;
 }
 
@@ -236,14 +169,14 @@
   top: 52%;
   width: 100%;
   height: 2px;
-  background-color: #F72C25;
+  background-color: #c24238;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .narrativeBlock:hover .lightsOutWord {
-  color: rgba(242, 242, 242, 0.35);
+  color: rgba(255, 255, 255, 0.38);
 }
 
 .narrativeBlock:hover .lightsOutWord::after {
@@ -251,15 +184,15 @@
 }
 
 .recallHighlight {
-  color: #F7B32B;
+  color: #f4b43a;
   font-weight: 600;
 }
 
 .playHighlight {
   position: relative;
-  color: #F2F2F2;
+  color: #FFFFFF;
   font-weight: 600;
-  background-image: linear-gradient(#22D760, #22D760);
+  background-image: linear-gradient(#ade4bd, #ade4bd);
   background-position: 0% 100%;
   background-repeat: no-repeat;
   background-size: 100% 2px;
@@ -268,11 +201,11 @@
 }
 
 .narrativeBlockSecond:hover .playHighlight {
-  color: #22D760;
+  color: #ade4bd;
 }
 
 .finalRoundWord {
-  color: #22D760;
+  color: #ade4bd;
   font-weight: 600;
 }
 
@@ -290,8 +223,7 @@
   }
 
   .graphicWrap {
-    width: 72px;
-    height: 72px;
+    width: 120px;
   }
 
   .blockActive {

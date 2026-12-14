@@ -1,7 +1,7 @@
 /* ============================================================
-   Header.module.css — Updated with Malachite Accent
-   Racing Red: #F72C25 | Sunflower Gold: #F7B32B | Malachite: #22D760
-   Powder Petal: #FEE8DC | White Smoke: #F2F2F2 | Black: #000000
+   Header.module.css
+   Deep Plum: #241a25 | Crimson: #c24238 | Amber: #f4b43a
+   Warm Cream: #fcf6b5 | Mint: #ade4bd
    ============================================================ */
 
 .header {
@@ -19,12 +19,12 @@
     backdrop-filter 0.5s var(--ease-power);
 }
 
-/* Scrolled state — subtle glass dark pill */
+/* Scrolled state — keep transparent */
 .header.scrolled {
-  background-color: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(242, 242, 242, 0.1);
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
 }
 
 .header.menuOpen {
@@ -50,7 +50,7 @@
 }
 
 .logoImg {
-  height: clamp(28px, 2.5vw, 36px);
+  height: clamp(22px, 2vw, 28px);
   width: auto;
   display: block;
   object-fit: contain;
@@ -58,7 +58,7 @@
 }
 
 .logo:hover .logoImg {
-  filter: drop-shadow(0 0 10px rgba(34, 215, 96, 0.45));
+  filter: drop-shadow(0 0 10px rgba(173, 228, 189, 0.45));
   transform: translateY(-1px);
 }
 
@@ -81,15 +81,15 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-decoration: none;
-  color: #000000;
-  background-color: #22D760;
-  border: 2px solid #22D760;
+  color: #241a25;
+  background-color: #ade4bd;
+  border: 2px solid #ade4bd;
   border-radius: 9999px;
   white-space: nowrap;
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(34, 215, 96, 0.4);
+  box-shadow: 0 4px 20px rgba(173, 228, 189, 0.32);
   transition:
     background-color 0.4s cubic-bezier(1,0,0,1),
     color           0.4s cubic-bezier(1,0,0,1),
@@ -101,7 +101,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-color: #F7B32B; /* Sunflower Gold */
+  background-color: #f4b43a; /* Golden Amber */
   transform: translateY(101%);
   transition: transform 0.5s cubic-bezier(0.86, 0, 0.07, 1);
   border-radius: inherit;
@@ -113,8 +113,8 @@
 }
 
 .ctaBtn:hover {
-  border-color: #F7B32B;
-  color: #000000;
+  border-color: #f4b43a;
+  color: #241a25;
 }
 
 .ctaBtn:active {
@@ -144,9 +144,9 @@
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #F2F2F2;
-  background: rgba(242, 242, 242, 0.05);
-  border: 1.5px solid rgba(242, 242, 242, 0.35);
+  color: #FFFFFF;
+  background: rgba(252, 246, 181, 0.06);
+  border: 1.5px solid rgba(252, 246, 181, 0.35);
   border-radius: 9999px;
   cursor: pointer;
   white-space: nowrap;
@@ -159,20 +159,20 @@
 }
 
 .header.menuOpen .menuBtn {
-  color: #F2F2F2;
-  border-color: rgba(242, 242, 242, 0.3);
+  color: #FFFFFF;
+  border-color: rgba(252, 246, 181, 0.3);
 }
 
 .header.menuOpen .menuBtn:hover {
-  border-color: #F7B32B;
-  background-color: #F7B32B;
-  color: #000000;
+  border-color: #f4b43a;
+  background-color: #f4b43a;
+  color: #241a25;
 }
 
 .menuBtn:hover {
-  background-color: #F7B32B;
-  border-color: #F7B32B;
-  color: #000000;
+  background-color: #f4b43a;
+  border-color: #f4b43a;
+  color: #241a25;
 }
 
 /* Hamburger icon */

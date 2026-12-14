@@ -6,13 +6,57 @@ import Footer from "@/components/Footer";
 import { PageTransition } from "@/components/PageTransition";
 
 /**
- * Lexend — site-wide font (variable, weights 100–900)
+ * MuseoModerno — heading / display font (variable, weights 100–900)
  */
-const lexend = localFont({
-  src: "../fonts/Lexend/Lexend-VariableFont_wght.ttf",
-  variable: "--font-lexend",
-  weight: "100 900",
-  style: "normal",
+const museoModerno = localFont({
+  src: [
+    {
+      path: "../fonts/MuseoModerno/MuseoModerno-VariableFont_wght.ttf",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "../fonts/MuseoModerno/MuseoModerno-Italic-VariableFont_wght.ttf",
+      weight: "100 900",
+      style: "italic",
+    },
+  ],
+  variable: "--font-museomoderno",
+  display: "swap",
+});
+
+/**
+ * Helvetica — body / UI font (light, regular, oblique, bold, bold oblique)
+ */
+const helvetica = localFont({
+  src: [
+    {
+      path: "../fonts/helvetica-255/helvetica-light-587ebe5a59211.ttf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "../fonts/helvetica-255/Helvetica.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/helvetica-255/Helvetica-Oblique.ttf",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "../fonts/helvetica-255/Helvetica-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../fonts/helvetica-255/Helvetica-BoldOblique.ttf",
+      weight: "700",
+      style: "italic",
+    },
+  ],
+  variable: "--font-helvetica",
   display: "swap",
 });
 
@@ -24,7 +68,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${lexend.variable}`}>
+    <html lang="en" className={`${museoModerno.variable} ${helvetica.variable}`}>
       <body>
         <PageTransition>
           <Header />

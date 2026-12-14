@@ -17,118 +17,23 @@ export interface ProjectItem {
   description: string;
 }
 
-const fallbackProjects: ProjectItem[] = [
-  {
-    id: '01',
-    slug: 'valhalla-world-series-2026',
-    title: 'Valhalla World Series 2026',
-    sub_title: 'Global Arena Telemetry & Real-Time Broadcast HUD',
-    featured_image: '/assets/dummyimghl/dummyimghl1.jpeg',
-    tag: ['E-Sports & Arena Broadcast', 'Real-Time HUD'],
-    year: 2026,
-    gallery: [
-      '/assets/dummyimghl/dummyimghl1.jpeg',
-      '/assets/dummyimghl/dummyimghl2.jpg',
-      '/assets/dummyimghl/dummyimghl3.jpg',
-    ],
-    description:
-      'Engineered an immersive real-time AR broadcast package and live telemetry system for over 25,000 arena attendees and 4.2M peak concurrent viewers across Twitch and YouTube.',
-  },
-  {
-    id: '02',
-    slug: 'hyperion-genesis-campaign',
-    title: 'Hyperion Genesis Campaign',
-    sub_title: 'Kinetic Motion Identity & Launch Ceremony',
-    featured_image: '/assets/dummyimghl/dummyimghl2.jpg',
-    tag: ['Brand Experience & Motion', 'Kinetic Design'],
-    year: 2026,
-    gallery: [
-      '/assets/dummyimghl/dummyimghl2.jpg',
-      '/assets/dummyimghl/dummyimghl4.jpg',
-      '/assets/dummyimghl/dummyimghl5.jpg',
-    ],
-    description:
-      'Created a comprehensive kinetic visual identity, custom dynamic typography, and opening ceremony stage motion graphics for Hyperion’s next-generation product reveal.',
-  },
-  {
-    id: '03',
-    slug: 'astral-rift-championship',
-    title: 'Astral Rift Championship',
-    sub_title: 'Photorealistic 3D Unreal Engine Stage VFX',
-    featured_image: '/assets/dummyimghl/dummyimghl3.jpg',
-    tag: ['3D Stage & VFX', 'Unreal Engine'],
-    year: 2025,
-    gallery: [
-      '/assets/dummyimghl/dummyimghl3.jpg',
-      '/assets/dummyimghl/dummyimghl1.jpeg',
-      '/assets/dummyimghl/dummyimghl6.jpg',
-    ],
-    description:
-      'Designed and executed live camera-tracked virtual stage environments in Unreal Engine 5, seamless projection mapping, and dynamic holographic trophy reveals.',
-  },
-  {
-    id: '04',
-    slug: 'spectra-engine-launch',
-    title: 'Spectra Engine Launch',
-    sub_title: 'Interactive WebGL Portal & Spatial Audio',
-    featured_image: '/assets/dummyimghl/dummyimghl4.jpg',
-    tag: ['Interactive Web & Audio', 'WebGL'],
-    year: 2025,
-    gallery: [
-      '/assets/dummyimghl/dummyimghl4.jpg',
-      '/assets/dummyimghl/dummyimghl5.jpg',
-      '/assets/dummyimghl/dummyimghl2.jpg',
-    ],
-    description:
-      'Architected a 60fps WebGL interactive web showcase featuring real-time 3D model interaction, spatial audio reactivity, and global fanbase participation tools.',
-  },
-  {
-    id: '05',
-    slug: 'apex-dynasty-invitational',
-    title: 'Apex Dynasty Invitational',
-    sub_title: 'Global Gaming Broadcast & Spectator HUD',
-    featured_image: '/assets/dummyimghl/dummyimghl5.jpg',
-    tag: ['Global Gaming Broadcast', 'Spectator UI'],
-    year: 2025,
-    gallery: [
-      '/assets/dummyimghl/dummyimghl5.jpg',
-      '/assets/dummyimghl/dummyimghl3.jpg',
-      '/assets/dummyimghl/dummyimghl1.jpeg',
-    ],
-    description:
-      'Delivered end-to-end tournament branding, observer overlays, animated stream transitions, and multilingual live graphic toolkits across 12 simultaneous streams.',
-  },
-  {
-    id: '06',
-    slug: 'cyber-pulse-arena',
-    title: 'Cyber Pulse Arena 2024',
-    sub_title: 'LED Matrix Synchronized Stage Show',
-    featured_image: '/assets/dummyimghl/dummyimghl6.jpg',
-    tag: ['3D Stage & VFX', 'E-Sports & Arena Broadcast'],
-    year: 2024,
-    gallery: [
-      '/assets/dummyimghl/dummyimghl6.jpg',
-      '/assets/dummyimghl/dummyimghl2.jpg',
-      '/assets/dummyimghl/dummyimghl4.jpg',
-    ],
-    description:
-      'Synchronized 360-degree LED screen visuals with live DJ audio cues and real-time player biometric telemetry during the grand finals stage entrance.',
-  },
-];
-
-const FALLBACK_CATEGORIES = [
-  'All',
-  'E-Sports & Arena Broadcast',
-  'Brand Experience & Motion',
-  '3D Stage & VFX',
-  'Interactive Web & Audio',
-  'Global Gaming Broadcast',
-];
-
 interface TagApiItem {
   id: number | string;
   name: string;
   slug: string;
+}
+
+interface ProjectApiItem {
+  id?: string | number;
+  slug?: string;
+  title?: string;
+  sub_title?: string;
+  featured_image?: string | null;
+  tags?: Array<string | { name?: string }>;
+  tag?: string | string[] | null;
+  year?: number | string;
+  gallery?: string[] | null;
+  description?: string | null;
 }
 
 function stripHtml(html?: string | null): string {
@@ -146,9 +51,50 @@ function stripHtml(html?: string | null): string {
     .trim();
 }
 
+function mapProjectItem(item: ProjectApiItem, idx: number = 0): ProjectItem {
+  const relationTags = Array.isArray(item.tags)
+    ? item.tags
+        .map((t) => (typeof t === 'string' ? t : t?.name))
+        .filter((name): name is string => typeof name === 'string' && name.trim().length > 0)
+    : null;
+
+  const legacyTags = Array.isArray(item.tag)
+    ? item.tag
+        .map((t) => (typeof t === 'string' ? t.trim() : ''))
+        .filter(Boolean)
+    : typeof item.tag === 'string' && item.tag.trim().length > 0
+      ? [item.tag.trim()]
+      : [];
+
+  const tags =
+    relationTags && relationTags.length > 0
+      ? relationTags
+      : legacyTags;
+
+  const gallery = Array.isArray(item.gallery)
+    ? item.gallery
+        .map((g) => getMediaUrl(g, ''))
+        .filter(Boolean)
+    : [];
+
+  return {
+    id: item.id ?? idx + 1,
+    slug: item.slug || String(item.id ?? idx + 1),
+    title: item.title || '',
+    sub_title: item.sub_title || '',
+    featured_image: getMediaUrl(item.featured_image, ''),
+    tag: tags,
+    year: item.year || '',
+    gallery,
+    description: item.description || '',
+  };
+}
+
 export default function WorksPage() {
-  const [projects, setProjects] = useState<ProjectItem[]>(fallbackProjects);
-  const [categories, setCategories] = useState<string[]>(FALLBACK_CATEGORIES);
+  const [projects, setProjects] = useState<ProjectItem[]>([]);
+  const [featuredProject, setFeaturedProject] = useState<ProjectItem | null>(null);
+  const [categories, setCategories] = useState<string[]>(['All']);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [viewMode] = useState<'grid' | 'list'>('grid');
   const [selectedProjectModal, setSelectedProjectModal] = useState<ProjectItem | null>(null);
@@ -157,13 +103,14 @@ export default function WorksPage() {
   const [hoveredListImg, setHoveredListImg] = useState<string | null>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
-  // Load project list and registered tags from API
+  // Load project list, featured project, and registered tags from API
   useEffect(() => {
     async function loadData() {
       try {
-        const [projectsRes, tagsRes] = await Promise.all([
-          fetchApi<{ data: any[] }>('/projects'),
+        const [projectsRes, tagsRes, featuredRes] = await Promise.all([
+          fetchApi<{ data: ProjectApiItem[] }>('/projects'),
           fetchApi<{ data: TagApiItem[] }>('/tags'),
+          fetchApi<{ data: ProjectApiItem | ProjectApiItem[] | null }>('/projects/featured'),
         ]);
 
         if (tagsRes && Array.isArray(tagsRes.data)) {
@@ -177,48 +124,23 @@ export default function WorksPage() {
           setCategories(['All', ...registeredTags]);
         }
 
-        if (projectsRes?.data && projectsRes.data.length > 0) {
-          const mapped: ProjectItem[] = projectsRes.data.map((item, idx) => {
-            const fallback = fallbackProjects[idx % fallbackProjects.length];
-            const relationTags = Array.isArray(item.tags)
-              ? item.tags
-                  .map((t: any) => (typeof t === 'string' ? t : t?.name))
-                  .filter((name: unknown): name is string => typeof name === 'string' && name.trim().length > 0)
-              : null;
-
-            const legacyTags = Array.isArray(item.tag)
-              ? item.tag
-                  .map((t: unknown) => (typeof t === 'string' ? t.trim() : ''))
-                  .filter(Boolean)
-              : typeof item.tag === 'string' && item.tag.trim().length > 0
-                ? [item.tag.trim()]
-                : [];
-
-            const tags =
-              relationTags && relationTags.length > 0
-                ? relationTags
-                : legacyTags;
-
-            const gallery = Array.isArray(item.gallery)
-              ? item.gallery.map((g: string) => getMediaUrl(g, fallback.featured_image))
-              : fallback.gallery;
-
-            return {
-              id: item.id || idx + 1,
-              slug: item.slug || fallback.slug,
-              title: item.title || fallback.title,
-              sub_title: item.sub_title || fallback.sub_title,
-              featured_image: getMediaUrl(item.featured_image, fallback.featured_image),
-              tag: tags,
-              year: item.year || fallback.year,
-              gallery: gallery,
-              description: item.description || fallback.description,
-            };
-          });
+        if (projectsRes && Array.isArray(projectsRes.data)) {
+          const mapped: ProjectItem[] = projectsRes.data.map((item, idx) => mapProjectItem(item, idx));
           setProjects(mapped);
         }
+
+        if (featuredRes && featuredRes.data) {
+          const rawFeatured = Array.isArray(featuredRes.data)
+            ? featuredRes.data[0]
+            : featuredRes.data;
+          setFeaturedProject(rawFeatured ? mapProjectItem(rawFeatured, 0) : null);
+        } else {
+          setFeaturedProject(null);
+        }
       } catch (err) {
-        console.warn('Failed to load works data from API, using fallback data:', err);
+        console.warn('Failed to load works data from API:', err);
+      } finally {
+        setIsLoading(false);
       }
     }
     loadData();
@@ -239,8 +161,8 @@ export default function WorksPage() {
     });
   }, [projects, activeCategory]);
 
-  // Flagship project spotlight (first project in array)
-  const spotlightProject = projects[0] || fallbackProjects[0];
+  // Featured project spotlight from /projects/featured endpoint
+  const spotlightProject = featuredProject;
 
   return (
     <main className={styles.page}>
@@ -262,15 +184,17 @@ export default function WorksPage() {
           FLAGSHIP SPOTLIGHT CASE STUDY
       ═══════════════════════════════════════════════ */}
       {spotlightProject && (
-        <section className={styles.spotlightSection} aria-label="Flagship Showcase">
+        <section className={styles.spotlightSection} aria-label="Featured">
           <div className={styles.spotlightCard}>
             <div className={styles.spotlightMedia}>
-              <span className={styles.spotlightBadge}>Flagship Showcase</span>
-              <img
-                src={spotlightProject.featured_image}
-                alt={spotlightProject.title}
-                className={styles.spotlightImage}
-              />
+              <span className={styles.spotlightBadge}>Featured</span>
+              {spotlightProject.featured_image && (
+                <img
+                  src={spotlightProject.featured_image}
+                  alt={spotlightProject.title}
+                  className={styles.spotlightImage}
+                />
+              )}
             </div>
             <div className={styles.spotlightContent}>
               <div className={styles.spotlightMeta}>
@@ -294,13 +218,6 @@ export default function WorksPage() {
                     <line x1="5" y1="12" x2="19" y2="12" />
                     <polyline points="12 5 19 12 12 19" />
                   </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSelectedProjectModal(spotlightProject)}
-                  className={styles.btnSecondary}
-                >
-                  <span>Quick View</span>
                 </button>
               </div>
             </div>
@@ -333,18 +250,26 @@ export default function WorksPage() {
           PROJECTS SHOWCASE (GRID or LIST)
       ═══════════════════════════════════════════════ */}
       <section className={styles.worksSection} aria-label="Works Collection">
-        {filteredProjects.length === 0 ? (
+        {isLoading ? (
+          <div className={styles.noResults}>
+            <p className={styles.noResultsText}>Loading projects...</p>
+          </div>
+        ) : filteredProjects.length === 0 ? (
           <div className={styles.noResults}>
             <h3 className={styles.noResultsTitle}>No projects found</h3>
             <p className={styles.noResultsText}>
-              We couldn&apos;t find any project matching your criteria. Try adjusting your search query or filters.
+              {activeCategory !== 'All'
+                ? 'We couldn\u2019t find any project matching this category. Try selecting another filter.'
+                : 'No projects are available right now.'}
             </p>
-            <button
-              onClick={() => setActiveCategory('All')}
-              className={styles.resetBtn}
-            >
-              Reset All Filters
-            </button>
+            {activeCategory !== 'All' && (
+              <button
+                onClick={() => setActiveCategory('All')}
+                className={styles.resetBtn}
+              >
+                Reset All Filters
+              </button>
+            )}
           </div>
         ) : viewMode === 'grid' ? (
           /* ── GRID VIEW ── */
@@ -356,12 +281,14 @@ export default function WorksPage() {
                 onClick={() => setSelectedProjectModal(project)}
               >
                 <div className={styles.cardImageWrap}>
-                  <img
-                    src={project.featured_image}
-                    alt={project.title}
-                    className={styles.cardImage}
-                    loading="lazy"
-                  />
+                  {project.featured_image && (
+                    <img
+                      src={project.featured_image}
+                      alt={project.title}
+                      className={styles.cardImage}
+                      loading="lazy"
+                    />
+                  )}
                   <div className={styles.cardBadgeGroup}>
                     {project.tag.length > 0 && (
                       <span className={styles.cardTag}>
@@ -385,7 +312,7 @@ export default function WorksPage() {
                       }}
                       className={styles.quickViewBtn}
                     >
-                      Quick Preview
+                      Preview
                     </button>
 
                     <button
@@ -494,11 +421,13 @@ export default function WorksPage() {
               ✕
             </button>
 
-            <img
-              src={selectedProjectModal.featured_image}
-              alt={selectedProjectModal.title}
-              className={styles.modalHeroImg}
-            />
+            {selectedProjectModal.featured_image && (
+              <img
+                src={selectedProjectModal.featured_image}
+                alt={selectedProjectModal.title}
+                className={styles.modalHeroImg}
+              />
+            )}
 
             <div className={styles.modalBody}>
               <div className={styles.modalTagsRow}>

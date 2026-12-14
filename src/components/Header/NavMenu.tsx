@@ -57,6 +57,7 @@ const mainNavItems = [
   { href: '/about', label: 'About Us', num: '04', image: '/assets/dummyimghl/dummyimghl4.jpg' },
   { href: '/blog', label: 'Blog', num: '05', image: '/assets/dummyimghl/dummyimghl5.jpg' },
   { href: '/faq', label: 'FAQ', num: '06', image: '/assets/dummyimghl/dummyimghl2.jpg' },
+  { href: '/contact', label: 'Contact Us', num: '07', image: '/assets/dummyimghl/dummyimghl6.jpg' },
 ];
 
 export default function NavMenu({ isOpen, onClose }: NavMenuProps) {

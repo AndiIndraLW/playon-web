@@ -68,7 +68,7 @@ export default async function Footer() {
           <div className={styles.brandCol}>
             <Link href="/" className={styles.logoMark} aria-label="PlayOn — Home">
               <img
-                src="/assets/LOGO TYPE PLAY-ON.svg"
+                src="/assets/logo/primary-logo.png"
                 alt="PlayOn"
                 className={styles.footerLogoImg}
               />

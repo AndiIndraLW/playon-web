@@ -193,7 +193,7 @@ export default async function Home() {
       <ArticlesSection />
 
       {/* ─── Section 6 (Creative CTA) ─── */}
-      <CtaSection />
+      <CtaSection eyebrow="" />
     </>
   );
 }

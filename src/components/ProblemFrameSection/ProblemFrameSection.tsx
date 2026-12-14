@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import styles from './ProblemFrameSection.module.css';
 import { fetchApi } from '@/lib/api';
+import AnimatedLogogram from '@/components/AnimatedLogogram';
 
 export interface ProblemFrameData {
   title?: string | null;
@@ -26,19 +27,6 @@ const DEFAULT_TEXT_1 =
   'Sebagian besar event selesai begitu panggung mati lampu. Ceritanya berhenti di situ padahal justru di situlah brand recall yang sebenarnya baru mulai bekerja.';
 const DEFAULT_TEXT_2 =
   'Kami percaya ada cara lain. Cara di mana strategi terasa seperti permainan, dan setiap brief dimainkan habis-habisan sampai babak terakhir.';
-
-const IRIS_LINES = Array.from({ length: 24 }).map((_, i) => {
-  const angle = (i * 360) / 24;
-  const rad = (angle * Math.PI) / 180;
-  const r1 = 36;
-  const r2 = 88;
-  return {
-    x1: Number((100 + r1 * Math.cos(rad)).toFixed(2)),
-    y1: Number((100 + r1 * Math.sin(rad)).toFixed(2)),
-    x2: Number((100 + r2 * Math.cos(rad)).toFixed(2)),
-    y2: Number((100 + r2 * Math.sin(rad)).toFixed(2)),
-  };
-});
 
 function renderTitle(rawTitle: string) {
   const clean = rawTitle.trim().replace(/\.+$/, '');
@@ -147,7 +135,6 @@ export default function ProblemFrameSection({
   initialData,
 }: ProblemFrameSectionProps) {
   const [activeBlock, setActiveBlock] = useState<1 | 2 | null>(null);
-  const sectionRef = useRef<HTMLElement>(null);
 
   const initialT = initialTitle ?? initialData?.title ?? initialData?.problem_frame_title ?? null;
   const initial1 =
@@ -188,28 +175,29 @@ export default function ProblemFrameSection({
     }
   }, [initial1, initial2]);
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (!sectionRef.current) return;
-    const rect = sectionRef.current.getBoundingClientRect();
-    sectionRef.current.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
-    sectionRef.current.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
-  };
+  useEffect(() => {
+    if (activeBlock === 1) {
+      document.documentElement.style.setProperty('--cursor-glow-rgb', '244, 180, 58');
+    } else {
+      document.documentElement.style.removeProperty('--cursor-glow-rgb');
+    }
+
+    return () => {
+      document.documentElement.style.removeProperty('--cursor-glow-rgb');
+    };
+  }, [activeBlock]);
 
   return (
     <section
-      ref={sectionRef}
       id="problem-frame"
       className={styles.section}
       data-active={activeBlock ?? 'none'}
-      onPointerMove={handlePointerMove}
       aria-labelledby="problem-frame-title"
     >
-      {/* Subtle cursor-following stage spotlight */}
-      <div className={styles.spotlight} aria-hidden="true" />
 
       <div className={styles.container}>
         <div className={styles.layout}>
-          {/* ── Left Column: Monumental Title & Stage Iris Graphic ── */}
+          {/* ── Left Column: Monumental Title & Animated Play-On Logogram ── */}
           <div className={styles.leftColumn}>
             <div className={styles.titleBlock}>
               <h2 id="problem-frame-title" className={styles.title}>
@@ -217,27 +205,12 @@ export default function ProblemFrameSection({
               </h2>
             </div>
 
-            {/* Minimalist geometric stage iris that reacts to active block */}
+            {/* Kinetic Play-On logogram that reacts to active narrative block */}
             <div className={styles.graphicWrap} aria-hidden="true">
-              <svg
-                viewBox="0 0 200 200"
-                fill="none"
-                className={styles.irisSvg}
-              >
-                {IRIS_LINES.map((line, i) => (
-                  <line
-                    key={i}
-                    x1={line.x1}
-                    y1={line.y1}
-                    x2={line.x2}
-                    y2={line.y2}
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  />
-                ))}
-                <circle cx="100" cy="100" r="10" fill="currentColor" />
-              </svg>
+              <AnimatedLogogram
+                variant="stage"
+                mood={activeBlock === 1 ? 'dim' : activeBlock === 2 ? 'ignite' : 'idle'}
+              />
             </div>
           </div>
 
@@ -253,9 +226,8 @@ export default function ProblemFrameSection({
               } ${activeBlock === 2 ? styles.blockDimmed : ''}`}
               onMouseEnter={() => setActiveBlock(1)}
             >
-              <div className={styles.blockHeader}>
-                <span className={styles.blockIndex}>01</span>
-                <span className={styles.blockLine} aria-hidden="true" />
+              <div className={styles.blockHeader} aria-hidden="true">
+                <span className={styles.blockLine} />
               </div>
 
               <p className={styles.paragraphProblem}>
@@ -270,9 +242,8 @@ export default function ProblemFrameSection({
               } ${activeBlock === 1 ? styles.blockDimmed : ''}`}
               onMouseEnter={() => setActiveBlock(2)}
             >
-              <div className={styles.blockHeader}>
-                <span className={`${styles.blockIndex} ${styles.blockIndexAccent}`}>02</span>
-                <span className={`${styles.blockLine} ${styles.blockLineAccent}`} aria-hidden="true" />
+              <div className={styles.blockHeader} aria-hidden="true">
+                <span className={`${styles.blockLine} ${styles.blockLineAccent}`} />
               </div>
 
               <p className={styles.paragraphSolution}>

@@ -4,7 +4,7 @@
 
 .page {
   background: #000000;
-  color: #F2F2F2;
+  color: #FFFFFF;
   overflow-x: hidden;
   min-height: 100vh;
 }
@@ -46,8 +46,8 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(0, 0, 0, 0.92) 0%,
-    rgba(0, 0, 0, 0.5) 50%,
+    rgba(0, 0, 0, 0.94) 0%,
+    rgba(0, 0, 0, 0.52) 50%,
     rgba(0, 0, 0, 0.15) 100%
   );
 }
@@ -66,7 +66,7 @@
   line-height: 1.05;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0 0 1.25rem;
   max-width: 900px;
 }
@@ -75,7 +75,7 @@
   font-family: var(--font-body);
   font-size: clamp(1rem, 1.3vw, 1.25rem);
   line-height: 1.65;
-  color: rgba(242, 242, 242, 0.7);
+  color: rgba(255, 255, 255, 0.75);
   margin: 0;
   max-width: 700px;
 }
@@ -103,7 +103,7 @@
   font-family: var(--font-body);
   font-size: clamp(1rem, 1.1vw, 1.125rem);
   line-height: 1.75;
-  color: rgba(242, 242, 242, 0.82);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .richContent h1,
@@ -114,7 +114,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 2.5rem 0 1rem;
   line-height: 1.05;
 }
@@ -128,14 +128,14 @@
 }
 
 .richContent a {
-  color: #22D760;
+  color: #ade4bd;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.25s ease;
 }
 
 .richContent a:hover {
-  color: #F7B32B;
+  color: #f4b43a;
 }
 
 .richContent ul,
@@ -151,10 +151,10 @@
 .richContent blockquote {
   margin: 2rem 0;
   padding: 1.5rem 2rem;
-  border-left: 3px solid #22D760;
-  background: rgba(34, 215, 96, 0.04);
+  border-left: 3px solid #ade4bd;
+  background: rgba(173, 228, 189, 0.06);
   font-style: italic;
-  color: rgba(242, 242, 242, 0.75);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .richContent img {
@@ -163,10 +163,10 @@
   margin: 1.5rem 0;
 }
 
-.richContent strong { color: #F2F2F2; }
+.richContent strong { color: #FFFFFF; }
 
 .richContent code {
-  background: rgba(242, 242, 242, 0.1);
+  background: rgba(252, 246, 181, 0.12);
   padding: 0.15em 0.4em;
   border-radius: 4px;
   font-size: 0.9em;
@@ -174,8 +174,8 @@
 }
 
 .richContent pre {
-  background: #0a0a0a;
-  border: 1px solid rgba(242, 242, 242, 0.1);
+  background: #0d0d0d;
+  border: 1px solid rgba(252, 246, 181, 0.14);
   border-radius: 0.75rem;
   padding: 1.5rem;
   overflow-x: auto;
@@ -185,7 +185,7 @@
 .noContent {
   font-family: var(--font-body);
   font-size: 1.0625rem;
-  color: rgba(242, 242, 242, 0.4);
+  color: rgba(255, 255, 255, 0.45);
   font-style: italic;
 }
 
@@ -193,7 +193,7 @@
 .gallery {
   margin-top: clamp(3rem, 6vh, 5rem);
   padding-top: 2.5rem;
-  border-top: 1px solid rgba(242, 242, 242, 0.1);
+  border-top: 1px solid rgba(252, 246, 181, 0.14);
 }
 
 .galleryTitle {
@@ -202,7 +202,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0 0 1.5rem;
 }
 
@@ -216,8 +216,8 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 0.875rem;
-  border: 1.5px solid rgba(242, 242, 242, 0.1);
-  background: #0a0a0a;
+  border: 1.5px solid rgba(252, 246, 181, 0.14);
+  background: #0d0d0d;
 }
 
 .galleryImage {
@@ -253,7 +253,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(242, 242, 242, 0.4);
+  color: rgba(255, 255, 255, 0.48);
   margin: 0;
 }
 
@@ -261,13 +261,13 @@
   font-family: var(--font-body);
   font-size: 0.9375rem;
   font-weight: 500;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0;
 }
 
 .sidebarDivider {
   height: 1px;
-  background: rgba(242, 242, 242, 0.1);
+  background: rgba(252, 246, 181, 0.14);
 }
 
 .sidebarBackBtn {
@@ -279,14 +279,14 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(242, 242, 242, 0.4);
+  color: rgba(255, 255, 255, 0.5);
   text-decoration: none;
   transition: color 0.25s ease;
   margin-top: 0.5rem;
 }
 
 .sidebarBackBtn:hover {
-  color: #F7B32B;
+  color: #f4b43a;
 }
 
 /* ============================================================
@@ -294,8 +294,8 @@
    ============================================================ */
 .ctaSection {
   padding: clamp(4rem, 10vh, 8rem) 0;
-  background: #080808;
-  border-top: 1px solid rgba(242, 242, 242, 0.08);
+  background: #000000;
+  border-top: 1px solid rgba(252, 246, 181, 0.1);
   position: relative;
   overflow: hidden;
 }
@@ -306,7 +306,7 @@
   inset: 0;
   background: radial-gradient(
     ellipse 70% 80% at 30% 50%,
-    rgba(34, 215, 96, 0.05) 0%,
+    rgba(173, 228, 189, 0.08) 0%,
     transparent 70%
   );
   pointer-events: none;
@@ -326,7 +326,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #22D760;
+  color: #ade4bd;
   margin: 0;
 }
 
@@ -337,7 +337,7 @@
   line-height: 1;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0;
   max-width: 700px;
 }
@@ -347,8 +347,8 @@
   align-items: center;
   gap: 0.875rem;
   padding: 1.1rem 2.25rem;
-  background: #22D760;
-  color: #000;
+  background: #ade4bd;
+  color: #241a25;
   font-family: var(--font-body);
   font-size: clamp(0.875rem, 1.1vw, 1rem);
   font-weight: 700;
@@ -364,9 +364,9 @@
 }
 
 .ctaBtn:hover {
-  background: #F7B32B;
+  background: #f4b43a;
   transform: translateX(4px);
-  box-shadow: 0 8px 28px rgba(247, 179, 43, 0.35);
+  box-shadow: 0 8px 28px rgba(244, 180, 58, 0.35);
 }
 
 .ctaBtnIcon {
@@ -393,7 +393,7 @@
     flex-wrap: wrap;
     gap: 1rem;
     padding-top: 2rem;
-    border-top: 1px solid rgba(242, 242, 242, 0.1);
+    border-top: 1px solid rgba(252, 246, 181, 0.14);
   }
 
   .sidebarCard {

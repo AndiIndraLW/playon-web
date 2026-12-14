@@ -14,8 +14,8 @@
 /* ── Hero Header ── */
 .hero {
   padding: clamp(6.5rem, 10vw, 9.5rem) var(--page-padding) clamp(2.5rem, 5vw, 4rem);
-  border-bottom: 1px solid rgba(242, 242, 242, 0.1);
-  background: radial-gradient(circle at 80% 20%, rgba(34, 215, 96, 0.08) 0%, transparent 65%);
+  border-bottom: 1px solid rgba(252, 246, 181, 0.12);
+  background: radial-gradient(circle at 80% 20%, rgba(173, 228, 189, 0.1) 0%, transparent 65%);
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -67,8 +67,8 @@
   gap: 0.75rem;
   padding: 0.9rem 1.75rem;
   border-radius: 9999px;
-  background: rgba(242, 242, 242, 0.05);
-  border: 1px solid rgba(242, 242, 242, 0.15);
+  background: rgba(252, 246, 181, 0.06);
+  border: 1px solid rgba(252, 246, 181, 0.18);
   color: var(--color-white-smoke);
   font-family: var(--font-body);
   font-size: var(--text-xs);
@@ -97,7 +97,7 @@
   height: clamp(320px, 50vh, 580px);
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(242, 242, 242, 0.12);
+  border: 1px solid rgba(252, 246, 181, 0.14);
   background: #0d0d0d;
 }
 
@@ -110,7 +110,7 @@
 .bannerOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.2) 60%, transparent 100%);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.22) 60%, transparent 100%);
   pointer-events: none;
 }
 
@@ -148,7 +148,7 @@
 .overallDescText {
   font-size: clamp(1.15rem, 1.8vw, 1.45rem);
   line-height: 1.7;
-  color: rgba(242, 242, 242, 0.85);
+  color: rgba(255, 255, 255, 0.85);
   margin: 0;
   font-weight: 400;
 }
@@ -189,9 +189,9 @@
   aspect-ratio: 16 / 10;
   border-radius: 12px;
   overflow: hidden;
-  background: #141518;
-  border: 1px solid rgba(242, 242, 242, 0.1);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  background: #111111;
+  border: 1px solid rgba(252, 246, 181, 0.14);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
 }
 
 .mediaImage {
@@ -213,22 +213,22 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #FFFFFF;
-  color: #000000;
+  background: #fcf6b5;
+  color: #241a25;
   display: flex;
   align-items: center;
   justify-content: center;
   border: none;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
   transition: transform 0.3s ease, background-color 0.3s ease;
   z-index: 5;
 }
 
 .staggeredItem:hover .playBadgeBtn {
   transform: scale(1.12);
-  background: var(--color-sunflower-gold);
-  color: #000000;
+  background: var(--color-amber);
+  color: #241a25;
 }
 
 /* Item Body below image */
@@ -249,13 +249,13 @@
 }
 
 .staggeredItem:hover .itemTitle {
-  color: var(--color-malachite);
+  color: var(--color-mint);
 }
 
 .itemDesc {
   font-size: clamp(0.95rem, 1.2vw, 1.05rem);
   line-height: 1.65;
-  color: rgba(242, 242, 242, 0.72);
+  color: rgba(255, 255, 255, 0.74);
   margin-bottom: 1.25rem;
 }
 
@@ -274,14 +274,14 @@
 
 .visitLink:hover,
 .staggeredItem:hover .visitLink {
-  color: var(--color-malachite);
+  color: var(--color-mint);
   gap: 0.75rem;
 }
 
 /* ── Gallery Showcase ── */
 .gallerySection {
   padding: clamp(3rem, 6vw, 5rem) var(--page-padding);
-  border-top: 1px solid rgba(242, 242, 242, 0.1);
+  border-top: 1px solid rgba(252, 246, 181, 0.12);
   max-width: 1400px;
   margin: 0 auto;
 }
@@ -316,8 +316,8 @@
   overflow: hidden;
   height: 240px;
   position: relative;
-  border: 1px solid rgba(242, 242, 242, 0.08);
-  background: #111;
+  border: 1px solid rgba(252, 246, 181, 0.12);
+  background: #0d0d0d;
 }
 
 .galleryImg {
@@ -341,10 +341,10 @@
 .ctaBox {
   width: 100%;
   padding: clamp(3rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4.5rem);
-  background: var(--color-sunflower-gold);
-  color: var(--color-black);
+  background: var(--color-amber);
+  color: var(--color-plum);
   border-radius: 20px;
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(36, 26, 37, 0.15);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -356,23 +356,23 @@
   font-size: clamp(1.8rem, 4vw, 3.2rem);
   text-transform: uppercase;
   line-height: 1;
-  color: var(--color-black);
+  color: var(--color-plum);
 }
 
 .ctaDesc {
   font-size: var(--text-md);
-  color: rgba(0, 0, 0, 0.82);
+  color: rgba(36, 26, 37, 0.85);
   max-width: 620px;
 }
 
 .ctaBox .primaryBtn {
-  background: var(--color-black);
-  color: var(--color-white-smoke);
+  background: var(--color-plum);
+  color: var(--color-white);
 }
 
 .ctaBox .primaryBtn:hover {
-  background: #000000;
-  color: var(--color-malachite);
+  background: #0d0d0d;
+  color: var(--color-mint);
   border-color: transparent;
   transform: translateY(-2px);
   box-shadow: none;

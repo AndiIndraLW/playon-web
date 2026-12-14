@@ -2,10 +2,10 @@
    PageTransition.module.css
    Full-screen page redirect transition with 4-panel staggered reveal.
    Matches the header menu open/close animation:
-   Panel 1 → Racing Red (#F72C25)
-   Panel 2 → Malachite (#22D760)
-   Panel 3 → Sunflower Gold (#F7B32B)
-   Panel 4 → Black (#000000)
+   Panel 1 → Crimson (#c24238)
+   Panel 2 → Mint (#ade4bd)
+   Panel 3 → Golden Amber (#f4b43a)
+   Panel 4 → Deep Plum (#241a25)
    ============================================================ */
 
 .overlay {
@@ -28,10 +28,10 @@
   will-change: transform;
 }
 
-/* Panel fills — Palette: Racing Red, Malachite, Sunflower Gold, Black */
-.panel1 { background-color: #F72C25; z-index: 1; }  /* Racing Red */
-.panel2 { background-color: #22D760; z-index: 2; }  /* Malachite */
-.panel3 { background-color: #F7B32B; z-index: 3; }  /* Sunflower Gold */
+/* Panel fills — Palette: Crimson, Mint, Golden Amber, Deep Plum */
+.panel1 { background-color: #c24238; z-index: 1; }  /* Crimson */
+.panel2 { background-color: #ade4bd; z-index: 2; }  /* Mint */
+.panel3 { background-color: #f4b43a; z-index: 3; }  /* Golden Amber */
 .panel4 { background-color: #000000; z-index: 4; }  /* Black */
 
 /* ─── Entering: panels slide in from right to cover viewport ─── */

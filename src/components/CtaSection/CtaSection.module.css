@@ -1,18 +1,14 @@
 /* ============================================================
    CtaSection.module.css — Matched 1:1 to Blog Page CTA Design
    Palette:
-   Racing Red: #F72C25 | Sunflower Gold: #F7B32B | Malachite: #22D760
-   Powder Petal: #FEE8DC | White Smoke: #F2F2F2 | Black: #000000
+   Deep Plum: #241a25 | Crimson: #c24238 | Amber: #f4b43a
+   Warm Cream: #fcf6b5 | Mint: #ade4bd
    ============================================================ */
 
 .ctaSection {
   padding: clamp(4rem, 10vh, 8rem) 0;
-  background: linear-gradient(
-    135deg,
-    #080808 0%,
-    #000 60%
-  );
-  border-top: 1px solid rgba(242, 242, 242, 0.08);
+  background: #000000;
+  border-top: 1px solid rgba(252, 246, 181, 0.1);
   position: relative;
   overflow: hidden;
 }
@@ -23,7 +19,7 @@
   inset: 0;
   background: radial-gradient(
     ellipse 70% 80% at 50% 50%,
-    rgba(34, 215, 96, 0.08) 0%,
+    rgba(173, 228, 189, 0.1) 0%,
     transparent 70%
   );
   pointer-events: none;
@@ -53,7 +49,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #22D760;
+  color: #ade4bd;
   margin: 0;
   text-align: center;
 }
@@ -65,7 +61,7 @@
   line-height: 0.95;
   letter-spacing: -0.025em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0 auto;
   text-align: center;
   max-width: 850px;
@@ -86,8 +82,8 @@
   align-items: center;
   gap: 0.875rem;
   padding: 1.1rem 2.25rem;
-  background: #22D760;
-  color: #000;
+  background: #ade4bd;
+  color: #241a25;
   font-family: var(--font-body);
   font-size: clamp(0.875rem, 1.1vw, 1rem);
   font-weight: 700;
@@ -102,9 +98,9 @@
 }
 
 .ctaBtn:hover {
-  background: #F7B32B;
+  background: #f4b43a;
   transform: translateX(4px);
-  box-shadow: 0 8px 28px rgba(247, 179, 43, 0.35);
+  box-shadow: 0 8px 28px rgba(244, 180, 58, 0.35);
 }
 
 /* Secondary CTA Button — Outline Pill matching Blog Design */
@@ -114,8 +110,8 @@
   gap: 0.875rem;
   padding: 1.1rem 2.25rem;
   background: transparent;
-  color: #F2F2F2;
-  border: 2px solid rgba(242, 242, 242, 0.4);
+  color: #FFFFFF;
+  border: 2px solid rgba(252, 246, 181, 0.42);
   font-family: var(--font-body);
   font-size: clamp(0.875rem, 1.1vw, 1rem);
   font-weight: 700;
@@ -132,11 +128,11 @@
 }
 
 .ctaBtnSecondary:hover {
-  background: #F7B32B;
-  border-color: #F7B32B;
-  color: #000;
+  background: #f4b43a;
+  border-color: #f4b43a;
+  color: #241a25;
   transform: translateX(4px);
-  box-shadow: 0 8px 28px rgba(247, 179, 43, 0.35);
+  box-shadow: 0 8px 28px rgba(244, 180, 58, 0.35);
 }
 
 .ctaBtnIcon {

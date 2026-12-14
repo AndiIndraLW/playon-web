@@ -40,7 +40,7 @@ export default function CtaSection({
     <section className={styles.ctaSection} aria-label="Contact call to action">
       <div className={styles.container}>
         <div className={styles.ctaInner}>
-          <p className={styles.ctaEyebrow}>{eyebrow}</p>
+          {eyebrow && <p className={styles.ctaEyebrow}>{eyebrow}</p>}
           <h2 className={styles.ctaTitle}>{title}</h2>
 
           <div className={styles.ctaButtonGroup}>

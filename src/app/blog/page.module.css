@@ -1,12 +1,12 @@
 /* ==========================================================================
    BLOG PAGE — PlayOn Design System
-   Palette: Black #000 | Malachite #22D760 | Sunflower Gold #F7B32B
-            Racing Red #F72C25 | White Smoke #F2F2F2
+   Palette: Deep Plum #241a25 | Mint #ade4bd | Golden Amber #f4b43a
+            Crimson #c24238 | Warm Cream #fcf6b5
    ========================================================================== */
 
 .page {
   background: #000000;
-  color: #F2F2F2;
+  color: #FFFFFF;
   overflow-x: hidden;
   min-height: 100vh;
 }
@@ -21,22 +21,9 @@
   display: flex;
   align-items: flex-end;
   padding: clamp(6rem, 14vh, 10rem) clamp(1.5rem, 5vw, 5rem) clamp(3rem, 6vh, 5rem);
-  background: #000;
+  background: #000000;
   overflow: hidden;
-  border-bottom: 1px solid rgba(242, 242, 242, 0.08);
-}
-
-/* animated gradient glow */
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 80% 60% at 60% 20%,
-    rgba(34, 215, 96, 0.08) 0%,
-    transparent 70%
-  );
-  pointer-events: none;
+  border-bottom: 1px solid rgba(252, 246, 181, 0.1);
 }
 
 .heroInner {
@@ -57,7 +44,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #22D760;
+  color: #ade4bd;
 }
 
 .heroDot {
@@ -65,8 +52,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #22D760;
-  box-shadow: 0 0 10px rgba(34, 215, 96, 0.7);
+  background: #ade4bd;
+  box-shadow: 0 0 10px rgba(173, 228, 189, 0.7);
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -82,7 +69,7 @@
   line-height: 0.96;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0;
 }
 
@@ -90,7 +77,7 @@
   font-family: var(--font-body);
   font-size: clamp(1rem, 1.4vw, 1.25rem);
   line-height: 1.6;
-  color: rgba(242, 242, 242, 0.6);
+  color: rgba(255, 255, 255, 0.68);
   margin: 0;
   max-width: 600px;
 }
@@ -111,7 +98,7 @@
   display: block;
   width: clamp(40px, 6vw, 80px);
   height: 14px;
-  background: #22D760;
+  background: #ade4bd;
 }
 
 .stripe:nth-child(2) { opacity: 0.5; }
@@ -149,11 +136,11 @@
 }
 
 .featuredCard:hover .featuredTitle {
-  color: #22D760;
+  color: #ade4bd;
 }
 
 .featuredCard:hover .readMoreLink {
-  color: #F7B32B;
+  color: #f4b43a;
 }
 
 .featuredCard:hover .readMoreIcon {
@@ -165,8 +152,8 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 1.5rem;
-  border: 1.5px solid rgba(242, 242, 242, 0.1);
-  background: #0a0a0a;
+  border: 1.5px solid rgba(252, 246, 181, 0.14);
+  background: #0d0d0d;
 }
 
 .featuredImage {
@@ -182,7 +169,7 @@
   inset: 0;
   background: linear-gradient(
     135deg,
-    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0.18) 0%,
     rgba(0, 0, 0, 0.05) 100%
   );
   pointer-events: none;
@@ -197,8 +184,8 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #000;
-  background: #22D760;
+  color: #241a25;
+  background: #ade4bd;
   padding: 0.3rem 0.75rem;
   border-radius: 100px;
 }
@@ -215,7 +202,7 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #22D760;
+  color: #ade4bd;
 }
 
 .featuredTitle {
@@ -225,7 +212,7 @@
   line-height: 1.05;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0;
   transition: color 0.3s ease;
 }
@@ -234,7 +221,7 @@
   font-family: var(--font-body);
   font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
   line-height: 1.65;
-  color: rgba(242, 242, 242, 0.6);
+  color: rgba(255, 255, 255, 0.68);
   margin: 0;
 }
 
@@ -247,7 +234,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   transition: color 0.3s ease;
 }
 
@@ -262,7 +249,7 @@
    ============================================================ */
 .gridSection {
   padding: clamp(3rem, 6vh, 5rem) 0 clamp(5rem, 10vh, 8rem);
-  border-top: 1px solid rgba(242, 242, 242, 0.08);
+  border-top: 1px solid rgba(252, 246, 181, 0.1);
 }
 
 .sectionHeader {
@@ -280,7 +267,7 @@
   line-height: 0.95;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0;
 }
 
@@ -290,7 +277,7 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(242, 242, 242, 0.4);
+  color: rgba(255, 255, 255, 0.45);
   white-space: nowrap;
 }
 
@@ -308,8 +295,8 @@
   color: inherit;
   border-radius: 1.25rem;
   overflow: hidden;
-  background: #080808;
-  border: 1.5px solid rgba(242, 242, 242, 0.08);
+  background: #111111;
+  border: 1.5px solid rgba(252, 246, 181, 0.12);
   transition:
     transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.4s ease,
@@ -318,8 +305,8 @@
 
 .articleCard:hover {
   transform: translateY(-8px);
-  border-color: rgba(34, 215, 96, 0.3);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(34, 215, 96, 0.1);
+  border-color: rgba(173, 228, 189, 0.4);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(173, 228, 189, 0.14);
 }
 
 .cardImageWrapper {
@@ -327,7 +314,7 @@
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #0f0f0f;
+  background: #0d0d0d;
 }
 
 .cardImage {
@@ -347,7 +334,7 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.55) 0%,
     transparent 50%
   );
   pointer-events: none;
@@ -373,7 +360,7 @@
   line-height: 1.25;
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -383,14 +370,14 @@
 }
 
 .articleCard:hover .cardTitle {
-  color: #22D760;
+  color: #ade4bd;
 }
 
 .cardDescription {
   font-family: var(--font-body);
   font-size: clamp(0.875rem, 1vw, 0.9375rem);
   line-height: 1.55;
-  color: rgba(242, 242, 242, 0.55);
+  color: rgba(255, 255, 255, 0.62);
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -408,13 +395,13 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(242, 242, 242, 0.4);
+  color: rgba(255, 255, 255, 0.5);
   margin-top: 0.25rem;
   transition: color 0.3s ease;
 }
 
 .articleCard:hover .cardReadMore {
-  color: #F7B32B;
+  color: #f4b43a;
 }
 
 .cardArrow {
@@ -432,12 +419,8 @@
    ============================================================ */
 .ctaSection {
   padding: clamp(4rem, 10vh, 8rem) 0;
-  background: linear-gradient(
-    135deg,
-    #080808 0%,
-    #000 60%
-  );
-  border-top: 1px solid rgba(242, 242, 242, 0.08);
+  background: #000000;
+  border-top: 1px solid rgba(252, 246, 181, 0.1);
   position: relative;
   overflow: hidden;
 }
@@ -448,7 +431,7 @@
   inset: 0;
   background: radial-gradient(
     ellipse 70% 80% at 30% 50%,
-    rgba(34, 215, 96, 0.06) 0%,
+    rgba(173, 228, 189, 0.08) 0%,
     transparent 70%
   );
   pointer-events: none;
@@ -468,7 +451,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #22D760;
+  color: #ade4bd;
   margin: 0;
 }
 
@@ -479,7 +462,7 @@
   line-height: 0.95;
   letter-spacing: -0.025em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0;
   max-width: 800px;
 }
@@ -489,8 +472,8 @@
   align-items: center;
   gap: 0.875rem;
   padding: 1.1rem 2.25rem;
-  background: #22D760;
-  color: #000;
+  background: #ade4bd;
+  color: #241a25;
   font-family: var(--font-body);
   font-size: clamp(0.875rem, 1.1vw, 1rem);
   font-weight: 700;
@@ -506,9 +489,9 @@
 }
 
 .ctaBtn:hover {
-  background: #F7B32B;
+  background: #f4b43a;
   transform: translateX(4px);
-  box-shadow: 0 8px 28px rgba(247, 179, 43, 0.35);
+  box-shadow: 0 8px 28px rgba(244, 180, 58, 0.35);
 }
 
 .ctaBtnIcon {

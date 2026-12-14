@@ -1,0 +1,327 @@
+/* ============================================================
+   AnimatedLogogram.module.css
+   Uses /assets/logo/logogram.png (662 x 342) via CSS mask-image
+   for dynamic brand tinting, kinetic stage-light sheen, play-knob
+   beacon ripples, and physics-based spring easing.
+   ============================================================ */
+
+.root {
+  --lg-color: currentColor;
+  --lg-glow: var(--lg-color);
+  --lg-delay: 0s;
+  --lg-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Physics-based spring easing (Modern Web Guidance) */
+  --lg-spring-physics: linear(
+    0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017,
+    1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%,
+    1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%,
+    0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+  );
+
+  position: relative;
+  display: block;
+  aspect-ratio: 662 / 342;
+  pointer-events: none;
+  user-select: none;
+  isolation: isolate;
+}
+
+/* ── Kinetic body wrapper (handles float, tilt & spring reactions) ── */
+.kineticBody {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform, filter;
+  transition:
+    transform 0.75s var(--lg-spring),
+    filter 0.5s ease;
+  transition-timing-function: var(--lg-spring-physics), ease;
+}
+
+/* ── Masked PNG silhouette ── */
+.logogramMask,
+.echoMask {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: url('/assets/logo/logogram.png');
+  mask-image: url('/assets/logo/logogram.png');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.logogramMask {
+  position: relative;
+  background-color: var(--lg-color);
+  overflow: hidden;
+  transition: background-color 0.5s ease, opacity 0.45s ease;
+}
+
+/* Subtle chromatic echo offset behind main logogram on ignite */
+.echoMask {
+  background-color: var(--lg-glow);
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity 0.5s ease,
+    transform 0.7s var(--lg-spring),
+    background-color 0.5s ease;
+  transition-timing-function: ease, var(--lg-spring-physics), ease;
+  z-index: -1;
+}
+
+/* ── Sweeping stage-light sheen inside the masked logogram strokes ── */
+.sheenBeam {
+  position: absolute;
+  inset: -40% -20%;
+  width: 48%;
+  height: 180%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 32%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 255, 255, 0.08) 68%,
+    transparent 100%
+  );
+  transform: translateX(-180%) skewX(-18deg);
+  mix-blend-mode: plus-lighter;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Play-button beacon anchored to exact right-semicircle center (74.2%, 50%) ── */
+.beaconLayer {
+  position: absolute;
+  left: 74.2%;
+  top: 50%;
+  width: 46%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.beaconGlow {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--lg-glow) 34%, transparent) 0%,
+    color-mix(in srgb, var(--lg-glow) 10%, transparent) 48%,
+    transparent 72%
+  );
+  opacity: 0.28;
+  transform: scale(0.9);
+  transition: opacity 0.55s ease, transform 0.65s var(--lg-spring);
+}
+
+.beaconRing {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 1.5px solid var(--lg-glow);
+  opacity: 0;
+  transform: scale(0.55);
+}
+
+/* ============================================================
+   KEYFRAMES (Compositor-only: transform & opacity)
+   ============================================================ */
+@keyframes logogramFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  35% {
+    transform: translate3d(0, -6px, 0) rotate(1.4deg);
+  }
+  70% {
+    transform: translate3d(0, 3px, 0) rotate(-1.2deg);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-180%) skewX(-18deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  42% {
+    transform: translateX(340%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(340%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes beaconPulse {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.65;
+  }
+  75% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes beaconBreathe {
+  0%, 100% {
+    transform: scale(0.88);
+    opacity: 0.24;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.55;
+  }
+}
+
+/* ============================================================
+   MOTION OPT-IN (Respects prefers-reduced-motion)
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  .kineticBody {
+    animation: logogramFloat 6.8s ease-in-out var(--lg-delay) infinite;
+  }
+
+  .sheenBeam {
+    animation: sheenSweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) var(--lg-delay) infinite;
+  }
+
+  .beaconGlow {
+    animation: beaconBreathe 4.2s ease-in-out var(--lg-delay) infinite;
+  }
+
+  .beaconRingPrimary {
+    animation: beaconPulse 3.6s cubic-bezier(0.16, 1, 0.3, 1) var(--lg-delay) infinite;
+  }
+
+  .beaconRingSecondary {
+    animation: beaconPulse 3.6s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--lg-delay) + 1.2s) infinite;
+  }
+}
+
+/* ============================================================
+   VARIANT 1: STAGE (ProblemFrameSection)
+   ============================================================ */
+.stage {
+  width: 100%;
+}
+
+.stage[data-mood="dim"] .kineticBody {
+  animation-play-state: paused;
+  transform: translate3d(-4px, 3px, 0) rotate(-6deg) scale(0.94);
+  filter: drop-shadow(0 0 16px rgba(244, 180, 58, 0.24));
+}
+
+.stage[data-mood="dim"] .beaconGlow {
+  opacity: 0.45;
+  transform: scale(0.95);
+}
+
+.stage[data-mood="dim"] .sheenBeam {
+  animation-duration: 6.5s;
+}
+
+.stage[data-mood="ignite"] .kineticBody {
+  animation-play-state: paused;
+  transform: translate3d(8px, -4px, 0) rotate(4deg) scale(1.09);
+  filter: drop-shadow(0 0 26px rgba(173, 228, 189, 0.48));
+}
+
+.stage[data-mood="ignite"] .echoMask {
+  opacity: 0.26;
+  transform: translate3d(-10px, 6px, 0) scale(1.02);
+}
+
+.stage[data-mood="ignite"] .beaconGlow {
+  opacity: 0.82;
+  transform: scale(1.3);
+}
+
+.stage[data-mood="ignite"] .sheenBeam {
+  animation-duration: 2.2s;
+}
+
+.stage[data-mood="ignite"] .beaconRingPrimary,
+.stage[data-mood="ignite"] .beaconRingSecondary {
+  border-width: 2px;
+  animation-duration: 1.9s;
+}
+
+/* ============================================================
+   VARIANT 2: OVERLAY (About Page — Origin & Filosofi DNA Cards)
+   ============================================================ */
+.overlay {
+  position: absolute;
+  width: 76%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.overlay .logogramMask {
+  opacity: 0.92;
+  filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.45));
+}
+
+.overlay .beaconGlow {
+  opacity: 0.35;
+}
+
+/* ============================================================
+   VARIANT 3: WATERMARK (About Page — Capability Cards Corner)
+   ============================================================ */
+.watermark {
+  position: absolute;
+  width: 220px;
+  bottom: -14px;
+  right: -24px;
+  z-index: 0;
+  opacity: 0.14;
+  transform: rotate(-12deg);
+  transition:
+    opacity 0.55s ease,
+    transform 0.75s var(--lg-spring),
+    filter 0.5s ease;
+  transition-timing-function: ease, var(--lg-spring-physics), ease;
+}
+
+.watermark .beaconRing {
+  opacity: 0;
+  animation-play-state: paused;
+}
+
+.watermark .sheenBeam {
+  animation-duration: 5.5s;
+}
+
+/* Disable spatial transitions under reduced motion while preserving color/opacity */
+@media (prefers-reduced-motion: reduce) {
+  .kineticBody,
+  .echoMask,
+  .watermark {
+    transition: opacity 0.35s ease, background-color 0.35s ease;
+  }
+
+  .stage[data-mood="dim"] .kineticBody,
+  .stage[data-mood="ignite"] .kineticBody {
+    transform: none;
+  }
+}

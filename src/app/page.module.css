@@ -1,8 +1,8 @@
 /* ============================================================
    page.module.css — Hero & Section 1
    Official Palette:
-   Racing Red: #F72C25 | Sunflower Gold: #F7B32B | Malachite: #22D760
-   Powder Petal: #FEE8DC | White Smoke: #F2F2F2 | Black: #000000
+   Deep Plum: #241a25 | Crimson: #c24238 | Amber: #f4b43a
+   Warm Cream: #fcf6b5 | Mint: #ade4bd
    ============================================================ */
 
 /* ---------- Hero Section ---------- */
@@ -32,8 +32,8 @@
   background: linear-gradient(to bottom,
       rgba(0, 0, 0, 0.5) 0%,
       rgba(0, 0, 0, 0.15) 35%,
-      rgba(0, 0, 0, 0.2) 65%,
-      rgba(0, 0, 0, 0.85) 100%);
+      rgba(0, 0, 0, 0.22) 65%,
+      rgba(0, 0, 0, 0.9) 100%);
   pointer-events: none;
   z-index: 1;
 }
@@ -80,10 +80,10 @@
   letter-spacing: -0.02em;
   text-transform: uppercase;
   text-align: center;
-  color: #F2F2F2;
+  color: #FFFFFF;
   text-shadow:
-    0 2px 40px rgba(0, 0, 0, 0.6),
-    0 1px 4px rgba(0, 0, 0, 0.4);
+    0 2px 40px rgba(36, 26, 37, 0.7),
+    0 1px 4px rgba(36, 26, 37, 0.5);
   max-width: 22ch;
   margin: 0;
 }
@@ -96,10 +96,10 @@
   line-height: 1.55;
   letter-spacing: 0.01em;
   text-align: center;
-  color: rgba(242, 242, 242, 0.88);
+  color: rgba(255, 255, 255, 0.88);
   text-shadow:
-    0 2px 20px rgba(0, 0, 0, 0.7),
-    0 1px 4px rgba(0, 0, 0, 0.5);
+    0 2px 20px rgba(36, 26, 37, 0.75),
+    0 1px 4px rgba(36, 26, 37, 0.55);
   max-width: 50ch;
   margin: 0;
 }
@@ -126,24 +126,24 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #000000;
-  background-color: #22D760;
-  /* Malachite */
-  border: 2px solid #22D760;
+  color: #241a25;
+  background-color: #ade4bd;
+  /* Mint */
+  border: 2px solid #ade4bd;
   border-radius: 9999px;
   text-decoration: none;
   pointer-events: auto;
   cursor: pointer;
-  box-shadow: 0 4px 25px rgba(34, 215, 96, 0.45);
+  box-shadow: 0 4px 25px rgba(173, 228, 189, 0.4);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .heroCtaBtn:hover {
   transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 8px 35px rgba(247, 179, 43, 0.5);
-  background-color: #F7B32B;
-  border-color: #F7B32B;
-  color: #000000;
+  box-shadow: 0 8px 35px rgba(244, 180, 58, 0.45);
+  background-color: #f4b43a;
+  border-color: #f4b43a;
+  color: #241a25;
 }
 
 .heroCtaBtn:active {
@@ -176,10 +176,10 @@
   display: flex;
   align-items: center;
   background-color: #000000;
-  color: #F2F2F2;
+  color: #FFFFFF;
   padding: clamp(4rem, 10vh, 8rem) clamp(1.5rem, 4vw, 5rem);
   overflow: hidden;
-  border-top: 1px solid rgba(242, 242, 242, 0.08);
+  border-top: 1px solid rgba(252, 246, 181, 0.1);
 }
 
 /* Ambient background glow accent */
@@ -191,7 +191,7 @@
   height: 50vw;
   max-width: 600px;
   max-height: 600px;
-  background: radial-gradient(circle, rgba(34, 215, 96, 0.14) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(173, 228, 189, 0.14) 0%, transparent 70%);
   filter: blur(90px);
   pointer-events: none;
 }
@@ -209,14 +209,14 @@
 
 .sectionOneTitle,
 .sectionOneContainer .sectionOneTitle {
-  font-family: var(--font-heading);
+  font-family: var(--font-body);
   font-size: clamp(1.75rem, 3.8vw, 3.5rem);
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-transform: none;
   text-align: left;
-  color: #F2F2F2;
+  color: #FFFFFF;
   width: 100%;
   max-width: 100%;
   margin: 0;
@@ -232,9 +232,9 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   background: transparent;
-  border: 2px solid rgba(242, 242, 242, 0.85);
+  border: 2px solid rgba(252, 246, 181, 0.85);
   border-radius: 9999px;
   text-decoration: none;
   cursor: pointer;
@@ -242,12 +242,12 @@
 }
 
 .sectionOneCta:hover {
-  background-color: #F7B32B;
-  /* Sunflower Gold */
-  color: #000000;
-  border-color: #F7B32B;
+  background-color: #f4b43a;
+  /* Golden Amber */
+  color: #241a25;
+  border-color: #f4b43a;
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(247, 179, 43, 0.45);
+  box-shadow: 0 8px 30px rgba(244, 180, 58, 0.42);
 }
 
 .sectionOneCtaIcon {

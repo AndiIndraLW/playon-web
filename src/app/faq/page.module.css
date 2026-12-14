@@ -1,13 +1,13 @@
 /* ==========================================================================
    PLAYON — FAQ PAGE STYLES (NON-CARD EDITORIAL DESIGN)
    Philosophy: Clean, typography-first, minimalist horizontal rule dividers
-   Colors: Black #000000 | Malachite #22D760 | White Smoke #F2F2F2
+   Colors: Deep Plum #241a25 | Mint #ade4bd | Warm Cream #fcf6b5
    ========================================================================== */
 
 .page {
   min-height: 100vh;
   background-color: #000000;
-  color: #F2F2F2;
+  color: #FFFFFF;
   position: relative;
   padding-top: clamp(6.5rem, 12vh, 8.5rem);
   padding-bottom: 0;
@@ -23,7 +23,7 @@
   transform: translateX(-50%);
   width: min(900px, 95vw);
   height: 400px;
-  background: radial-gradient(circle, rgba(34, 215, 96, 0.06) 0%, rgba(0, 0, 0, 0) 70%);
+  background: radial-gradient(circle, rgba(173, 228, 189, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -35,7 +35,7 @@
   position: relative;
   z-index: 1;
   padding: 0 var(--page-padding) clamp(2.5rem, 5vw, 4rem);
-  border-bottom: 1px solid rgba(242, 242, 242, 0.08);
+  border-bottom: 1px solid rgba(252, 246, 181, 0.1);
 }
 
 .heroInner {
@@ -49,18 +49,18 @@
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
-  color: #ffffff;
+  color: #FFFFFF;
   margin-bottom: 1.25rem;
 }
 
 .accentText {
-  color: #22D760;
+  color: #ade4bd;
 }
 
 .heroSubtext {
   font-size: clamp(1rem, 1.4vw, 1.2rem);
   line-height: 1.65;
-  color: rgba(242, 242, 242, 0.65);
+  color: rgba(255, 255, 255, 0.7);
   max-width: 720px;
 }
 
@@ -94,7 +94,7 @@
 .totalCount {
   font-size: 0.85rem;
   font-weight: 500;
-  color: rgba(242, 242, 242, 0.5);
+  color: rgba(255, 255, 255, 0.52);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -103,7 +103,7 @@
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 500;
-  color: rgba(242, 242, 242, 0.6);
+  color: rgba(255, 255, 255, 0.65);
   background: none;
   border: none;
   cursor: pointer;
@@ -114,7 +114,7 @@
 }
 
 .expandCollapseBtn:hover {
-  color: #22D760;
+  color: #ade4bd;
 }
 
 /* --------------------------------------------------------------------------
@@ -123,21 +123,21 @@
 .faqList {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid rgba(242, 242, 242, 0.12);
+  border-top: 1px solid rgba(252, 246, 181, 0.14);
 }
 
 .faqItem {
   background: transparent;
-  border-bottom: 1px solid rgba(242, 242, 242, 0.12);
+  border-bottom: 1px solid rgba(252, 246, 181, 0.14);
   transition: border-color 0.25s ease;
 }
 
 .faqItem:hover {
-  border-color: rgba(242, 242, 242, 0.28);
+  border-color: rgba(252, 246, 181, 0.3);
 }
 
 .itemOpen {
-  border-color: rgba(34, 215, 96, 0.45);
+  border-color: rgba(173, 228, 189, 0.5);
 }
 
 /* Question Button */
@@ -168,7 +168,7 @@
   font-family: var(--font-heading);
   font-size: clamp(0.9rem, 1.2vw, 1.05rem);
   font-weight: 600;
-  color: #22D760;
+  color: #ade4bd;
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
@@ -180,17 +180,17 @@
   font-size: clamp(1.1rem, 1.7vw, 1.35rem);
   font-weight: 600;
   line-height: 1.35;
-  color: #ffffff;
+  color: #FFFFFF;
   letter-spacing: -0.02em;
   transition: color 0.2s ease;
 }
 
 .faqQuestionBtn:hover .questionText {
-  color: #22D760;
+  color: #ade4bd;
 }
 
 .itemOpen .questionText {
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
 /* Minimalist Cross / Plus Toggle Indicator */
@@ -201,16 +201,16 @@
   width: 32px;
   height: 32px;
   flex-shrink: 0;
-  color: rgba(242, 242, 242, 0.55);
+  color: rgba(255, 255, 255, 0.58);
   transition: color 0.2s ease;
 }
 
 .faqQuestionBtn:hover .toggleIcon {
-  color: #22D760;
+  color: #ade4bd;
 }
 
 .itemOpen .toggleIcon {
-  color: #22D760;
+  color: #ade4bd;
 }
 
 .iconSvg {
@@ -249,7 +249,7 @@
 .answerText {
   font-size: clamp(1.02rem, 1.2vw, 1.125rem);
   line-height: 1.8;
-  color: rgba(242, 242, 242, 0.8);
+  color: rgba(255, 255, 255, 0.82);
   font-weight: 350;
   max-width: 800px;
 }
@@ -261,7 +261,7 @@
 .answerLead {
   font-size: clamp(1.02rem, 1.2vw, 1.125rem);
   line-height: 1.75;
-  color: rgba(242, 242, 242, 0.8);
+  color: rgba(255, 255, 255, 0.82);
   margin-bottom: 1.25rem;
   max-width: 800px;
 }
@@ -272,7 +272,7 @@
   flex-direction: column;
   gap: 1.15rem;
   margin-top: 1.25rem;
-  border-left: 1.5px solid rgba(34, 215, 96, 0.35);
+  border-left: 1.5px solid rgba(173, 228, 189, 0.4);
   padding-left: 1.5rem;
   position: relative;
 }
@@ -293,7 +293,7 @@
 .processStepNum {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #22D760;
+  color: #ade4bd;
   font-family: var(--font-heading);
   letter-spacing: 0.05em;
 }
@@ -301,18 +301,18 @@
 .processStepTitle {
   font-size: 1rem;
   font-weight: 600;
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
 .processStepDesc {
   font-size: 0.92rem;
   line-height: 1.6;
-  color: rgba(242, 242, 242, 0.65);
+  color: rgba(255, 255, 255, 0.68);
 }
 
 /* Inline Email & Action Links (Question 12) */
 .inlineEmailLink {
-  color: #22D760;
+  color: #ade4bd;
   text-decoration: underline;
   text-underline-offset: 3px;
   font-weight: 500;
@@ -320,7 +320,7 @@
 }
 
 .inlineEmailLink:hover {
-  color: #ffffff;
+  color: #f4b43a;
 }
 
 .ctaActionRow {
@@ -344,24 +344,24 @@
 }
 
 .textActionLink {
-  background-color: #22D760;
-  color: #000000;
+  background-color: #ade4bd;
+  color: #241a25;
 }
 
 .textActionLink:hover {
-  background-color: #2be86c;
+  background-color: #f4b43a;
   transform: translateY(-1px);
 }
 
 .textActionLinkSecondary {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: #ffffff;
-  border: 1px solid rgba(242, 242, 242, 0.15);
+  background-color: rgba(252, 246, 181, 0.06);
+  color: #FFFFFF;
+  border: 1px solid rgba(252, 246, 181, 0.18);
 }
 
 .textActionLinkSecondary:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(242, 242, 242, 0.3);
+  background-color: rgba(252, 246, 181, 0.12);
+  border-color: rgba(252, 246, 181, 0.35);
   transform: translateY(-1px);
 }
 

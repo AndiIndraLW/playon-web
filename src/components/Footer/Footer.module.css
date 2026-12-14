@@ -1,15 +1,15 @@
 /* ============================================================
-   Footer.module.css — Updated with Malachite Accent
-   Racing Red: #F72C25 | Sunflower Gold: #F7B32B | Malachite: #22D760
-   Powder Petal: #FEE8DC | White Smoke: #F2F2F2 | Black: #000000
+   Footer.module.css
+   Deep Plum: #241a25 | Crimson: #c24238 | Amber: #f4b43a
+   Warm Cream: #fcf6b5 | Mint: #ade4bd
    ============================================================ */
 
 .footer {
   position: relative;
   width: 100%;
   background-color: #000000;
-  color: #F2F2F2;
-  border-top: 1px solid rgba(242, 242, 242, 0.1);
+  color: #FFFFFF;
+  border-top: 1px solid rgba(252, 246, 181, 0.12);
   padding: clamp(4rem, 10vh, 7rem) 0 clamp(2rem, 4vh, 3rem);
   overflow: hidden;
 }
@@ -41,7 +41,7 @@
 }
 
 .footerLogoImg {
-  height: clamp(34px, 3.8vw, 48px);
+  height: clamp(64px, 6.5vw, 88px);
   width: auto;
   display: block;
   object-fit: contain;
@@ -49,7 +49,7 @@
 }
 
 .logoMark:hover .footerLogoImg {
-  filter: drop-shadow(0 0 14px rgba(34, 215, 96, 0.45));
+  filter: drop-shadow(0 0 14px rgba(173, 228, 189, 0.45));
   transform: translateY(-2px);
 }
 
@@ -58,7 +58,7 @@
   font-size: clamp(0.925rem, 1.1vw, 1.05rem);
   font-weight: 400;
   line-height: 1.6;
-  color: rgba(242, 242, 242, 0.6);
+  color: rgba(255, 255, 255, 0.65);
   max-width: 36ch;
   margin: 0;
 }
@@ -77,20 +77,20 @@
   font-family: var(--font-body);
   font-size: clamp(0.9rem, 1.05vw, 1rem);
   font-weight: 500;
-  color: rgba(242, 242, 242, 0.85);
+  color: rgba(255, 255, 255, 0.85);
   text-decoration: none;
   transition: color 0.3s ease;
   width: fit-content;
 }
 
 .contactItem:hover {
-  color: #22D760; /* Malachite */
+  color: #ade4bd; /* Mint */
 }
 
 .contactIcon {
   width: 1.15rem;
   height: 1.15rem;
-  color: #22D760; /* Malachite */
+  color: #ade4bd; /* Mint */
   flex-shrink: 0;
 }
 
@@ -100,7 +100,7 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #F2F2F2;
+  color: #FFFFFF;
   margin: 0 0 1.25rem 0;
 }
 
@@ -118,7 +118,7 @@
   font-size: clamp(0.9rem, 1.05vw, 1rem);
   font-weight: 400;
   text-transform: none;
-  color: rgba(242, 242, 242, 0.65);
+  color: rgba(255, 255, 255, 0.68);
   text-decoration: none;
   transition: color 0.3s ease, transform 0.3s ease;
   display: inline-flex;
@@ -128,7 +128,7 @@
 }
 
 .footerLink:hover {
-  color: #22D760; /* Malachite */
+  color: #ade4bd; /* Mint */
   transform: translateX(4px);
 }
 
@@ -138,10 +138,10 @@
   justify-content: space-between;
   gap: 1.5rem;
   padding-top: clamp(1.75rem, 3vh, 2.5rem);
-  border-top: 1px solid rgba(242, 242, 242, 0.08);
+  border-top: 1px solid rgba(252, 246, 181, 0.1);
   font-family: var(--font-body);
   font-size: clamp(0.825rem, 0.95vw, 0.9rem);
-  color: rgba(242, 242, 242, 0.45);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .copyrightText {
@@ -155,13 +155,13 @@
 }
 
 .policyLink {
-  color: rgba(242, 242, 242, 0.45);
+  color: rgba(255, 255, 255, 0.5);
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
 .policyLink:hover {
-  color: #F2F2F2;
+  color: #FFFFFF;
 }
 
 @media (max-width: 1024px) {
