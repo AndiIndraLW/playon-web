@@ -3,7 +3,7 @@ import styles from './CtaSection.module.css';
 
 interface CtaSectionProps {
   eyebrow?: string;
-  title?: string;
+  title?: React.ReactNode;
   whatsappUrl?: string;
   whatsappNumber?: string;
   emailAddress?: string;
