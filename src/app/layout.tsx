@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import IntroLoader from "@/components/IntroLoader/IntroLoader";
+import { introGuardScript } from "@/components/IntroLoader/introGuard";
 import { PageTransition } from "@/components/PageTransition";
 
 /**
@@ -68,8 +70,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${museoModerno.variable} ${helvetica.variable}`}>
+    <html lang="en" className={`${museoModerno.variable} ${helvetica.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introGuardScript }} />
+      </head>
       <body>
+        <IntroLoader />
         <PageTransition>
           <Header />
           {children}

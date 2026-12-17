@@ -1,0 +1,78 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+}
+.exiting { pointer-events: none; }
+
+/* Split curtains */
+.curtain {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50.5%;
+  background: #000000;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.curtainTop { top: 0; }
+.curtainBottom { bottom: 0; }
+.exiting .curtainTop { transform: translateY(-101%); }
+.exiting .curtainBottom { transform: translateY(101%); }
+
+.stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+}
+.exiting .stage { opacity: 0; transform: scale(1.12); }
+
+.logoWrap {
+  position: relative;
+  width: min(40vw, 180px);
+  aspect-ratio: 662 / 342;
+  animation: pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.mask {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  -webkit-mask: url('/assets/logo/logogram.png') center / contain no-repeat;
+  mask: url('/assets/logo/logogram.png') center / contain no-repeat;
+}
+.ghost { opacity: 0.12; }
+.lit {
+  clip-path: inset(0 100% 0 0);
+  animation: wipe 1.4s 0.35s cubic-bezier(0.65, 0, 0.35, 1) forwards,
+    pulse 1.2s 2s ease-in-out infinite;
+  overflow: hidden;
+}
+.sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, var(--color-amber, #f4b43a) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: sheen 1.1s 1.6s ease-in-out forwards;
+}
+
+/* Chromatic echoes that snap in when the logo lights up */
+.echoRed, .echoMint { opacity: 0; mix-blend-mode: screen; }
+.echoRed { background: var(--color-crimson, #c24238); animation: echo 0.7s 1.7s ease-out both; --dx: -6px; }
+.echoMint { background: var(--color-mint, #ade4bd); animation: echo 0.7s 1.7s ease-out both; --dx: 6px; }
+
+@keyframes pop { from { opacity: 0; transform: scale(0.7) rotate(-4deg); } to { opacity: 1; transform: none; } }
+@keyframes wipe { to { clip-path: inset(0 0 0 0); } }
+@keyframes sheen { to { transform: translateX(120%); } }
+@keyframes pulse { 50% { filter: drop-shadow(0 0 18px rgba(244, 180, 58, 0.55)); } }
+@keyframes echo { 0% { opacity: 0.8; transform: translateX(var(--dx)); } 100% { opacity: 0; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .logoWrap, .lit, .sheen, .echoRed, .echoMint { animation-duration: 0.01s; animation-delay: 0s; animation-iteration-count: 1; }
+}

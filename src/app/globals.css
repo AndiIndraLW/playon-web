@@ -201,3 +201,6 @@ h1, h2, h3, h4, h5, h6 {
 
 p { line-height: var(--leading-normal); }
 svg { display: block; }
+
+/* First-visit intro loader: skipped for returning sessions (flag set pre-paint) */
+html[data-intro-seen] #intro-loader { display: none; }
