@@ -11,11 +11,15 @@
   padding-bottom: 6rem;
 }
 
-/* ── Hero Header ── */
+/* ── Hero Header (below Media Banner) ── */
 .hero {
-  padding: clamp(6.5rem, 10vw, 9.5rem) var(--page-padding) clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1rem, 2vw, 1.5rem) var(--page-padding) clamp(2.5rem, 5vw, 4rem);
   border-bottom: 1px solid rgba(252, 246, 181, 0.12);
-  background: radial-gradient(circle at 80% 20%, rgba(173, 228, 189, 0.1) 0%, transparent 65%);
+}
+
+.heroInner {
+  max-width: 1400px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -86,7 +90,7 @@
 
 /* ── Media Banner ── */
 .mediaBannerSection {
-  padding: clamp(2rem, 4vw, 3rem) var(--page-padding);
+  padding: clamp(7.5rem, 11vw, 10.5rem) var(--page-padding) 0;
   max-width: 1400px;
   margin: 0 auto;
 }

@@ -197,10 +197,14 @@ export default function NavMenu({ isOpen, onClose }: NavMenuProps) {
                               servicesOpen ? styles.dropdownActive : ''
                             }`}
                             onClick={toggleServicesDropdown}
-                            onMouseEnter={() =>
-                              setHoveredImage(servicesList[0]?.image || null)
-                            }
-                            onMouseLeave={() => setHoveredImage(null)}
+                            onMouseEnter={() => {
+                              if (!servicesOpen) {
+                                setHoveredImage(servicesList[0]?.image || null);
+                              }
+                            }}
+                            onMouseLeave={() => {
+                              if (!servicesOpen) setHoveredImage(null);
+                            }}
                             aria-expanded={servicesOpen}
                           >
                             <span className={styles.navLinkNum} aria-hidden="true">
@@ -208,29 +212,6 @@ export default function NavMenu({ isOpen, onClose }: NavMenuProps) {
                             </span>
                             {item.label}
                           </button>
-
-                          {/* ── Sub-services dropdown accordion ── */}
-                          <div
-                            className={`${styles.servicesSubMenu} ${
-                              servicesOpen ? styles.subMenuOpen : ''
-                            }`}
-                          >
-                            <div className={styles.servicesSubList}>
-                              {servicesList.map((svc) => (
-                                <Link
-                                  key={svc.slug}
-                                  href={`/services/${svc.slug}`}
-                                  className={styles.subServiceItem}
-                                  onClick={handleLinkClick}
-                                  onMouseEnter={() => setHoveredImage(svc.image)}
-                                >
-                                  <span className={styles.subServiceTitle}>
-                                    {svc.title}
-                                  </span>
-                                </Link>
-                              ))}
-                            </div>
-                          </div>
                         </div>
                       </li>
                     );
@@ -240,8 +221,12 @@ export default function NavMenu({ isOpen, onClose }: NavMenuProps) {
                     <li
                       key={item.href}
                       className={styles.navItem}
-                      onMouseEnter={() => setHoveredImage(item.image || null)}
-                      onMouseLeave={() => setHoveredImage(null)}
+                      onMouseEnter={() => {
+                        if (!servicesOpen) setHoveredImage(item.image || null);
+                      }}
+                      onMouseLeave={() => {
+                        if (!servicesOpen) setHoveredImage(null);
+                      }}
                     >
                       <div className={styles.navItemInner}>
                         <Link
@@ -261,19 +246,51 @@ export default function NavMenu({ isOpen, onClose }: NavMenuProps) {
               </ul>
             </nav>
 
-            {/* Hover Image Preview Panel (Desktop only) */}
+            {/* Right Panel: Hover Image Preview OR Services Image-Menu Grid */}
             <div
               className={`${styles.imagePreviewPanel} ${
-                hoveredImage ? styles.visible : ''
-              }`}
+                hoveredImage || servicesOpen ? styles.visible : ''
+              } ${servicesOpen ? styles.servicesMode : ''}`}
             >
-              {hoveredImage && (
-                <img
-                  src={hoveredImage}
-                  alt="Service preview"
-                  className={`${styles.previewImg} ${styles.activeImg}`}
-                />
-              )}
+              {/* Single preview image layer (smoothly recedes when services grid opens) */}
+              <div className={styles.previewLayer} aria-hidden={servicesOpen}>
+                {hoveredImage && (
+                  <img
+                    src={hoveredImage}
+                    alt="Service preview"
+                    className={`${styles.previewImg} ${styles.activeImg}`}
+                  />
+                )}
+              </div>
+
+              {/* Services image-card grid (always mounted for smooth enter/exit transitions) */}
+              <div
+                className={styles.servicesGrid}
+                role="region"
+                aria-label="Our Services"
+                aria-hidden={!servicesOpen}
+              >
+                {servicesList.map((svc, idx) => (
+                  <Link
+                    key={svc.slug}
+                    href={`/services/${svc.slug}`}
+                    className={styles.serviceCard}
+                    style={{ '--card-idx': idx } as React.CSSProperties}
+                    tabIndex={servicesOpen ? 0 : -1}
+                    onClick={handleLinkClick}
+                  >
+                    <img
+                      src={svc.image}
+                      alt={svc.title}
+                      className={styles.serviceCardImg}
+                    />
+                    <div className={styles.serviceCardScrim} aria-hidden="true" />
+                    <div className={styles.serviceCardContent}>
+                      <span className={styles.serviceCardTitle}>{svc.title}</span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
 

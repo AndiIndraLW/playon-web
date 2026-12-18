@@ -876,24 +876,6 @@ export default async function SingleServicePage({
 
   return (
     <main className={styles.page}>
-      {/* ── HERO ── */}
-      <section className={styles.hero} aria-label="Service Detail Header">
-        <h1 className={styles.heroTitle}>{service.title}</h1>
-
-        <div className={styles.heroActions}>
-          <Link href={`/contact?service=${service.slug}`} className={styles.primaryBtn}>
-            Book This Service
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 5" />
-            </svg>
-          </Link>
-          <a href="#overview-section" className={styles.secondaryBtn}>
-            Explore Capabilities
-          </a>
-        </div>
-      </section>
-
       {/* ── MEDIA BANNER ── */}
       <section className={styles.mediaBannerSection}>
         <div className={styles.mediaWrapper}>
@@ -903,6 +885,26 @@ export default async function SingleServicePage({
             className={styles.bannerImg}
           />
           <div className={styles.bannerOverlay} />
+        </div>
+      </section>
+
+      {/* ── HERO ── */}
+      <section className={styles.hero} aria-label="Service Detail Header">
+        <div className={styles.heroInner}>
+          <h1 className={styles.heroTitle}>{service.title}</h1>
+
+          <div className={styles.heroActions}>
+            <Link href={`/contact?service=${service.slug}`} className={styles.primaryBtn}>
+              Book This Service
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 5" />
+              </svg>
+            </Link>
+            <a href="#overview-section" className={styles.secondaryBtn}>
+              Explore Capabilities
+            </a>
+          </div>
         </div>
       </section>
 
